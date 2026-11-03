@@ -91,6 +91,7 @@ namespace CRM_App.Transaction
                
 
                 com.Parameters.Add("@PO_vCreatedby", SqlDbType.VarChar).Value = dbFunctions.username;
+                com.Parameters.Add("@PO_type", SqlDbType.VarChar).Value = PO_NO.Text;
                 
                 com.Parameters.Add("@ID", SqlDbType.Int);
                 com.Parameters["@ID"].Direction = ParameterDirection.Output;
@@ -370,6 +371,7 @@ namespace CRM_App.Transaction
             LoadPo_No();
             LoadSupplier();
             LoadItemType();
+            LoadPOItemType();
             IM_Type.Text = "RM";
 
            // PO_vDelivery.Text = "At our Factory located at Ayyanambakkam on or Before " + PO_dPO_Date.Value.AddDays(15).ToString("dd-MMM-yyyy");
@@ -398,6 +400,19 @@ namespace CRM_App.Transaction
                 IM_Type.DisplayMember = "Ty_TypeName";
                 IM_Type.ValueMember = "Ty_ID";
                 IM_Type.SelectedIndex = -1;
+            }
+            catch
+            {
+            }
+        }  public void LoadPOItemType()
+        {
+            try
+            {
+                DataTable dt = dbFunctions.getTable("pr_LoadItemType");
+                PO_NO.DataSource = dt;
+                PO_NO.DisplayMember = "Ty_TypeName";
+                PO_NO.ValueMember = "Ty_ID";
+                PO_NO.SelectedIndex = -1;
             }
             catch
             {

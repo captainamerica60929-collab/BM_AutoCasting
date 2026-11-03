@@ -109,10 +109,10 @@ namespace CRM_App.Production
                 com.Parameters.Add("@Metal_Mixing_Input_Rejection", SqlDbType.Decimal).Value = Convert.ToDecimal(Metal_Mixing_Input_Rejection.Text);
 
                 com.Parameters.Add("@Metal_Temperature_C", SqlDbType.Decimal).Value = Convert.ToDecimal(Metal_Temperature_C.Text);
-                com.Parameters.Add("@GR271_Coverall_Qty_Grams", SqlDbType.Decimal).Value = Convert.ToDecimal(GR271_Coverall_Qty_Grams.Text);
+                com.Parameters.Add("@GR271_Coverall_Qty_Grams", SqlDbType.VarChar).Value = GR271_Coverall_Qty_Grams.Text;
                 com.Parameters.Add("@Waiting_Time_Min", SqlDbType.VarChar).Value = Waiting_Time_Min.Text;
                 com.Parameters.Add("@Degassing_Gas_Pressure_Kg", SqlDbType.Decimal).Value = Convert.ToDecimal(Degassing_Gas_Pressure_Kg.Text);
-                com.Parameters.Add("@Degassing_Duration_Min", SqlDbType.Decimal).Value = Convert.ToDecimal(Degassing_Duration_Min.Text);
+                com.Parameters.Add("@Degassing_Duration_Min", SqlDbType.VarChar).Value = Degassing_Duration_Min.Text;
 
                 com.Parameters.Add("@Test_Piece_Result", SqlDbType.VarChar, 100).Value = Test_Piece_Result.Text;
                 com.Parameters.Add("@Transfer_Temp_C", SqlDbType.Decimal).Value = Convert.ToDecimal(Transfer_Temp_C.Text);

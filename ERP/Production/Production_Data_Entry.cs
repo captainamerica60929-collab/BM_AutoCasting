@@ -1144,5 +1144,10 @@ namespace CRM_App.Production
         {
             cal();
         }
+
+        private void label21_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

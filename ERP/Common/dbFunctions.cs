@@ -338,6 +338,46 @@ namespace Maintanence_Printing_Tool
             }
             catch { }
         }
+         public static void DGVStyleAutoSizeColumn1(DataGridView dgv)
+        {
+
+            try
+            {
+
+                dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+
+                dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(249, 249, 249);
+
+                dgv.AllowUserToAddRows = false;
+                dgv.AllowUserToDeleteRows = false;
+
+
+
+                dgv.EnableHeadersVisualStyles = false;
+                dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
+                dgv.ColumnHeadersHeight = 35;
+                dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+
+                dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(54, 54, 54);//System.Drawing.SystemColors.GrayText;
+                dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(223, 227, 232);
+                dgv.RowHeadersWidth = 25;
+
+                dgv.GridColor = Color.FromArgb(218, 220, 221);
+                dgv.BackgroundColor = Color.White;
+                dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(183, 219, 255);// Color.FromArgb(251, 228, 141);
+                dgv.DefaultCellStyle.SelectionForeColor = Color.Black;
+                dgv.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Verdana", 9.75F);
+                //dgv.Rows[0].Selected = false;
+                if (dgv.Rows.Count > 0)
+                {
+                    dgv.Rows[0].Selected = true;
+                }
+                dgv.Columns[0].Visible = false;
+                dgv.RowsDefaultCellStyle.Font = new System.Drawing.Font("Verdana", 9.75F);
+
+            }
+            catch { }
+        }
 
 
         public static bool sendsms(string msg, string PhoneNo)

@@ -130,9 +130,9 @@ namespace LarchERP.Master
         public void get_Item()
         {
             string s="";
-            if (MS_vInspection_Type.Text == "B/O INSPECTION")
+            if (MS_vInspection_Type.Text == "Out Source INSPECTION")
             {
-                s = "B/O";
+                s = "Out Source";
             }
             else
             if(MS_vInspection_Type.Text == "RM INSPECTION")

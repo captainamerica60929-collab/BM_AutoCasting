@@ -568,9 +568,9 @@
             this.label7.ForeColor = System.Drawing.Color.Black;
             this.label7.Location = new System.Drawing.Point(5, 149);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(170, 19);
+            this.label7.Size = new System.Drawing.Size(154, 19);
             this.label7.TabIndex = 147;
-            this.label7.Text = "Supplier\'s Test Report :";
+            this.label7.Text = "Spectro Test Report :";
             // 
             // button8
             // 

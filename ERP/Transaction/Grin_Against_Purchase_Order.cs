@@ -137,6 +137,12 @@ namespace CRM_App.Transaction
                         PO_vSupplier_Address.Text = dt.Rows[0]["PO_vSupplier_Address"].ToString();
                         GRN_dGST_Percentage1.Text = dt.Rows[0]["PO_dExcise_Duty_Percent"].ToString();
                         GRN_dGST_Percentage2.Text = dt.Rows[0]["PO_dVAT_CST_Percentage"].ToString();
+                        DataTable db = dbFunctions.getTable("select Ty_TypeName,Ty_ID from ItemType_Master where Ty_TypeName= '"+dt.Rows[0]["PO_Potype"].ToString()+"'");
+                        if (db.Rows.Count > 0)
+                        {
+                            GRN_iType.SelectedValue = db.Rows[0]["Ty_ID"].ToString();
+                        }
+                        
                     }
                 }
                 Display();
@@ -456,7 +462,7 @@ namespace CRM_App.Transaction
                         com.Parameters.Add("@GRND_vMFG_Date", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["MFG Date"].Value.ToString();
                         com.Parameters.Add("@GRND_vCreatedBy", SqlDbType.VarChar).Value = dbFunctions.username;
                         com.Parameters.Add("@GRND_HeatNo", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Heat No"].Value.ToString();
-                        com.Parameters.Add("@GRND_Type", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Type"].Value.ToString();
+                        com.Parameters.Add("@GRND_Type", SqlDbType.VarChar).Value = GRN_iType.Text;//dataGridView1.Rows[i].Cells["Type"].Value.ToString();
                         com.ExecuteNonQuery();
                     }
                     catch (Exception ex)
@@ -589,7 +595,9 @@ namespace CRM_App.Transaction
                 double UnitPrice = double.Parse(dataGridView1.Rows[e.RowIndex].Cells["Unit Price"].Value.ToString());
 
                 dataGridView1.Rows[e.RowIndex].Cells["Total Amount"].Value = ((NoofBags * QtyBags) * UnitPrice).ToString();
-                
+                calulate();
+
+
             }
             catch
             {

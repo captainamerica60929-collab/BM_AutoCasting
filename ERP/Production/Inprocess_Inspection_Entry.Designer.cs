@@ -159,7 +159,7 @@
             this.label18.ForeColor = System.Drawing.Color.Red;
             this.label18.Location = new System.Drawing.Point(931, 4);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(19, 26);
+            this.label18.Size = new System.Drawing.Size(19, 25);
             this.label18.TabIndex = 295;
             this.label18.Text = "-";
             // 
@@ -169,7 +169,7 @@
             this.label19.ForeColor = System.Drawing.Color.Black;
             this.label19.Location = new System.Drawing.Point(848, 6);
             this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(83, 20);
+            this.label19.Size = new System.Drawing.Size(83, 19);
             this.label19.TabIndex = 294;
             this.label19.Text = "Due Days :";
             // 
@@ -180,7 +180,7 @@
             this.label16.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.label16.Location = new System.Drawing.Point(701, 3);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(19, 26);
+            this.label16.Size = new System.Drawing.Size(19, 25);
             this.label16.TabIndex = 293;
             this.label16.Text = "-";
             // 
@@ -190,7 +190,7 @@
             this.label17.ForeColor = System.Drawing.Color.Black;
             this.label17.Location = new System.Drawing.Point(614, 5);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(85, 20);
+            this.label17.Size = new System.Drawing.Size(85, 19);
             this.label17.TabIndex = 292;
             this.label17.Text = "Due Date  :";
             // 
@@ -200,7 +200,7 @@
             this.label14.ForeColor = System.Drawing.Color.Black;
             this.label14.Location = new System.Drawing.Point(475, 5);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(14, 20);
+            this.label14.Size = new System.Drawing.Size(14, 19);
             this.label14.TabIndex = 291;
             this.label14.Text = "-";
             // 
@@ -211,7 +211,7 @@
             this.IQD_Quality_Name.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.IQD_Quality_Name.Location = new System.Drawing.Point(1050, 106);
             this.IQD_Quality_Name.Name = "IQD_Quality_Name";
-            this.IQD_Quality_Name.Size = new System.Drawing.Size(124, 27);
+            this.IQD_Quality_Name.Size = new System.Drawing.Size(124, 26);
             this.IQD_Quality_Name.TabIndex = 289;
             // 
             // label13
@@ -220,7 +220,7 @@
             this.label13.ForeColor = System.Drawing.Color.Black;
             this.label13.Location = new System.Drawing.Point(1050, 86);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(109, 20);
+            this.label13.Size = new System.Drawing.Size(109, 19);
             this.label13.TabIndex = 290;
             this.label13.Text = "Quality Name :";
             // 
@@ -231,7 +231,7 @@
             this.IQD_CreatedBy.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.IQD_CreatedBy.Location = new System.Drawing.Point(1051, 56);
             this.IQD_CreatedBy.Name = "IQD_CreatedBy";
-            this.IQD_CreatedBy.Size = new System.Drawing.Size(124, 27);
+            this.IQD_CreatedBy.Size = new System.Drawing.Size(124, 26);
             this.IQD_CreatedBy.TabIndex = 287;
             // 
             // label11
@@ -240,7 +240,7 @@
             this.label11.ForeColor = System.Drawing.Color.Black;
             this.label11.Location = new System.Drawing.Point(1051, 35);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(124, 20);
+            this.label11.Size = new System.Drawing.Size(124, 19);
             this.label11.TabIndex = 288;
             this.label11.Text = "User / Operator:";
             // 
@@ -269,7 +269,7 @@
             this.dateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dateTimePicker1.Location = new System.Drawing.Point(813, 100);
             this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(110, 27);
+            this.dateTimePicker1.Size = new System.Drawing.Size(110, 26);
             this.dateTimePicker1.TabIndex = 285;
             this.dateTimePicker1.ValueChanged += new System.EventHandler(this.dateTimePicker1_ValueChanged);
             // 
@@ -283,7 +283,7 @@
             "Shift III"});
             this.IQD_Shift.Location = new System.Drawing.Point(924, 99);
             this.IQD_Shift.Name = "IQD_Shift";
-            this.IQD_Shift.Size = new System.Drawing.Size(121, 28);
+            this.IQD_Shift.Size = new System.Drawing.Size(121, 27);
             this.IQD_Shift.TabIndex = 284;
             this.IQD_Shift.ValueMember = "1";
             this.IQD_Shift.SelectedIndexChanged += new System.EventHandler(this.IQD_Shift_SelectedIndexChanged);
@@ -294,15 +294,15 @@
             this.label7.ForeColor = System.Drawing.Color.Black;
             this.label7.Location = new System.Drawing.Point(717, 104);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(92, 20);
+            this.label7.Size = new System.Drawing.Size(92, 19);
             this.label7.TabIndex = 283;
             this.label7.Text = "Date /Shift :";
             this.label7.Click += new System.EventHandler(this.label7_Click);
             // 
             // panel3
             // 
-            this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel3.BackColor = System.Drawing.Color.SlateGray;
             this.panel3.Controls.Add(this.radioButton2);
             this.panel3.Controls.Add(this.Radio_Active);
@@ -329,7 +329,7 @@
             this.radioButton2.ForeColor = System.Drawing.Color.White;
             this.radioButton2.Location = new System.Drawing.Point(656, 2);
             this.radioButton2.Name = "radioButton2";
-            this.radioButton2.Size = new System.Drawing.Size(81, 24);
+            this.radioButton2.Size = new System.Drawing.Size(81, 23);
             this.radioButton2.TabIndex = 7;
             this.radioButton2.TabStop = true;
             this.radioButton2.Text = "&Inactive";
@@ -344,7 +344,7 @@
             this.Radio_Active.ForeColor = System.Drawing.Color.White;
             this.Radio_Active.Location = new System.Drawing.Point(571, 2);
             this.Radio_Active.Name = "Radio_Active";
-            this.Radio_Active.Size = new System.Drawing.Size(69, 24);
+            this.Radio_Active.Size = new System.Drawing.Size(69, 23);
             this.Radio_Active.TabIndex = 6;
             this.Radio_Active.TabStop = true;
             this.Radio_Active.Text = "&Active";
@@ -430,6 +430,7 @@
             this.btnDisplay.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnDisplay.UseVisualStyleBackColor = true;
             this.btnDisplay.Visible = false;
+            this.btnDisplay.Click += new System.EventHandler(this.btnDisplay_Click);
             // 
             // label10
             // 
@@ -437,7 +438,7 @@
             this.label10.ForeColor = System.Drawing.Color.White;
             this.label10.Location = new System.Drawing.Point(25, 5);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(56, 20);
+            this.label10.Size = new System.Drawing.Size(56, 19);
             this.label10.TabIndex = 10;
             this.label10.Text = "Search";
             this.label10.Visible = false;
@@ -525,7 +526,7 @@
             this.txtxplanQty.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtxplanQty.Location = new System.Drawing.Point(481, 102);
             this.txtxplanQty.Name = "txtxplanQty";
-            this.txtxplanQty.Size = new System.Drawing.Size(209, 27);
+            this.txtxplanQty.Size = new System.Drawing.Size(209, 26);
             this.txtxplanQty.TabIndex = 280;
             // 
             // label15
@@ -534,7 +535,7 @@
             this.label15.ForeColor = System.Drawing.Color.Black;
             this.label15.Location = new System.Drawing.Point(403, 105);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(74, 20);
+            this.label15.Size = new System.Drawing.Size(74, 19);
             this.label15.TabIndex = 281;
             this.label15.Text = "Plan Qty :";
             // 
@@ -546,7 +547,7 @@
             this.textBox2.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBox2.Location = new System.Drawing.Point(481, 71);
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(209, 27);
+            this.textBox2.Size = new System.Drawing.Size(209, 26);
             this.textBox2.TabIndex = 278;
             // 
             // txtPartNo
@@ -557,7 +558,7 @@
             this.txtPartNo.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPartNo.Location = new System.Drawing.Point(106, 70);
             this.txtPartNo.Name = "txtPartNo";
-            this.txtPartNo.Size = new System.Drawing.Size(246, 27);
+            this.txtPartNo.Size = new System.Drawing.Size(246, 26);
             this.txtPartNo.TabIndex = 277;
             // 
             // Pq_dRevDate
@@ -568,16 +569,16 @@
             this.Pq_dRevDate.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Pq_dRevDate.Location = new System.Drawing.Point(871, 70);
             this.Pq_dRevDate.Name = "Pq_dRevDate";
-            this.Pq_dRevDate.Size = new System.Drawing.Size(174, 27);
+            this.Pq_dRevDate.Size = new System.Drawing.Size(174, 26);
             this.Pq_dRevDate.TabIndex = 17;
             this.Pq_dRevDate.Text = "02.01.2016";
             this.Pq_dRevDate.TextChanged += new System.EventHandler(this.Pq_dRevDate_TextChanged);
             // 
             // dataGridView1
             // 
-            this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-                        | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
             this.dataGridView1.Location = new System.Drawing.Point(3, 164);
@@ -594,7 +595,7 @@
             this.Pq_RequestNo.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Pq_RequestNo.Location = new System.Drawing.Point(530, 250);
             this.Pq_RequestNo.Name = "Pq_RequestNo";
-            this.Pq_RequestNo.Size = new System.Drawing.Size(209, 27);
+            this.Pq_RequestNo.Size = new System.Drawing.Size(209, 26);
             this.Pq_RequestNo.TabIndex = 12;
             this.Pq_RequestNo.Visible = false;
             // 
@@ -604,7 +605,7 @@
             this.label12.ForeColor = System.Drawing.Color.Black;
             this.label12.Location = new System.Drawing.Point(345, 4);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(131, 20);
+            this.label12.Size = new System.Drawing.Size(131, 19);
             this.label12.TabIndex = 276;
             this.label12.Text = "Intrument Name :";
             // 
@@ -616,7 +617,7 @@
             this.Pq_vRevNo.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Pq_vRevNo.Location = new System.Drawing.Point(816, 70);
             this.Pq_vRevNo.Name = "Pq_vRevNo";
-            this.Pq_vRevNo.Size = new System.Drawing.Size(52, 27);
+            this.Pq_vRevNo.Size = new System.Drawing.Size(52, 26);
             this.Pq_vRevNo.TabIndex = 16;
             this.Pq_vRevNo.Text = "01";
             this.Pq_vRevNo.TextChanged += new System.EventHandler(this.Pq_vRevNo_TextChanged);
@@ -627,7 +628,7 @@
             this.label9.ForeColor = System.Drawing.Color.Black;
             this.label9.Location = new System.Drawing.Point(694, 73);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(115, 20);
+            this.label9.Size = new System.Drawing.Size(115, 19);
             this.label9.TabIndex = 270;
             this.label9.Text = "Rev No / Date :";
             this.label9.Click += new System.EventHandler(this.label9_Click);
@@ -640,7 +641,7 @@
             this.Pq_vDocNo.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Pq_vDocNo.Location = new System.Drawing.Point(816, 38);
             this.Pq_vDocNo.Name = "Pq_vDocNo";
-            this.Pq_vDocNo.Size = new System.Drawing.Size(229, 27);
+            this.Pq_vDocNo.Size = new System.Drawing.Size(229, 26);
             this.Pq_vDocNo.TabIndex = 15;
             this.Pq_vDocNo.Text = "F/PRD/07";
             this.Pq_vDocNo.TextChanged += new System.EventHandler(this.Pq_vDocNo_TextChanged);
@@ -651,7 +652,7 @@
             this.label6.ForeColor = System.Drawing.Color.Black;
             this.label6.Location = new System.Drawing.Point(741, 41);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(68, 20);
+            this.label6.Size = new System.Drawing.Size(68, 19);
             this.label6.TabIndex = 266;
             this.label6.Text = "Doc No :";
             this.label6.Click += new System.EventHandler(this.label6_Click);
@@ -664,7 +665,7 @@
             this.txtRCNo.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtRCNo.Location = new System.Drawing.Point(481, 39);
             this.txtRCNo.Name = "txtRCNo";
-            this.txtRCNo.Size = new System.Drawing.Size(209, 27);
+            this.txtRCNo.Size = new System.Drawing.Size(209, 26);
             this.txtRCNo.TabIndex = 13;
             // 
             // label2
@@ -673,7 +674,7 @@
             this.label2.ForeColor = System.Drawing.Color.Black;
             this.label2.Location = new System.Drawing.Point(358, 43);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(119, 20);
+            this.label2.Size = new System.Drawing.Size(119, 19);
             this.label2.TabIndex = 262;
             this.label2.Text = "Route Card No :";
             // 
@@ -683,7 +684,7 @@
             this.label4.ForeColor = System.Drawing.Color.Black;
             this.label4.Location = new System.Drawing.Point(391, 75);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(86, 20);
+            this.label4.Size = new System.Drawing.Size(86, 19);
             this.label4.TabIndex = 263;
             this.label4.Text = "Start Date :";
             // 
@@ -695,7 +696,7 @@
             this.txtModel.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtModel.Location = new System.Drawing.Point(106, 104);
             this.txtModel.Name = "txtModel";
-            this.txtModel.Size = new System.Drawing.Size(246, 27);
+            this.txtModel.Size = new System.Drawing.Size(246, 26);
             this.txtModel.TabIndex = 4;
             // 
             // txtPartName
@@ -706,7 +707,7 @@
             this.txtPartName.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPartName.Location = new System.Drawing.Point(106, 38);
             this.txtPartName.Name = "txtPartName";
-            this.txtPartName.Size = new System.Drawing.Size(246, 27);
+            this.txtPartName.Size = new System.Drawing.Size(246, 26);
             this.txtPartName.TabIndex = 3;
             // 
             // label1
@@ -715,7 +716,7 @@
             this.label1.ForeColor = System.Drawing.Color.Black;
             this.label1.Location = new System.Drawing.Point(35, 41);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(70, 20);
+            this.label1.Size = new System.Drawing.Size(70, 19);
             this.label1.TabIndex = 255;
             this.label1.Text = "Part No :";
             // 
@@ -725,7 +726,7 @@
             this.label3.ForeColor = System.Drawing.Color.Black;
             this.label3.Location = new System.Drawing.Point(15, 74);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(90, 20);
+            this.label3.Size = new System.Drawing.Size(90, 19);
             this.label3.TabIndex = 256;
             this.label3.Text = "Part Name :";
             // 
@@ -735,7 +736,7 @@
             this.label8.ForeColor = System.Drawing.Color.Black;
             this.label8.Location = new System.Drawing.Point(45, 107);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(60, 20);
+            this.label8.Size = new System.Drawing.Size(60, 19);
             this.label8.TabIndex = 257;
             this.label8.Text = "Model :";
             // 
@@ -746,7 +747,7 @@
             this.label64.ForeColor = System.Drawing.Color.Red;
             this.label64.Location = new System.Drawing.Point(22, 38);
             this.label64.Name = "label64";
-            this.label64.Size = new System.Drawing.Size(22, 26);
+            this.label64.Size = new System.Drawing.Size(22, 25);
             this.label64.TabIndex = 258;
             this.label64.Text = "*";
             // 
@@ -757,7 +758,7 @@
             this.label65.ForeColor = System.Drawing.Color.Red;
             this.label65.Location = new System.Drawing.Point(-1, 71);
             this.label65.Name = "label65";
-            this.label65.Size = new System.Drawing.Size(22, 26);
+            this.label65.Size = new System.Drawing.Size(22, 25);
             this.label65.TabIndex = 259;
             this.label65.Text = "*";
             // 
@@ -814,14 +815,14 @@
             this.label5.ForeColor = System.Drawing.Color.Black;
             this.label5.Location = new System.Drawing.Point(23, 6);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(157, 20);
+            this.label5.Size = new System.Drawing.Size(157, 19);
             this.label5.TabIndex = 2;
             this.label5.Text = "Inprocess Inpection";
             // 
             // panel8
             // 
-            this.panel8.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel8.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel8.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.panel8.Location = new System.Drawing.Point(5, 31);
             this.panel8.Name = "panel8";
@@ -830,7 +831,7 @@
             // 
             // Inprocess_Inspection_Entry
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 19F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1180, 649);
             this.Controls.Add(this.panel6);

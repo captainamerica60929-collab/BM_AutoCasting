@@ -54,12 +54,12 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.button4 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.label10 = new System.Windows.Forms.Label();
             this.btnDisplay = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.panel2.SuspendLayout();
@@ -88,6 +88,7 @@
             this.dtpFrom.Name = "dtpFrom";
             this.dtpFrom.Size = new System.Drawing.Size(125, 23);
             this.dtpFrom.TabIndex = 6;
+            this.dtpFrom.ValueChanged += new System.EventHandler(this.dtpFrom_ValueChanged);
             // 
             // label2
             // 
@@ -99,6 +100,7 @@
             this.label2.Size = new System.Drawing.Size(86, 16);
             this.label2.TabIndex = 5;
             this.label2.Text = "From Date :";
+            this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // panel7
             // 
@@ -107,6 +109,7 @@
             this.panel7.Name = "panel7";
             this.panel7.Size = new System.Drawing.Size(12, 13);
             this.panel7.TabIndex = 120;
+            this.panel7.Paint += new System.Windows.Forms.PaintEventHandler(this.panel7_Paint);
             // 
             // panel8
             // 
@@ -117,6 +120,7 @@
             this.panel8.Name = "panel8";
             this.panel8.Size = new System.Drawing.Size(942, 2);
             this.panel8.TabIndex = 121;
+            this.panel8.Paint += new System.Windows.Forms.PaintEventHandler(this.panel8_Paint);
             // 
             // label8
             // 
@@ -127,6 +131,7 @@
             this.label8.Size = new System.Drawing.Size(153, 19);
             this.label8.TabIndex = 119;
             this.label8.Text = "Raw Material Stock";
+            this.label8.Click += new System.EventHandler(this.label8_Click);
             // 
             // textBoxX1
             // 
@@ -151,6 +156,7 @@
             this.statusStrip1.Size = new System.Drawing.Size(951, 22);
             this.statusStrip1.TabIndex = 475;
             this.statusStrip1.Text = "statusStrip1";
+            this.statusStrip1.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.statusStrip1_ItemClicked);
             // 
             // txt_Rows
             // 
@@ -164,6 +170,7 @@
             this.txt_Rows.TabIndex = 476;
             this.txt_Rows.Text = "Rows :";
             this.txt_Rows.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.txt_Rows.Click += new System.EventHandler(this.txt_Rows_Click);
             // 
             // todate
             // 
@@ -175,6 +182,7 @@
             this.todate.Name = "todate";
             this.todate.Size = new System.Drawing.Size(125, 23);
             this.todate.TabIndex = 478;
+            this.todate.ValueChanged += new System.EventHandler(this.todate_ValueChanged);
             // 
             // label1
             // 
@@ -186,6 +194,7 @@
             this.label1.Size = new System.Drawing.Size(70, 16);
             this.label1.TabIndex = 477;
             this.label1.Text = "To Date :";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // label6
             // 
@@ -198,6 +207,7 @@
             this.label6.TabIndex = 483;
             this.label6.Text = "Total :";
             this.label6.Visible = false;
+            this.label6.Click += new System.EventHandler(this.label6_Click);
             // 
             // label4
             // 
@@ -210,6 +220,7 @@
             this.label4.TabIndex = 481;
             this.label4.Text = "Absent :";
             this.label4.Visible = false;
+            this.label4.Click += new System.EventHandler(this.label4_Click);
             // 
             // label3
             // 
@@ -222,6 +233,7 @@
             this.label3.TabIndex = 479;
             this.label3.Text = "Present :";
             this.label3.Visible = false;
+            this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // label5
             // 
@@ -235,6 +247,7 @@
             this.label5.TabIndex = 484;
             this.label5.Text = "-";
             this.label5.Visible = false;
+            this.label5.Click += new System.EventHandler(this.label5_Click);
             // 
             // label7
             // 
@@ -248,6 +261,7 @@
             this.label7.TabIndex = 485;
             this.label7.Text = "-";
             this.label7.Visible = false;
+            this.label7.Click += new System.EventHandler(this.label7_Click);
             // 
             // label9
             // 
@@ -261,6 +275,7 @@
             this.label9.TabIndex = 486;
             this.label9.Text = "-";
             this.label9.Visible = false;
+            this.label9.Click += new System.EventHandler(this.label9_Click);
             // 
             // button7
             // 
@@ -277,6 +292,7 @@
             this.button7.TabIndex = 474;
             this.button7.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.button7.UseVisualStyleBackColor = true;
+            this.button7.Click += new System.EventHandler(this.button7_Click);
             // 
             // button10
             // 
@@ -363,6 +379,7 @@
             this.panel1.Size = new System.Drawing.Size(781, 197);
             this.panel1.TabIndex = 487;
             this.panel1.Visible = false;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // dataGridView2
             // 
@@ -374,6 +391,7 @@
             this.dataGridView2.Name = "dataGridView2";
             this.dataGridView2.Size = new System.Drawing.Size(779, 161);
             this.dataGridView2.TabIndex = 1;
+            this.dataGridView2.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView2_CellContentClick);
             // 
             // panel2
             // 
@@ -388,6 +406,25 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(779, 34);
             this.panel2.TabIndex = 0;
+            this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
+            // 
+            // button4
+            // 
+            this.button4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.button4.FlatAppearance.BorderSize = 0;
+            this.button4.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Green;
+            this.button4.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button4.Image = ((System.Drawing.Image)(resources.GetObject("button4.Image")));
+            this.button4.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button4.Location = new System.Drawing.Point(644, 3);
+            this.button4.Name = "button4";
+            this.button4.Size = new System.Drawing.Size(74, 27);
+            this.button4.TabIndex = 491;
+            this.button4.Text = "E&xcel";
+            this.button4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button4.UseVisualStyleBackColor = true;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
             // button2
             // 
@@ -416,6 +453,7 @@
             this.label10.Size = new System.Drawing.Size(164, 19);
             this.label10.TabIndex = 488;
             this.label10.Text = "Raw Material Details";
+            this.label10.Click += new System.EventHandler(this.label10_Click);
             // 
             // btnDisplay
             // 
@@ -467,27 +505,9 @@
             this.button3.UseVisualStyleBackColor = true;
             this.button3.Click += new System.EventHandler(this.button3_Click_1);
             // 
-            // button4
-            // 
-            this.button4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Green;
-            this.button4.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Image = ((System.Drawing.Image)(resources.GetObject("button4.Image")));
-            this.button4.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button4.Location = new System.Drawing.Point(644, 3);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(74, 27);
-            this.button4.TabIndex = 491;
-            this.button4.Text = "E&xcel";
-            this.button4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button4.UseVisualStyleBackColor = true;
-            this.button4.Click += new System.EventHandler(this.button4_Click);
-            // 
             // Current_Stock
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 19F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 19F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(242)))), ((int)(((byte)(244)))));
             this.ClientSize = new System.Drawing.Size(951, 394);

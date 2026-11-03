@@ -999,7 +999,7 @@
             "Sub Part",
             "Cosumable",
             "Raw Material",
-            "Others"});
+            "Out Source"});
             this.PO_NO.Location = new System.Drawing.Point(528, 6);
             this.PO_NO.Name = "PO_NO";
             this.PO_NO.Size = new System.Drawing.Size(222, 27);
@@ -1577,7 +1577,7 @@
             this.label11.ForeColor = System.Drawing.Color.Black;
             this.label11.Location = new System.Drawing.Point(509, 9);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(117, 16);
+            this.label11.Size = new System.Drawing.Size(118, 16);
             this.label11.TabIndex = 2;
             this.label11.Text = "Amendment No :";
             this.label11.Visible = false;
@@ -1685,7 +1685,7 @@
             this.label14.ForeColor = System.Drawing.Color.Black;
             this.label14.Location = new System.Drawing.Point(186, 9);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(131, 16);
+            this.label14.Size = new System.Drawing.Size(132, 16);
             this.label14.TabIndex = 0;
             this.label14.Text = "Amendment Date :";
             this.label14.Visible = false;

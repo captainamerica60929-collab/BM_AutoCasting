@@ -213,7 +213,7 @@
             "RM INSPECTION",
             "INPROCESS INSPECTION",
             "FINAL INSPECTION",
-            "B/O INSPECTION",
+            "Out Source INSPECTION",
             "Sub Part"});
             this.MS_vInspection_Type.Location = new System.Drawing.Point(135, 39);
             this.MS_vInspection_Type.Name = "MS_vInspection_Type";

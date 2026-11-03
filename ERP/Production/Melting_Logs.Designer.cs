@@ -32,11 +32,7 @@ namespace CRM_App.Production
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Melting_Logs));
             this.Production_time = new System.Windows.Forms.TextBox();
             this.label18 = new System.Windows.Forms.Label();
-            this.label19 = new System.Windows.Forms.Label();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.label21 = new System.Windows.Forms.Label();
-            this.label20 = new System.Windows.Forms.Label();
-            this.label22 = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
             this.label29 = new System.Windows.Forms.Label();
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
@@ -46,6 +42,7 @@ namespace CRM_App.Production
             this.label31 = new System.Windows.Forms.Label();
             this.label32 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.button1 = new System.Windows.Forms.Button();
             this.panel9 = new System.Windows.Forms.Panel();
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.label48 = new System.Windows.Forms.Label();
@@ -65,6 +62,37 @@ namespace CRM_App.Production
             this.Transfer_Temp_C = new System.Windows.Forms.TextBox();
             this.label12 = new System.Windows.Forms.Label();
             this.panel6 = new System.Windows.Forms.Panel();
+            this.label47 = new System.Windows.Forms.Label();
+            this.label46 = new System.Windows.Forms.Label();
+            this.Degassing_Duration_Min = new System.Windows.Forms.TextBox();
+            this.Test_Piece_Result = new System.Windows.Forms.TextBox();
+            this.label45 = new System.Windows.Forms.Label();
+            this.label44 = new System.Windows.Forms.Label();
+            this.Degassing_Gas_Pressure_Kg = new System.Windows.Forms.TextBox();
+            this.label43 = new System.Windows.Forms.Label();
+            this.label40 = new System.Windows.Forms.Label();
+            this.Waiting_Time_Min = new System.Windows.Forms.TextBox();
+            this.Done_By = new System.Windows.Forms.TextBox();
+            this.label39 = new System.Windows.Forms.Label();
+            this.label36 = new System.Windows.Forms.Label();
+            this.label38 = new System.Windows.Forms.Label();
+            this.label37 = new System.Windows.Forms.Label();
+            this.GR271_Coverall_Qty_Grams = new System.Windows.Forms.TextBox();
+            this.Metal_Temperature_C = new System.Windows.Forms.TextBox();
+            this.label30 = new System.Windows.Forms.Label();
+            this.label14 = new System.Windows.Forms.Label();
+            this.Metal_Mixing_Input_Rejection = new System.Windows.Forms.TextBox();
+            this.Metal_Mixing_Input_Overflows_Chill_Vents = new System.Windows.Forms.TextBox();
+            this.Metal_Mixing_Input_Runner = new System.Windows.Forms.TextBox();
+            this.Metal_Mixing_Input_Ingots = new System.Windows.Forms.TextBox();
+            this.label13 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.Melt_Time_Start = new System.Windows.Forms.DateTimePicker();
+            this.Melt_Time_End = new System.Windows.Forms.DateTimePicker();
+            this.button20 = new System.Windows.Forms.Button();
+            this.btnsave = new System.Windows.Forms.Button();
             this.label27 = new System.Windows.Forms.Label();
             this.label26 = new System.Windows.Forms.Label();
             this.label25 = new System.Windows.Forms.Label();
@@ -85,47 +113,13 @@ namespace CRM_App.Production
             this.label8 = new System.Windows.Forms.Label();
             this.label64 = new System.Windows.Forms.Label();
             this.label65 = new System.Windows.Forms.Label();
+            this.button10 = new System.Windows.Forms.Button();
+            this.button8 = new System.Windows.Forms.Button();
             this.panel7 = new System.Windows.Forms.Panel();
             this.label5 = new System.Windows.Forms.Label();
             this.panel8 = new System.Windows.Forms.Panel();
-            this.button20 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.btnsave = new System.Windows.Forms.Button();
-            this.button10 = new System.Windows.Forms.Button();
-            this.button8 = new System.Windows.Forms.Button();
-            this.Melt_Time_End = new System.Windows.Forms.DateTimePicker();
-            this.Melt_Time_Start = new System.Windows.Forms.DateTimePicker();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.Metal_Mixing_Input_Ingots = new System.Windows.Forms.TextBox();
-            this.Metal_Mixing_Input_Runner = new System.Windows.Forms.TextBox();
-            this.Metal_Mixing_Input_Overflows_Chill_Vents = new System.Windows.Forms.TextBox();
-            this.Metal_Mixing_Input_Rejection = new System.Windows.Forms.TextBox();
-            this.label14 = new System.Windows.Forms.Label();
-            this.label30 = new System.Windows.Forms.Label();
-            this.Metal_Temperature_C = new System.Windows.Forms.TextBox();
-            this.GR271_Coverall_Qty_Grams = new System.Windows.Forms.TextBox();
-            this.label37 = new System.Windows.Forms.Label();
-            this.label38 = new System.Windows.Forms.Label();
-            this.label36 = new System.Windows.Forms.Label();
-            this.label39 = new System.Windows.Forms.Label();
-            this.Done_By = new System.Windows.Forms.TextBox();
-            this.Waiting_Time_Min = new System.Windows.Forms.TextBox();
-            this.label40 = new System.Windows.Forms.Label();
-            this.label43 = new System.Windows.Forms.Label();
-            this.Degassing_Gas_Pressure_Kg = new System.Windows.Forms.TextBox();
-            this.label44 = new System.Windows.Forms.Label();
-            this.label45 = new System.Windows.Forms.Label();
-            this.Test_Piece_Result = new System.Windows.Forms.TextBox();
-            this.Degassing_Duration_Min = new System.Windows.Forms.TextBox();
-            this.label46 = new System.Windows.Forms.Label();
-            this.label47 = new System.Windows.Forms.Label();
-            this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.panel3.SuspendLayout();
-            this.panel9.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel6.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -155,68 +149,17 @@ namespace CRM_App.Production
             this.label18.TabIndex = 285;
             this.label18.Text = "Melting Log Details";
             // 
-            // label19
-            // 
-            this.label19.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label19.AutoSize = true;
-            this.label19.Font = new System.Drawing.Font("Verdana", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label19.ForeColor = System.Drawing.Color.Black;
-            this.label19.Location = new System.Drawing.Point(452, 7);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(112, 18);
-            this.label19.TabIndex = 285;
-            this.label19.Text = "Shift Details";
-            // 
             // panel4
             // 
             this.panel4.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel4.BackColor = System.Drawing.SystemColors.MenuBar;
             this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel4.Controls.Add(this.label19);
             this.panel4.Font = new System.Drawing.Font("Cambria", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.panel4.Location = new System.Drawing.Point(120, -1);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(1000, 36);
             this.panel4.TabIndex = 286;
-            // 
-            // label21
-            // 
-            this.label21.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.label21.AutoSize = true;
-            this.label21.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label21.ForeColor = System.Drawing.Color.Black;
-            this.label21.Location = new System.Drawing.Point(336, 6);
-            this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(124, 16);
-            this.label21.TabIndex = 286;
-            this.label21.Text = "OK Quantity(Nos)";
-            this.label21.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label20
-            // 
-            this.label20.AutoSize = true;
-            this.label20.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label20.ForeColor = System.Drawing.Color.Black;
-            this.label20.Location = new System.Drawing.Point(50, 6);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(150, 16);
-            this.label20.TabIndex = 285;
-            this.label20.Text = "Shift In-charge Name";
-            // 
-            // label22
-            // 
-            this.label22.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label22.AutoSize = true;
-            this.label22.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label22.ForeColor = System.Drawing.Color.Black;
-            this.label22.Location = new System.Drawing.Point(815, 6);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(167, 16);
-            this.label22.TabIndex = 287;
-            this.label22.Text = "Rejection Quantity(Nos)";
             // 
             // label23
             // 
@@ -322,15 +265,30 @@ namespace CRM_App.Production
             this.panel3.TabIndex = 292;
             this.panel3.Visible = false;
             // 
+            // button1
+            // 
+            this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Green;
+            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.ForeColor = System.Drawing.SystemColors.WindowText;
+            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
+            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button1.Location = new System.Drawing.Point(760, 3);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(81, 30);
+            this.button1.TabIndex = 118;
+            this.button1.Text = "Close";
+            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button1.UseVisualStyleBackColor = true;
+            // 
             // panel9
             // 
             this.panel9.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel9.BackColor = System.Drawing.SystemColors.MenuBar;
             this.panel9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel9.Controls.Add(this.label21);
-            this.panel9.Controls.Add(this.label20);
-            this.panel9.Controls.Add(this.label22);
             this.panel9.Font = new System.Drawing.Font("Cambria", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.panel9.Location = new System.Drawing.Point(120, 34);
             this.panel9.Name = "panel9";
@@ -512,11 +470,11 @@ namespace CRM_App.Production
             // 
             this.label12.AutoSize = true;
             this.label12.ForeColor = System.Drawing.Color.Black;
-            this.label12.Location = new System.Drawing.Point(373, 7);
+            this.label12.Location = new System.Drawing.Point(369, 7);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(118, 19);
+            this.label12.Size = new System.Drawing.Size(146, 19);
             this.label12.TabIndex = 276;
-            this.label12.Text = "Transfer Temp :";
+            this.label12.Text = "Transfer Temp (*C):";
             // 
             // panel6
             // 
@@ -607,6 +565,331 @@ namespace CRM_App.Production
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(1370, 749);
             this.panel6.TabIndex = 2;
+            // 
+            // label47
+            // 
+            this.label47.AutoSize = true;
+            this.label47.Font = new System.Drawing.Font("Cambria", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label47.ForeColor = System.Drawing.Color.Black;
+            this.label47.Location = new System.Drawing.Point(231, 149);
+            this.label47.Name = "label47";
+            this.label47.Size = new System.Drawing.Size(99, 14);
+            this.label47.TabIndex = 346;
+            this.label47.Text = "Scrap 40% (Max)";
+            // 
+            // label46
+            // 
+            this.label46.AutoSize = true;
+            this.label46.Font = new System.Drawing.Font("Cambria", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label46.ForeColor = System.Drawing.Color.Black;
+            this.label46.Location = new System.Drawing.Point(24, 146);
+            this.label46.Name = "label46";
+            this.label46.Size = new System.Drawing.Size(126, 14);
+            this.label46.TabIndex = 345;
+            this.label46.Text = "Virgin alloy 60% (Min)";
+            // 
+            // Degassing_Duration_Min
+            // 
+            this.Degassing_Duration_Min.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.Degassing_Duration_Min.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Degassing_Duration_Min.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Degassing_Duration_Min.Location = new System.Drawing.Point(1149, 176);
+            this.Degassing_Duration_Min.Name = "Degassing_Duration_Min";
+            this.Degassing_Duration_Min.Size = new System.Drawing.Size(127, 26);
+            this.Degassing_Duration_Min.TabIndex = 19;
+            // 
+            // Test_Piece_Result
+            // 
+            this.Test_Piece_Result.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.Test_Piece_Result.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Test_Piece_Result.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Test_Piece_Result.Location = new System.Drawing.Point(1165, 144);
+            this.Test_Piece_Result.Name = "Test_Piece_Result";
+            this.Test_Piece_Result.Size = new System.Drawing.Size(127, 26);
+            this.Test_Piece_Result.TabIndex = 18;
+            // 
+            // label45
+            // 
+            this.label45.AutoSize = true;
+            this.label45.ForeColor = System.Drawing.Color.Black;
+            this.label45.Location = new System.Drawing.Point(1060, 146);
+            this.label45.Name = "label45";
+            this.label45.Size = new System.Drawing.Size(99, 19);
+            this.label45.TabIndex = 344;
+            this.label45.Text = "Test Piece R :";
+            // 
+            // label44
+            // 
+            this.label44.AutoSize = true;
+            this.label44.ForeColor = System.Drawing.Color.Black;
+            this.label44.Location = new System.Drawing.Point(1070, 181);
+            this.label44.Name = "label44";
+            this.label44.Size = new System.Drawing.Size(79, 19);
+            this.label44.TabIndex = 343;
+            this.label44.Text = "Duration :";
+            // 
+            // Degassing_Gas_Pressure_Kg
+            // 
+            this.Degassing_Gas_Pressure_Kg.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.Degassing_Gas_Pressure_Kg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Degassing_Gas_Pressure_Kg.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Degassing_Gas_Pressure_Kg.Location = new System.Drawing.Point(932, 179);
+            this.Degassing_Gas_Pressure_Kg.Name = "Degassing_Gas_Pressure_Kg";
+            this.Degassing_Gas_Pressure_Kg.Size = new System.Drawing.Size(127, 26);
+            this.Degassing_Gas_Pressure_Kg.TabIndex = 17;
+            // 
+            // label43
+            // 
+            this.label43.AutoSize = true;
+            this.label43.ForeColor = System.Drawing.Color.Black;
+            this.label43.Location = new System.Drawing.Point(819, 189);
+            this.label43.Name = "label43";
+            this.label43.Size = new System.Drawing.Size(100, 19);
+            this.label43.TabIndex = 341;
+            this.label43.Text = "Gas Pressure";
+            // 
+            // label40
+            // 
+            this.label40.AutoSize = true;
+            this.label40.ForeColor = System.Drawing.Color.Black;
+            this.label40.Location = new System.Drawing.Point(829, 170);
+            this.label40.Name = "label40";
+            this.label40.Size = new System.Drawing.Size(90, 19);
+            this.label40.TabIndex = 340;
+            this.label40.Text = "Degrassing ";
+            // 
+            // Waiting_Time_Min
+            // 
+            this.Waiting_Time_Min.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.Waiting_Time_Min.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Waiting_Time_Min.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Waiting_Time_Min.Location = new System.Drawing.Point(932, 141);
+            this.Waiting_Time_Min.Name = "Waiting_Time_Min";
+            this.Waiting_Time_Min.Size = new System.Drawing.Size(127, 26);
+            this.Waiting_Time_Min.TabIndex = 16;
+            // 
+            // Done_By
+            // 
+            this.Done_By.BackColor = System.Drawing.Color.White;
+            this.Done_By.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Done_By.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Done_By.Location = new System.Drawing.Point(1272, 110);
+            this.Done_By.Name = "Done_By";
+            this.Done_By.Size = new System.Drawing.Size(94, 26);
+            this.Done_By.TabIndex = 21;
+            // 
+            // label39
+            // 
+            this.label39.AutoSize = true;
+            this.label39.ForeColor = System.Drawing.Color.Black;
+            this.label39.Location = new System.Drawing.Point(1201, 111);
+            this.label39.Name = "label39";
+            this.label39.Size = new System.Drawing.Size(75, 19);
+            this.label39.TabIndex = 337;
+            this.label39.Text = "Done by :";
+            // 
+            // label36
+            // 
+            this.label36.AutoSize = true;
+            this.label36.ForeColor = System.Drawing.Color.Black;
+            this.label36.Location = new System.Drawing.Point(1237, 47);
+            this.label36.Name = "label36";
+            this.label36.Size = new System.Drawing.Size(92, 19);
+            this.label36.TabIndex = 336;
+            this.label36.Text = "Verified by :";
+            // 
+            // label38
+            // 
+            this.label38.AutoSize = true;
+            this.label38.ForeColor = System.Drawing.Color.Black;
+            this.label38.Location = new System.Drawing.Point(819, 143);
+            this.label38.Name = "label38";
+            this.label38.Size = new System.Drawing.Size(107, 19);
+            this.label38.TabIndex = 335;
+            this.label38.Text = "Waiting Time :";
+            // 
+            // label37
+            // 
+            this.label37.AutoSize = true;
+            this.label37.Font = new System.Drawing.Font("Cambria", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label37.ForeColor = System.Drawing.Color.Black;
+            this.label37.Location = new System.Drawing.Point(447, 168);
+            this.label37.Name = "label37";
+            this.label37.Size = new System.Drawing.Size(128, 15);
+            this.label37.TabIndex = 334;
+            this.label37.Text = "GR 271 Coverall Qty  :";
+            // 
+            // GR271_Coverall_Qty_Grams
+            // 
+            this.GR271_Coverall_Qty_Grams.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.GR271_Coverall_Qty_Grams.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.GR271_Coverall_Qty_Grams.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.GR271_Coverall_Qty_Grams.Location = new System.Drawing.Point(578, 168);
+            this.GR271_Coverall_Qty_Grams.Name = "GR271_Coverall_Qty_Grams";
+            this.GR271_Coverall_Qty_Grams.Size = new System.Drawing.Size(237, 26);
+            this.GR271_Coverall_Qty_Grams.TabIndex = 7;
+            // 
+            // Metal_Temperature_C
+            // 
+            this.Metal_Temperature_C.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.Metal_Temperature_C.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Metal_Temperature_C.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Metal_Temperature_C.Location = new System.Drawing.Point(578, 136);
+            this.Metal_Temperature_C.Name = "Metal_Temperature_C";
+            this.Metal_Temperature_C.Size = new System.Drawing.Size(237, 26);
+            this.Metal_Temperature_C.TabIndex = 6;
+            // 
+            // label30
+            // 
+            this.label30.AutoSize = true;
+            this.label30.ForeColor = System.Drawing.Color.Black;
+            this.label30.Location = new System.Drawing.Point(442, 138);
+            this.label30.Name = "label30";
+            this.label30.Size = new System.Drawing.Size(133, 19);
+            this.label30.TabIndex = 331;
+            this.label30.Text = "Metal Temp (*C)  :";
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.ForeColor = System.Drawing.Color.Black;
+            this.label14.Location = new System.Drawing.Point(368, 160);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(73, 19);
+            this.label14.TabIndex = 330;
+            this.label14.Text = "Rejection";
+            // 
+            // Metal_Mixing_Input_Rejection
+            // 
+            this.Metal_Mixing_Input_Rejection.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.Metal_Mixing_Input_Rejection.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Metal_Mixing_Input_Rejection.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Metal_Mixing_Input_Rejection.Location = new System.Drawing.Point(344, 182);
+            this.Metal_Mixing_Input_Rejection.Name = "Metal_Mixing_Input_Rejection";
+            this.Metal_Mixing_Input_Rejection.Size = new System.Drawing.Size(105, 26);
+            this.Metal_Mixing_Input_Rejection.TabIndex = 11;
+            // 
+            // Metal_Mixing_Input_Overflows_Chill_Vents
+            // 
+            this.Metal_Mixing_Input_Overflows_Chill_Vents.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.Metal_Mixing_Input_Overflows_Chill_Vents.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Metal_Mixing_Input_Overflows_Chill_Vents.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Metal_Mixing_Input_Overflows_Chill_Vents.Location = new System.Drawing.Point(233, 182);
+            this.Metal_Mixing_Input_Overflows_Chill_Vents.Name = "Metal_Mixing_Input_Overflows_Chill_Vents";
+            this.Metal_Mixing_Input_Overflows_Chill_Vents.Size = new System.Drawing.Size(105, 26);
+            this.Metal_Mixing_Input_Overflows_Chill_Vents.TabIndex = 10;
+            // 
+            // Metal_Mixing_Input_Runner
+            // 
+            this.Metal_Mixing_Input_Runner.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.Metal_Mixing_Input_Runner.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Metal_Mixing_Input_Runner.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Metal_Mixing_Input_Runner.Location = new System.Drawing.Point(120, 182);
+            this.Metal_Mixing_Input_Runner.Name = "Metal_Mixing_Input_Runner";
+            this.Metal_Mixing_Input_Runner.Size = new System.Drawing.Size(105, 26);
+            this.Metal_Mixing_Input_Runner.TabIndex = 9;
+            // 
+            // Metal_Mixing_Input_Ingots
+            // 
+            this.Metal_Mixing_Input_Ingots.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            this.Metal_Mixing_Input_Ingots.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Metal_Mixing_Input_Ingots.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Metal_Mixing_Input_Ingots.Location = new System.Drawing.Point(9, 182);
+            this.Metal_Mixing_Input_Ingots.Name = "Metal_Mixing_Input_Ingots";
+            this.Metal_Mixing_Input_Ingots.Size = new System.Drawing.Size(105, 26);
+            this.Metal_Mixing_Input_Ingots.TabIndex = 8;
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.ForeColor = System.Drawing.Color.Black;
+            this.label13.Location = new System.Drawing.Point(139, 160);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(61, 19);
+            this.label13.TabIndex = 325;
+            this.label13.Text = "Runner";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.ForeColor = System.Drawing.Color.Black;
+            this.label11.Location = new System.Drawing.Point(212, 160);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(155, 19);
+            this.label11.TabIndex = 324;
+            this.label11.Text = "Over flow/Chill vents";
+            this.label11.Click += new System.EventHandler(this.label11_Click);
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.ForeColor = System.Drawing.Color.Black;
+            this.label9.Location = new System.Drawing.Point(35, 162);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(52, 19);
+            this.label9.TabIndex = 323;
+            this.label9.Text = "Ingots";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.ForeColor = System.Drawing.Color.Black;
+            this.label7.Location = new System.Drawing.Point(1090, 48);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(44, 19);
+            this.label7.TabIndex = 322;
+            this.label7.Text = "End :";
+            // 
+            // Melt_Time_Start
+            // 
+            this.Melt_Time_Start.CustomFormat = "dd/MM/yyyy h:mm tt";
+            this.Melt_Time_Start.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.Melt_Time_Start.Location = new System.Drawing.Point(840, 73);
+            this.Melt_Time_Start.Name = "Melt_Time_Start";
+            this.Melt_Time_Start.Size = new System.Drawing.Size(182, 26);
+            this.Melt_Time_Start.TabIndex = 12;
+            // 
+            // Melt_Time_End
+            // 
+            this.Melt_Time_End.CustomFormat = "dd/MM/yyyy h:mm tt";
+            this.Melt_Time_End.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.Melt_Time_End.Location = new System.Drawing.Point(1038, 70);
+            this.Melt_Time_End.Name = "Melt_Time_End";
+            this.Melt_Time_End.Size = new System.Drawing.Size(194, 26);
+            this.Melt_Time_End.TabIndex = 13;
+            // 
+            // button20
+            // 
+            this.button20.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Green;
+            this.button20.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.button20.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button20.ForeColor = System.Drawing.Color.Black;
+            this.button20.Image = ((System.Drawing.Image)(resources.GetObject("button20.Image")));
+            this.button20.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button20.Location = new System.Drawing.Point(1038, 4);
+            this.button20.Name = "button20";
+            this.button20.Size = new System.Drawing.Size(34, 28);
+            this.button20.TabIndex = 314;
+            this.button20.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button20.UseVisualStyleBackColor = true;
+            this.button20.Visible = false;
+            // 
+            // btnsave
+            // 
+            this.btnsave.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Green;
+            this.btnsave.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnsave.ForeColor = System.Drawing.Color.Black;
+            this.btnsave.Image = ((System.Drawing.Image)(resources.GetObject("btnsave.Image")));
+            this.btnsave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnsave.Location = new System.Drawing.Point(1277, 177);
+            this.btnsave.Name = "btnsave";
+            this.btnsave.Size = new System.Drawing.Size(89, 29);
+            this.btnsave.TabIndex = 23;
+            this.btnsave.Text = "&Save    ";
+            this.btnsave.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnsave.UseVisualStyleBackColor = true;
+            this.btnsave.Click += new System.EventHandler(this.btnsave_Click);
             // 
             // label27
             // 
@@ -824,86 +1107,6 @@ namespace CRM_App.Production
             this.label65.TabIndex = 259;
             this.label65.Text = "*";
             // 
-            // panel7
-            // 
-            this.panel7.BackColor = System.Drawing.Color.Firebrick;
-            this.panel7.Location = new System.Drawing.Point(9, 10);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(12, 13);
-            this.panel7.TabIndex = 3;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.Black;
-            this.label5.Location = new System.Drawing.Point(23, 6);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(139, 19);
-            this.label5.TabIndex = 2;
-            this.label5.Text = "Melting Log Entry";
-            // 
-            // panel8
-            // 
-            this.panel8.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel8.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.panel8.Location = new System.Drawing.Point(5, 31);
-            this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(1359, 2);
-            this.panel8.TabIndex = 1;
-            // 
-            // button20
-            // 
-            this.button20.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Green;
-            this.button20.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.button20.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button20.ForeColor = System.Drawing.Color.Black;
-            this.button20.Image = ((System.Drawing.Image)(resources.GetObject("button20.Image")));
-            this.button20.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button20.Location = new System.Drawing.Point(1038, 4);
-            this.button20.Name = "button20";
-            this.button20.Size = new System.Drawing.Size(34, 28);
-            this.button20.TabIndex = 314;
-            this.button20.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button20.UseVisualStyleBackColor = true;
-            this.button20.Visible = false;
-            // 
-            // button1
-            // 
-            this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Green;
-            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
-            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button1.Location = new System.Drawing.Point(760, 3);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(81, 30);
-            this.button1.TabIndex = 118;
-            this.button1.Text = "Close";
-            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button1.UseVisualStyleBackColor = true;
-            // 
-            // btnsave
-            // 
-            this.btnsave.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Green;
-            this.btnsave.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnsave.ForeColor = System.Drawing.Color.Black;
-            this.btnsave.Image = ((System.Drawing.Image)(resources.GetObject("btnsave.Image")));
-            this.btnsave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnsave.Location = new System.Drawing.Point(1277, 177);
-            this.btnsave.Name = "btnsave";
-            this.btnsave.Size = new System.Drawing.Size(89, 29);
-            this.btnsave.TabIndex = 23;
-            this.btnsave.Text = "&Save    ";
-            this.btnsave.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnsave.UseVisualStyleBackColor = true;
-            this.btnsave.Click += new System.EventHandler(this.btnsave_Click);
-            // 
             // button10
             // 
             this.button10.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -941,316 +1144,50 @@ namespace CRM_App.Production
             this.button8.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.button8.UseVisualStyleBackColor = true;
             // 
-            // Melt_Time_End
+            // panel7
             // 
-            this.Melt_Time_End.CustomFormat = "dd/MM/yyyy h:mm tt";
-            this.Melt_Time_End.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.Melt_Time_End.Location = new System.Drawing.Point(1038, 70);
-            this.Melt_Time_End.Name = "Melt_Time_End";
-            this.Melt_Time_End.Size = new System.Drawing.Size(194, 26);
-            this.Melt_Time_End.TabIndex = 13;
+            this.panel7.BackColor = System.Drawing.Color.Firebrick;
+            this.panel7.Location = new System.Drawing.Point(9, 10);
+            this.panel7.Name = "panel7";
+            this.panel7.Size = new System.Drawing.Size(12, 13);
+            this.panel7.TabIndex = 3;
             // 
-            // Melt_Time_Start
+            // label5
             // 
-            this.Melt_Time_Start.CustomFormat = "dd/MM/yyyy h:mm tt";
-            this.Melt_Time_Start.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.Melt_Time_Start.Location = new System.Drawing.Point(840, 73);
-            this.Melt_Time_Start.Name = "Melt_Time_Start";
-            this.Melt_Time_Start.Size = new System.Drawing.Size(182, 26);
-            this.Melt_Time_Start.TabIndex = 12;
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.Color.Black;
+            this.label5.Location = new System.Drawing.Point(23, 6);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(139, 19);
+            this.label5.TabIndex = 2;
+            this.label5.Text = "Melting Log Entry";
             // 
-            // label7
+            // panel8
             // 
-            this.label7.AutoSize = true;
-            this.label7.ForeColor = System.Drawing.Color.Black;
-            this.label7.Location = new System.Drawing.Point(1090, 48);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(44, 19);
-            this.label7.TabIndex = 322;
-            this.label7.Text = "End :";
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.Location = new System.Drawing.Point(35, 162);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(52, 19);
-            this.label9.TabIndex = 323;
-            this.label9.Text = "Ingots";
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(212, 160);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(155, 19);
-            this.label11.TabIndex = 324;
-            this.label11.Text = "Over flow/Chill vents";
-            this.label11.Click += new System.EventHandler(this.label11_Click);
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.ForeColor = System.Drawing.Color.Black;
-            this.label13.Location = new System.Drawing.Point(139, 160);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(61, 19);
-            this.label13.TabIndex = 325;
-            this.label13.Text = "Runner";
-            // 
-            // Metal_Mixing_Input_Ingots
-            // 
-            this.Metal_Mixing_Input_Ingots.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.Metal_Mixing_Input_Ingots.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Metal_Mixing_Input_Ingots.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Metal_Mixing_Input_Ingots.Location = new System.Drawing.Point(9, 182);
-            this.Metal_Mixing_Input_Ingots.Name = "Metal_Mixing_Input_Ingots";
-            this.Metal_Mixing_Input_Ingots.Size = new System.Drawing.Size(105, 26);
-            this.Metal_Mixing_Input_Ingots.TabIndex = 8;
-            // 
-            // Metal_Mixing_Input_Runner
-            // 
-            this.Metal_Mixing_Input_Runner.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.Metal_Mixing_Input_Runner.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Metal_Mixing_Input_Runner.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Metal_Mixing_Input_Runner.Location = new System.Drawing.Point(120, 182);
-            this.Metal_Mixing_Input_Runner.Name = "Metal_Mixing_Input_Runner";
-            this.Metal_Mixing_Input_Runner.Size = new System.Drawing.Size(105, 26);
-            this.Metal_Mixing_Input_Runner.TabIndex = 9;
-            // 
-            // Metal_Mixing_Input_Overflows_Chill_Vents
-            // 
-            this.Metal_Mixing_Input_Overflows_Chill_Vents.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.Metal_Mixing_Input_Overflows_Chill_Vents.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Metal_Mixing_Input_Overflows_Chill_Vents.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Metal_Mixing_Input_Overflows_Chill_Vents.Location = new System.Drawing.Point(233, 182);
-            this.Metal_Mixing_Input_Overflows_Chill_Vents.Name = "Metal_Mixing_Input_Overflows_Chill_Vents";
-            this.Metal_Mixing_Input_Overflows_Chill_Vents.Size = new System.Drawing.Size(105, 26);
-            this.Metal_Mixing_Input_Overflows_Chill_Vents.TabIndex = 10;
-            // 
-            // Metal_Mixing_Input_Rejection
-            // 
-            this.Metal_Mixing_Input_Rejection.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.Metal_Mixing_Input_Rejection.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Metal_Mixing_Input_Rejection.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Metal_Mixing_Input_Rejection.Location = new System.Drawing.Point(344, 182);
-            this.Metal_Mixing_Input_Rejection.Name = "Metal_Mixing_Input_Rejection";
-            this.Metal_Mixing_Input_Rejection.Size = new System.Drawing.Size(105, 26);
-            this.Metal_Mixing_Input_Rejection.TabIndex = 11;
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.ForeColor = System.Drawing.Color.Black;
-            this.label14.Location = new System.Drawing.Point(368, 160);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(73, 19);
-            this.label14.TabIndex = 330;
-            this.label14.Text = "Rejection";
-            // 
-            // label30
-            // 
-            this.label30.AutoSize = true;
-            this.label30.ForeColor = System.Drawing.Color.Black;
-            this.label30.Location = new System.Drawing.Point(469, 137);
-            this.label30.Name = "label30";
-            this.label30.Size = new System.Drawing.Size(101, 19);
-            this.label30.TabIndex = 331;
-            this.label30.Text = "Metal Temp  :";
-            // 
-            // Metal_Temperature_C
-            // 
-            this.Metal_Temperature_C.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.Metal_Temperature_C.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Metal_Temperature_C.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Metal_Temperature_C.Location = new System.Drawing.Point(578, 136);
-            this.Metal_Temperature_C.Name = "Metal_Temperature_C";
-            this.Metal_Temperature_C.Size = new System.Drawing.Size(237, 26);
-            this.Metal_Temperature_C.TabIndex = 6;
-            // 
-            // GR271_Coverall_Qty_Grams
-            // 
-            this.GR271_Coverall_Qty_Grams.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.GR271_Coverall_Qty_Grams.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.GR271_Coverall_Qty_Grams.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.GR271_Coverall_Qty_Grams.Location = new System.Drawing.Point(578, 168);
-            this.GR271_Coverall_Qty_Grams.Name = "GR271_Coverall_Qty_Grams";
-            this.GR271_Coverall_Qty_Grams.Size = new System.Drawing.Size(237, 26);
-            this.GR271_Coverall_Qty_Grams.TabIndex = 7;
-            // 
-            // label37
-            // 
-            this.label37.AutoSize = true;
-            this.label37.Font = new System.Drawing.Font("Cambria", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label37.ForeColor = System.Drawing.Color.Black;
-            this.label37.Location = new System.Drawing.Point(447, 168);
-            this.label37.Name = "label37";
-            this.label37.Size = new System.Drawing.Size(128, 15);
-            this.label37.TabIndex = 334;
-            this.label37.Text = "GR 271 Coverall Qty  :";
-            // 
-            // label38
-            // 
-            this.label38.AutoSize = true;
-            this.label38.ForeColor = System.Drawing.Color.Black;
-            this.label38.Location = new System.Drawing.Point(819, 143);
-            this.label38.Name = "label38";
-            this.label38.Size = new System.Drawing.Size(107, 19);
-            this.label38.TabIndex = 335;
-            this.label38.Text = "Waiting Time :";
-            // 
-            // label36
-            // 
-            this.label36.AutoSize = true;
-            this.label36.ForeColor = System.Drawing.Color.Black;
-            this.label36.Location = new System.Drawing.Point(1237, 47);
-            this.label36.Name = "label36";
-            this.label36.Size = new System.Drawing.Size(92, 19);
-            this.label36.TabIndex = 336;
-            this.label36.Text = "Verified by :";
-            // 
-            // label39
-            // 
-            this.label39.AutoSize = true;
-            this.label39.ForeColor = System.Drawing.Color.Black;
-            this.label39.Location = new System.Drawing.Point(1201, 111);
-            this.label39.Name = "label39";
-            this.label39.Size = new System.Drawing.Size(75, 19);
-            this.label39.TabIndex = 337;
-            this.label39.Text = "Done by :";
-            // 
-            // Done_By
-            // 
-            this.Done_By.BackColor = System.Drawing.Color.White;
-            this.Done_By.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Done_By.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Done_By.Location = new System.Drawing.Point(1272, 110);
-            this.Done_By.Name = "Done_By";
-            this.Done_By.Size = new System.Drawing.Size(94, 26);
-            this.Done_By.TabIndex = 21;
-            // 
-            // Waiting_Time_Min
-            // 
-            this.Waiting_Time_Min.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.Waiting_Time_Min.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Waiting_Time_Min.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Waiting_Time_Min.Location = new System.Drawing.Point(932, 141);
-            this.Waiting_Time_Min.Name = "Waiting_Time_Min";
-            this.Waiting_Time_Min.Size = new System.Drawing.Size(127, 26);
-            this.Waiting_Time_Min.TabIndex = 16;
-            // 
-            // label40
-            // 
-            this.label40.AutoSize = true;
-            this.label40.ForeColor = System.Drawing.Color.Black;
-            this.label40.Location = new System.Drawing.Point(829, 170);
-            this.label40.Name = "label40";
-            this.label40.Size = new System.Drawing.Size(90, 19);
-            this.label40.TabIndex = 340;
-            this.label40.Text = "Degrassing ";
-            // 
-            // label43
-            // 
-            this.label43.AutoSize = true;
-            this.label43.ForeColor = System.Drawing.Color.Black;
-            this.label43.Location = new System.Drawing.Point(819, 189);
-            this.label43.Name = "label43";
-            this.label43.Size = new System.Drawing.Size(100, 19);
-            this.label43.TabIndex = 341;
-            this.label43.Text = "Gas Pressure";
-            // 
-            // Degassing_Gas_Pressure_Kg
-            // 
-            this.Degassing_Gas_Pressure_Kg.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.Degassing_Gas_Pressure_Kg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Degassing_Gas_Pressure_Kg.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Degassing_Gas_Pressure_Kg.Location = new System.Drawing.Point(932, 179);
-            this.Degassing_Gas_Pressure_Kg.Name = "Degassing_Gas_Pressure_Kg";
-            this.Degassing_Gas_Pressure_Kg.Size = new System.Drawing.Size(127, 26);
-            this.Degassing_Gas_Pressure_Kg.TabIndex = 17;
-            // 
-            // label44
-            // 
-            this.label44.AutoSize = true;
-            this.label44.ForeColor = System.Drawing.Color.Black;
-            this.label44.Location = new System.Drawing.Point(1070, 181);
-            this.label44.Name = "label44";
-            this.label44.Size = new System.Drawing.Size(79, 19);
-            this.label44.TabIndex = 343;
-            this.label44.Text = "Duration :";
-            // 
-            // label45
-            // 
-            this.label45.AutoSize = true;
-            this.label45.ForeColor = System.Drawing.Color.Black;
-            this.label45.Location = new System.Drawing.Point(1060, 146);
-            this.label45.Name = "label45";
-            this.label45.Size = new System.Drawing.Size(99, 19);
-            this.label45.TabIndex = 344;
-            this.label45.Text = "Test Piece R :";
-            // 
-            // Test_Piece_Result
-            // 
-            this.Test_Piece_Result.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.Test_Piece_Result.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Test_Piece_Result.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Test_Piece_Result.Location = new System.Drawing.Point(1165, 144);
-            this.Test_Piece_Result.Name = "Test_Piece_Result";
-            this.Test_Piece_Result.Size = new System.Drawing.Size(127, 26);
-            this.Test_Piece_Result.TabIndex = 18;
-            // 
-            // Degassing_Duration_Min
-            // 
-            this.Degassing_Duration_Min.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            this.Degassing_Duration_Min.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Degassing_Duration_Min.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Degassing_Duration_Min.Location = new System.Drawing.Point(1149, 176);
-            this.Degassing_Duration_Min.Name = "Degassing_Duration_Min";
-            this.Degassing_Duration_Min.Size = new System.Drawing.Size(127, 26);
-            this.Degassing_Duration_Min.TabIndex = 19;
-            // 
-            // label46
-            // 
-            this.label46.AutoSize = true;
-            this.label46.Font = new System.Drawing.Font("Cambria", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label46.ForeColor = System.Drawing.Color.Black;
-            this.label46.Location = new System.Drawing.Point(24, 146);
-            this.label46.Name = "label46";
-            this.label46.Size = new System.Drawing.Size(126, 14);
-            this.label46.TabIndex = 345;
-            this.label46.Text = "Virgin alloy 60% (Min)";
-            // 
-            // label47
-            // 
-            this.label47.AutoSize = true;
-            this.label47.Font = new System.Drawing.Font("Cambria", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label47.ForeColor = System.Drawing.Color.Black;
-            this.label47.Location = new System.Drawing.Point(231, 149);
-            this.label47.Name = "label47";
-            this.label47.Size = new System.Drawing.Size(99, 14);
-            this.label47.TabIndex = 346;
-            this.label47.Text = "Scrap 40% (Max)";
+            this.panel8.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel8.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.panel8.Location = new System.Drawing.Point(5, 31);
+            this.panel8.Name = "panel8";
+            this.panel8.Size = new System.Drawing.Size(1359, 2);
+            this.panel8.TabIndex = 1;
             // 
             // Melting_Logs
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 19F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 19F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
             this.ClientSize = new System.Drawing.Size(1370, 749);
             this.Controls.Add(this.panel6);
             this.Font = new System.Drawing.Font("Cambria", 12F);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Melting_Logs";
             this.Text = "Melting_Logs";
             this.Load += new System.EventHandler(this.Melting_Logs_Load);
-            this.panel4.ResumeLayout(false);
-            this.panel4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
-            this.panel9.ResumeLayout(false);
-            this.panel9.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel6.ResumeLayout(false);
             this.panel6.PerformLayout();
@@ -1265,11 +1202,7 @@ namespace CRM_App.Production
         #endregion
         private System.Windows.Forms.TextBox Production_time;
         private System.Windows.Forms.Label label18;
-        private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Label label21;
-        private System.Windows.Forms.Label label20;
-        private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label label23;
         private System.Windows.Forms.Label label29;
         private System.Windows.Forms.Button button1;
