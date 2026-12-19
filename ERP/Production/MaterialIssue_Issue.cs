@@ -555,7 +555,11 @@ namespace CRM_App.Production
                     txtRMGrade.Text = dt.Rows[0]["IM_PartName"].ToString();
                     if (dt.Rows[0]["UM_UOM"].ToString().ToUpper().Equals("KG"))
                     {
-                        txtReqQty.Text = ((decimal.Parse(dt.Rows[0]["BM_Qty"].ToString()) * decimal.Parse(txtxplanQty.Text)) / 1000).ToString("0.00");
+                        //txtReqQty.Text = ((decimal.Parse(dt.Rows[0]["BM_Qty"].ToString()) * decimal.Parse(txtxplanQty.Text)) / 1000).ToString("0.00");
+                        decimal bmQty = Convert.ToDecimal(dt.Rows[0]["BM_Qty"]);
+                        decimal planQty = Convert.ToDecimal(txtxplanQty.Text);
+                        txtReqQty.Text = (bmQty * planQty).ToString("0.00");
+                      
 
                     }
                     else

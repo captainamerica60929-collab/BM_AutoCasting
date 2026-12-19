@@ -1,4 +1,4 @@
-﻿namespace CRM_App.Master
+namespace CRM_App.Master
 {
     partial class Sub_Part
     {
@@ -30,6 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Sub_Part));
             this.panel6 = new System.Windows.Forms.Panel();
+            this.IM_aoe = new System.Windows.Forms.ComboBox();
+            this.label24 = new System.Windows.Forms.Label();
             this.IM_Tool_Cost = new System.Windows.Forms.TextBox();
             this.IM_PackingStandard = new System.Windows.Forms.TextBox();
             this.label22 = new System.Windows.Forms.Label();
@@ -46,9 +48,6 @@
             this.label78 = new System.Windows.Forms.Label();
             this.IM_HSNCode = new System.Windows.Forms.TextBox();
             this.label77 = new System.Windows.Forms.Label();
-            this.IM_MachineNo = new System.Windows.Forms.ComboBox();
-            this.label73 = new System.Windows.Forms.Label();
-            this.IM_MouldNumer = new System.Windows.Forms.ComboBox();
             this.IM_PartNo = new System.Windows.Forms.TextBox();
             this.IM_PartName = new System.Windows.Forms.TextBox();
             this.IM_Plant = new System.Windows.Forms.ComboBox();
@@ -57,7 +56,6 @@
             this.IM_In_House_Or_Out_Source = new System.Windows.Forms.ComboBox();
             this.IM_Sales_Price = new System.Windows.Forms.TextBox();
             this.IM_Usage = new System.Windows.Forms.TextBox();
-            this.label13 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -73,9 +71,13 @@
             this.label9 = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
             this.label17 = new System.Windows.Forms.Label();
+            this.label23 = new System.Windows.Forms.Label();
+            this.IM_MachineNo = new System.Windows.Forms.ComboBox();
+            this.label73 = new System.Windows.Forms.Label();
+            this.IM_MouldNumer = new System.Windows.Forms.ComboBox();
+            this.label13 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
-            this.label23 = new System.Windows.Forms.Label();
             this.txt_Rows = new System.Windows.Forms.Label();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.ArrowButton = new System.Windows.Forms.Button();
@@ -94,8 +96,6 @@
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.txtStatus = new System.Windows.Forms.ToolStripStatusLabel();
-            this.IM_aoe = new System.Windows.Forms.ComboBox();
-            this.label24 = new System.Windows.Forms.Label();
             this.panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -127,9 +127,6 @@
             this.panel6.Controls.Add(this.label78);
             this.panel6.Controls.Add(this.IM_HSNCode);
             this.panel6.Controls.Add(this.label77);
-            this.panel6.Controls.Add(this.IM_MachineNo);
-            this.panel6.Controls.Add(this.label73);
-            this.panel6.Controls.Add(this.IM_MouldNumer);
             this.panel6.Controls.Add(this.IM_PartNo);
             this.panel6.Controls.Add(this.IM_PartName);
             this.panel6.Controls.Add(this.IM_Plant);
@@ -138,7 +135,6 @@
             this.panel6.Controls.Add(this.IM_In_House_Or_Out_Source);
             this.panel6.Controls.Add(this.IM_Sales_Price);
             this.panel6.Controls.Add(this.IM_Usage);
-            this.panel6.Controls.Add(this.label13);
             this.panel6.Controls.Add(this.label12);
             this.panel6.Controls.Add(this.label6);
             this.panel6.Controls.Add(this.label1);
@@ -154,8 +150,6 @@
             this.panel6.Controls.Add(this.label9);
             this.panel6.Controls.Add(this.label18);
             this.panel6.Controls.Add(this.label17);
-            this.panel6.Controls.Add(this.label16);
-            this.panel6.Controls.Add(this.label15);
             this.panel6.Controls.Add(this.label23);
             this.panel6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel6.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -163,6 +157,25 @@
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(1139, 174);
             this.panel6.TabIndex = 0;
+            // 
+            // IM_aoe
+            // 
+            this.IM_aoe.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.IM_aoe.FormattingEnabled = true;
+            this.IM_aoe.Location = new System.Drawing.Point(692, 72);
+            this.IM_aoe.Name = "IM_aoe";
+            this.IM_aoe.Size = new System.Drawing.Size(95, 27);
+            this.IM_aoe.TabIndex = 316;
+            // 
+            // label24
+            // 
+            this.label24.AutoSize = true;
+            this.label24.ForeColor = System.Drawing.Color.Black;
+            this.label24.Location = new System.Drawing.Point(629, 76);
+            this.label24.Name = "label24";
+            this.label24.Size = new System.Drawing.Size(45, 19);
+            this.label24.TabIndex = 317;
+            this.label24.Text = "OEE :";
             // 
             // IM_Tool_Cost
             // 
@@ -246,7 +259,7 @@
             this.comboBox1.Items.AddRange(new object[] {
             "Active",
             "Inactive"});
-            this.comboBox1.Location = new System.Drawing.Point(903, 138);
+            this.comboBox1.Location = new System.Drawing.Point(908, 76);
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(228, 27);
             this.comboBox1.TabIndex = 15;
@@ -255,7 +268,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.ForeColor = System.Drawing.Color.Black;
-            this.label5.Location = new System.Drawing.Point(841, 140);
+            this.label5.Location = new System.Drawing.Point(846, 78);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(59, 19);
             this.label5.TabIndex = 300;
@@ -278,7 +291,7 @@
             // 
             this.IM_MaxStock.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.IM_MaxStock.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.IM_MaxStock.Location = new System.Drawing.Point(903, 73);
+            this.IM_MaxStock.Location = new System.Drawing.Point(908, 11);
             this.IM_MaxStock.Name = "IM_MaxStock";
             this.IM_MaxStock.Size = new System.Drawing.Size(228, 26);
             this.IM_MaxStock.TabIndex = 13;
@@ -288,7 +301,7 @@
             // 
             this.label79.AutoSize = true;
             this.label79.ForeColor = System.Drawing.Color.Black;
-            this.label79.Location = new System.Drawing.Point(813, 77);
+            this.label79.Location = new System.Drawing.Point(818, 15);
             this.label79.Name = "label79";
             this.label79.Size = new System.Drawing.Size(87, 19);
             this.label79.TabIndex = 297;
@@ -298,7 +311,7 @@
             // 
             this.IM_MinStock.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.IM_MinStock.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.IM_MinStock.Location = new System.Drawing.Point(903, 105);
+            this.IM_MinStock.Location = new System.Drawing.Point(908, 43);
             this.IM_MinStock.Name = "IM_MinStock";
             this.IM_MinStock.Size = new System.Drawing.Size(228, 26);
             this.IM_MinStock.TabIndex = 14;
@@ -309,7 +322,7 @@
             // 
             this.label78.AutoSize = true;
             this.label78.ForeColor = System.Drawing.Color.Black;
-            this.label78.Location = new System.Drawing.Point(816, 109);
+            this.label78.Location = new System.Drawing.Point(821, 47);
             this.label78.Name = "label78";
             this.label78.Size = new System.Drawing.Size(84, 19);
             this.label78.TabIndex = 296;
@@ -333,33 +346,6 @@
             this.label77.Size = new System.Drawing.Size(86, 19);
             this.label77.TabIndex = 295;
             this.label77.Text = "HSN Code :";
-            // 
-            // IM_MachineNo
-            // 
-            this.IM_MachineNo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.IM_MachineNo.FormattingEnabled = true;
-            this.IM_MachineNo.Location = new System.Drawing.Point(903, 39);
-            this.IM_MachineNo.Name = "IM_MachineNo";
-            this.IM_MachineNo.Size = new System.Drawing.Size(228, 27);
-            this.IM_MachineNo.TabIndex = 12;
-            // 
-            // label73
-            // 
-            this.label73.AutoSize = true;
-            this.label73.ForeColor = System.Drawing.Color.Black;
-            this.label73.Location = new System.Drawing.Point(801, 43);
-            this.label73.Name = "label73";
-            this.label73.Size = new System.Drawing.Size(99, 19);
-            this.label73.TabIndex = 294;
-            this.label73.Text = "Machine No :";
-            // 
-            // IM_MouldNumer
-            // 
-            this.IM_MouldNumer.FormattingEnabled = true;
-            this.IM_MouldNumer.Location = new System.Drawing.Point(903, 7);
-            this.IM_MouldNumer.Name = "IM_MouldNumer";
-            this.IM_MouldNumer.Size = new System.Drawing.Size(228, 27);
-            this.IM_MouldNumer.TabIndex = 11;
             // 
             // IM_PartNo
             // 
@@ -387,6 +373,7 @@
             this.IM_Plant.Name = "IM_Plant";
             this.IM_Plant.Size = new System.Drawing.Size(269, 27);
             this.IM_Plant.TabIndex = 0;
+            this.IM_Plant.SelectedIndexChanged += new System.EventHandler(this.IM_Plant_SelectedIndexChanged);
             // 
             // IM_Currency
             // 
@@ -438,16 +425,6 @@
             this.IM_Usage.Size = new System.Drawing.Size(104, 26);
             this.IM_Usage.TabIndex = 6;
             this.IM_Usage.Text = "1";
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.ForeColor = System.Drawing.Color.Black;
-            this.label13.Location = new System.Drawing.Point(815, 11);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(85, 19);
-            this.label13.TabIndex = 290;
-            this.label13.Text = "Mould No :";
             // 
             // label12
             // 
@@ -590,7 +567,7 @@
             this.label18.AutoSize = true;
             this.label18.Font = new System.Drawing.Font("Cambria", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label18.ForeColor = System.Drawing.Color.Red;
-            this.label18.Location = new System.Drawing.Point(802, 106);
+            this.label18.Location = new System.Drawing.Point(805, 44);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(22, 25);
             this.label18.TabIndex = 306;
@@ -601,33 +578,11 @@
             this.label17.AutoSize = true;
             this.label17.Font = new System.Drawing.Font("Cambria", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label17.ForeColor = System.Drawing.Color.Red;
-            this.label17.Location = new System.Drawing.Point(799, 72);
+            this.label17.Location = new System.Drawing.Point(802, 10);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(22, 25);
             this.label17.TabIndex = 305;
             this.label17.Text = "*";
-            // 
-            // label16
-            // 
-            this.label16.AutoSize = true;
-            this.label16.Font = new System.Drawing.Font("Cambria", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.ForeColor = System.Drawing.Color.Red;
-            this.label16.Location = new System.Drawing.Point(786, 40);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(22, 25);
-            this.label16.TabIndex = 304;
-            this.label16.Text = "*";
-            // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.Font = new System.Drawing.Font("Cambria", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.ForeColor = System.Drawing.Color.Red;
-            this.label15.Location = new System.Drawing.Point(798, 8);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(22, 25);
-            this.label15.TabIndex = 303;
-            this.label15.Text = "*";
             // 
             // label23
             // 
@@ -639,6 +594,71 @@
             this.label23.TabIndex = 312;
             this.label23.Text = "Tool Cost :";
             this.label23.Visible = false;
+            // 
+            // IM_MachineNo
+            // 
+            this.IM_MachineNo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.IM_MachineNo.FormattingEnabled = true;
+            this.IM_MachineNo.Location = new System.Drawing.Point(582, 146);
+            this.IM_MachineNo.Name = "IM_MachineNo";
+            this.IM_MachineNo.Size = new System.Drawing.Size(228, 27);
+            this.IM_MachineNo.TabIndex = 12;
+            this.IM_MachineNo.Visible = false;
+            // 
+            // label73
+            // 
+            this.label73.AutoSize = true;
+            this.label73.ForeColor = System.Drawing.Color.Black;
+            this.label73.Location = new System.Drawing.Point(480, 150);
+            this.label73.Name = "label73";
+            this.label73.Size = new System.Drawing.Size(99, 19);
+            this.label73.TabIndex = 294;
+            this.label73.Text = "Machine No :";
+            this.label73.Visible = false;
+            // 
+            // IM_MouldNumer
+            // 
+            this.IM_MouldNumer.FormattingEnabled = true;
+            this.IM_MouldNumer.Location = new System.Drawing.Point(467, 67);
+            this.IM_MouldNumer.Name = "IM_MouldNumer";
+            this.IM_MouldNumer.Size = new System.Drawing.Size(228, 27);
+            this.IM_MouldNumer.TabIndex = 11;
+            this.IM_MouldNumer.Visible = false;
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.ForeColor = System.Drawing.Color.Black;
+            this.label13.Location = new System.Drawing.Point(379, 71);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(85, 19);
+            this.label13.TabIndex = 290;
+            this.label13.Text = "Mould No :";
+            this.label13.Visible = false;
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Font = new System.Drawing.Font("Cambria", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label16.ForeColor = System.Drawing.Color.Red;
+            this.label16.Location = new System.Drawing.Point(465, 147);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(22, 25);
+            this.label16.TabIndex = 304;
+            this.label16.Text = "*";
+            this.label16.Visible = false;
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.Font = new System.Drawing.Font("Cambria", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label15.ForeColor = System.Drawing.Color.Red;
+            this.label15.Location = new System.Drawing.Point(362, 68);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(22, 25);
+            this.label15.TabIndex = 303;
+            this.label15.Text = "*";
+            this.label15.Visible = false;
             // 
             // txt_Rows
             // 
@@ -690,6 +710,12 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.dataGridView1);
+            this.splitContainer1.Panel2.Controls.Add(this.IM_MouldNumer);
+            this.splitContainer1.Panel2.Controls.Add(this.label15);
+            this.splitContainer1.Panel2.Controls.Add(this.label13);
+            this.splitContainer1.Panel2.Controls.Add(this.IM_MachineNo);
+            this.splitContainer1.Panel2.Controls.Add(this.label16);
+            this.splitContainer1.Panel2.Controls.Add(this.label73);
             this.splitContainer1.Size = new System.Drawing.Size(1139, 540);
             this.splitContainer1.SplitterDistance = 202;
             this.splitContainer1.TabIndex = 53;
@@ -887,11 +913,14 @@
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView1.Location = new System.Drawing.Point(0, 0);
             this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.Size = new System.Drawing.Size(1139, 334);
             this.dataGridView1.TabIndex = 0;
+            this.dataGridView1.Visible = true;
             // 
             // statusStrip1
             // 
+            this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.txtStatus});
             this.statusStrip1.Location = new System.Drawing.Point(0, 540);
@@ -906,25 +935,6 @@
             this.txtStatus.Name = "txtStatus";
             this.txtStatus.Size = new System.Drawing.Size(39, 17);
             this.txtStatus.Text = "Ready";
-            // 
-            // IM_aoe
-            // 
-            this.IM_aoe.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.IM_aoe.FormattingEnabled = true;
-            this.IM_aoe.Location = new System.Drawing.Point(692, 72);
-            this.IM_aoe.Name = "IM_aoe";
-            this.IM_aoe.Size = new System.Drawing.Size(95, 27);
-            this.IM_aoe.TabIndex = 316;
-            // 
-            // label24
-            // 
-            this.label24.AutoSize = true;
-            this.label24.ForeColor = System.Drawing.Color.Black;
-            this.label24.Location = new System.Drawing.Point(629, 76);
-            this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(62, 19);
-            this.label24.TabIndex = 317;
-            this.label24.Text = "AS/OE :";
             // 
             // Sub_Part
             // 
@@ -945,6 +955,7 @@
             this.panel6.PerformLayout();
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel2.ResumeLayout(false);
+            this.splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
             this.panel3.ResumeLayout(false);

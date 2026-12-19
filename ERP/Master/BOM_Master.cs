@@ -362,9 +362,9 @@ namespace Electronika.Transaction
 
       public void Edit()
       {
-          if (dataGridView1.SelectedRows.Count > 0)
+          if (dataGridView2.SelectedRows.Count > 0)
           {
-              DataTable dt = dbFunctions.getTable("pr_Edit_BOM_Master  " + dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
+              DataTable dt = dbFunctions.getTable("pr_Edit_BOM_Master  " + dataGridView2.SelectedRows[0].Cells[0].Value.ToString());
               ID = dt.Rows[0]["BM_Id"].ToString();
 
               BM_BOMName.SelectedValue = dt.Rows[0]["BM_BomId"].ToString();

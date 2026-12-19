@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -137,6 +137,37 @@ namespace CRM_App.production
             catch
             {
             }
+        }private void LoadRMSpec_id(string a)
+
+        {
+            try
+            {
+                DataTable dt = dbFunctions.getTable("pr_getBOMDetails '" + a + "'");
+                Pq_RM_Spec.DataSource = dt;
+                Pq_RM_Spec.DisplayMember = "IM_PartNo";
+                Pq_RM_Spec.ValueMember = "IM_ID";
+                Pq_RM_Spec.SelectedIndex =0;
+                //isRMSpec_Load = true;
+            }
+            catch
+            {
+            }
+        }
+         private void LoadRMSpec_byid(string a)
+
+        {
+            try
+            {
+                DataTable dt = dbFunctions.getTable("pr_getBOMDetails '" + a + "'");
+                Pq_RM_Spec.DataSource = dt;
+                Pq_RM_Spec.DisplayMember = "IM_PartNo";
+                Pq_RM_Spec.ValueMember = "IM_ID";
+                Pq_RM_Spec.SelectedIndex =0;
+                //isRMSpec_Load = true;
+            }
+            catch
+            {
+            }
         }
 
         public void LoadRouteCardNo()
@@ -228,7 +259,7 @@ namespace CRM_App.production
                     Pq_RM_Plan_Qty.Text = dt.Rows[0]["Plan Qty"].ToString();
                     ShotsCalculation();
 
-
+                    LoadBOM();
 
                     //DataTable dd = dbFunctions.getTable("pr_get_Mould_TODAY_PM_Need_Mould '" + Pq_Mould_Number.Text + "'");
                     //if (dd.Rows.Count > 0)
@@ -310,7 +341,35 @@ namespace CRM_App.production
             }
             catch { }
         }
+        private void CalculateBOMQty()
+        {
+            if (dtBOM == null || dtBOM.Rows.Count == 0)
+                return;
 
+            decimal planQty = 0;
+
+            decimal.TryParse(
+                Pq_RM_Plan_Qty.Text,
+                out planQty
+            );
+
+            foreach (DataRow row in dtBOM.Rows)
+            {
+                decimal bomQty = 0;
+
+                if (row["Qty"] != DBNull.Value)
+                {
+                    decimal.TryParse(
+                        row["Qty"].ToString(),
+                        out bomQty
+                    );
+                }
+
+                row["Required Qty"] = bomQty * planQty;
+            }
+
+            dtBOM.AcceptChanges();
+        }
         public void loadMould()
         {
             try
@@ -329,12 +388,44 @@ namespace CRM_App.production
             }
            
         }
+        public void SpecDetails_by_id()
+        {
+            try
+            {
+                DataTable dt = dbFunctions.getTable("pr_Get_RMSpec_PartNameDetails '" + Pq_vPart_No.SelectedValue + "','" + Pq_RM_Spec.SelectedValue.ToString() + "'");
+                if (dt.Rows.Count > 0)
+                {
+                    Pq_RM_Grade.Text = dt.Rows[0]["IM_PartName"].ToString();
+                    txtRMQty.Text = dt.Rows[0]["BM_Qty"].ToString();
+                    txtUOM.Text = "Kg";
+                    txtStockQty.Text = dt.Rows[0]["Qty"].ToString();
 
+
+                }
+            }
+            catch { }
+        }
         public void SpecDetails()
         {
             try
             {
                 DataTable dt = dbFunctions.getTable("pr_Get_RMSpec_PartNameDetails '" +Pq_vPart_No.SelectedValue+"','"+ Pq_RM_Spec.SelectedValue.ToString() + "'");
+                if (dt.Rows.Count > 0)
+                {
+                    Pq_RM_Grade.Text = dt.Rows[0]["IM_PartName"].ToString();
+                    txtRMQty.Text = dt.Rows[0]["BM_Qty"].ToString();
+                    txtUOM.Text = "Kg";
+                    txtStockQty.Text = dt.Rows[0]["Qty"].ToString();
+
+
+                }
+            }
+            catch { }
+        } public void SpecDetails_id(string a)
+        {
+            try
+            {
+                DataTable dt = dbFunctions.getTable("pr_Get_RMSpec_PartNameDetails '" +a+"','"+ Pq_RM_Spec.SelectedValue.ToString() + "'");
                 if (dt.Rows.Count > 0)
                 {
                     Pq_RM_Grade.Text = dt.Rows[0]["IM_PartName"].ToString();
@@ -584,6 +675,7 @@ namespace CRM_App.production
 
                 com.ExecuteNonQuery();
                 com.Connection.Close();
+                SaveBOMToFinalEntry();
                 MessageBox.Show("Details Saved Successfully ", "Sucess", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Clear();
                 display(); 
@@ -596,6 +688,87 @@ namespace CRM_App.production
             {
                 dbFunctions.Logs(Ex.Message, dbFunctions.username);
                 MessageBox.Show(Ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private string GetBomCellValue(DataGridViewRow row, params string[] candidateNames)
+        {
+            foreach (string name in candidateNames)
+            {
+                foreach (DataGridViewColumn col in dgvBOM.Columns)
+                {
+                    if (string.Equals(col.Name, name, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(col.HeaderText, name, StringComparison.OrdinalIgnoreCase))
+                    {
+                        object val = row.Cells[col.Index].Value;
+                        return val != null && val != DBNull.Value ? val.ToString().Trim() : "";
+                    }
+                }
+            }
+            return "";
+        }
+
+        private void SaveBOMToFinalEntry()
+        {
+            if (dgvBOM == null || dgvBOM.Rows.Count == 0)
+                return;
+
+            using (SqlConnection con = new SqlConnection(dbFunctions.connectionstring))
+            {
+                con.Open();
+
+                int nextFeId = 1;
+                using (SqlCommand maxCmd = new SqlCommand("SELECT ISNULL(MAX(fe_id), 0) + 1 FROM final_entry", con))
+                {
+                    object maxResult = maxCmd.ExecuteScalar();
+                    if (maxResult != null && maxResult != DBNull.Value)
+                        nextFeId = Convert.ToInt32(maxResult);
+                }
+
+                foreach (DataGridViewRow row in dgvBOM.Rows)
+                {
+                    if (row.IsNewRow) continue;
+
+                    string bomPartNo = GetBomCellValue(row, "Assembly Part No");
+                    string bomPartName = GetBomCellValue(row, "Assembly Part Name");
+                    string reqQtyStr = GetBomCellValue(row, "Required Qty", "RequiredQty", "Required_Qty");
+
+                    int bomPartId = 0;
+                    if (!string.IsNullOrEmpty(bomPartNo))
+                    {
+                        using (SqlCommand partCmd = new SqlCommand("SELECT TOP 1 IM_ID FROM Item_Master WHERE IM_PartNo = @PartNo", con))
+                        {
+                            partCmd.Parameters.Add("@PartNo", SqlDbType.VarChar).Value = bomPartNo;
+                            object partIdObj = partCmd.ExecuteScalar();
+                            if (partIdObj != null && partIdObj != DBNull.Value)
+                                bomPartId = Convert.ToInt32(partIdObj);
+                        }
+                    }
+
+                    decimal reqQtyDec = 0m;
+                    decimal.TryParse(reqQtyStr, out reqQtyDec);
+                    int feOkQty = Convert.ToInt32(Math.Round(reqQtyDec));
+
+                    using (SqlCommand insertCmd = new SqlCommand(
+                        "INSERT INTO final_entry (fe_id, fe_rcno, fe_partname, fe_partid, fe_inspecter_name, fe_inspecter_id, fe_Date, fe_Shift, fe_ok, fe_rej, fe_status, fe_create_name, fe_create_date, fe_price) " +
+                        "VALUES (@fe_id, @fe_rcno, @fe_partname, @fe_partid, @fe_inspecter_name, @fe_inspecter_id, @fe_Date, @fe_Shift, @fe_ok, @fe_rej, 'A', @fe_create_name, GETDATE(), @fe_price)", con))
+                    {
+                        insertCmd.Parameters.Add("@fe_id", SqlDbType.Int).Value = nextFeId++;
+                        insertCmd.Parameters.Add("@fe_rcno", SqlDbType.VarChar).Value = Pq_Route_Card_No.Text;
+                        insertCmd.Parameters.Add("@fe_partname", SqlDbType.VarChar).Value = bomPartName;
+                        insertCmd.Parameters.Add("@fe_partid", SqlDbType.Int).Value = bomPartId;
+                        insertCmd.Parameters.Add("@fe_inspecter_name", SqlDbType.VarChar).Value = dbFunctions.username ?? "";
+                        insertCmd.Parameters.Add("@fe_inspecter_id", SqlDbType.Int).Value = 0;
+                        insertCmd.Parameters.Add("@fe_Date", SqlDbType.DateTime).Value = Pq_Route_Card_Start_Date.Value;
+                        insertCmd.Parameters.Add("@fe_Shift", SqlDbType.VarChar).Value = "Shift 1";
+                        insertCmd.Parameters.Add("@fe_ok", SqlDbType.Int).Value = feOkQty;
+                        insertCmd.Parameters.Add("@fe_rej", SqlDbType.Int).Value = 0;
+                        insertCmd.Parameters.Add("@fe_create_name", SqlDbType.VarChar).Value = dbFunctions.username ?? "";
+                        insertCmd.Parameters.Add("@fe_price", SqlDbType.VarChar).Value = string.IsNullOrWhiteSpace(part_price.Text) ? "0" : part_price.Text.Trim();
+
+                        insertCmd.ExecuteNonQuery();
+                    }
+                }
             }
         }
 
@@ -668,6 +841,7 @@ namespace CRM_App.production
             e.SuppressKeyPress=int.TryParse((sender as TextBox).Text+newchar.ToString(),out value)?value==0:true;
         }
 
+      
         private void Pq_RM_Plan_Qty_TextChanged(object sender, EventArgs e)
         {
             Calc();
@@ -678,14 +852,92 @@ namespace CRM_App.production
                 txtrequiredshots.Text = (decimal.Parse(Pq_RM_Plan_Qty.Text.ToString()) / decimal.Parse(MLD_MoldCavity.Text.ToString())).ToString("0.00");
             }
             catch { }
+            CalculateBOMQty();
         }
+        private DataTable dtBOM;
+        private void LoadBOM()
+        {
+            try
+            {
+                if (Pq_vPart_No.SelectedValue == null)
+                    return;
 
+                string partId = Pq_vPart_No.SelectedValue.ToString();
+
+                dtBOM = dbFunctions.getTable(
+                    "pr_Display_Assy_BOM_Master '" + partId + "'"
+                );
+
+                if (dtBOM == null || dtBOM.Rows.Count == 0)
+                {
+                    dgvBOM.DataSource = null;
+                    return;
+                }
+
+                // Add required quantity column
+                if (!dtBOM.Columns.Contains("Required Qty"))
+                {
+                    dtBOM.Columns.Add("Required Qty", typeof(decimal));
+                }
+
+                dgvBOM.DataSource = dtBOM;
+
+                dgvBOM.AutoSizeColumnsMode =
+                    DataGridViewAutoSizeColumnsMode.Fill;
+
+                dgvBOM.AllowUserToAddRows = false;
+
+                CalculateBOMQty();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }private void LoadBOM_id(string a)
+        {
+            try
+            {
+                if (Pq_vPart_No.SelectedValue == null)
+                    return;
+
+                string partId = a;
+
+                dtBOM = dbFunctions.getTable(
+                    "pr_Display_Assy_BOM_Master '" + partId + "'"
+                );
+
+                if (dtBOM == null || dtBOM.Rows.Count == 0)
+                {
+                    dgvBOM.DataSource = null;
+                    return;
+                }
+
+                // Add required quantity column
+                if (!dtBOM.Columns.Contains("Required Qty"))
+                {
+                    dtBOM.Columns.Add("Required Qty", typeof(decimal));
+                }
+
+                dgvBOM.DataSource = dtBOM;
+
+                dgvBOM.AutoSizeColumnsMode =
+                    DataGridViewAutoSizeColumnsMode.Fill;
+
+                dgvBOM.AllowUserToAddRows = false;
+
+                CalculateBOMQty();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
         void Calc()
         {
             try
             {
 
-                txtReqQty.Text = ((decimal.Parse(Pq_RM_Plan_Qty.Text) * decimal.Parse(txtRMQty.Text)) / 1000).ToString("0.00");
+                txtReqQty.Text = ((decimal.Parse(Pq_RM_Plan_Qty.Text) * decimal.Parse(txtRMQty.Text))).ToString("0.00");
 
 
             }
@@ -759,7 +1011,9 @@ namespace CRM_App.production
                         // prodid = int.Parse(dataGridView2.SelectedRows[0].Cells["Prod"].Value.ToString());
                         Pq_vPart_No.Text = dataGridView2.SelectedRows[0].Cells["IM_PartName"].Value.ToString();
                         Pq_vPart_Name.Text = dataGridView2.SelectedRows[0].Cells["IM_PartNo"].Value.ToString();
-
+                        LoadRMSpec_byid(dataGridView2.SelectedRows[0].Cells["IM_ID"].Value.ToString());
+                        LoadRMSpec_id(dataGridView2.SelectedRows[0].Cells["IM_ID"].Value.ToString());
+                        LoadBOM_id(dataGridView2.SelectedRows[0].Cells["IM_ID"].Value.ToString());
                         dataGridView2.Visible =  false;
                         //pe_qty.Focus();
                     }
@@ -769,6 +1023,9 @@ namespace CRM_App.production
                         Pq_vPart_Name.Text = dataGridView2.SelectedRows[0].Cells["IM_PartNo"].Value.ToString();
                         Pq_vPart_No.Text = dataGridView2.SelectedRows[0].Cells["IM_PartName"].Value.ToString();
                         dataGridView2.Visible = false;
+                        LoadRMSpec_byid(dataGridView2.SelectedRows[0].Cells["IM_ID"].Value.ToString());
+                        LoadRMSpec_id(dataGridView2.SelectedRows[0].Cells["IM_ID"].Value.ToString());
+                        LoadBOM_id(dataGridView2.SelectedRows[0].Cells["IM_ID"].Value.ToString());
                         textBox6.Text = "";
                         Pq_RM_Plan_Qty.Focus();
                     }
@@ -776,7 +1033,8 @@ namespace CRM_App.production
                     {
                         // pe_medicine.Focus();
                     }
-                    LoadRMSpec();
+                    //LoadRMSpec();
+                    SpecDetails();
                 }
             }
             catch { }
@@ -793,12 +1051,15 @@ namespace CRM_App.production
                     Pq_vPart_No.Text = row.Cells["IM_PartName"].Value.ToString();
                      isReqNo_Load = true;
                     Pq_vPart_Name.Text = row.Cells["IM_PartNo"].Value.ToString();
+                    LoadRMSpec_byid(row.Cells["IM_ID"].Value.ToString());
+                    LoadRMSpec_id(row.Cells["IM_ID"].Value.ToString());
+                    LoadBOM_id(row.Cells["IM_ID"].Value.ToString());
                 }
 
             }
             textBox6.Text = "";
             dataGridView2.Visible = false;
-            LoadRMSpec();
+           // LoadRMSpec();
             SpecDetails();
         }
 
@@ -806,24 +1067,27 @@ namespace CRM_App.production
         {
             if (e.KeyCode == Keys.Enter)
             {
-                //    DataGridViewRow row = this.dataGridView2.Rows[e.RowIndex];
+                e.Handled = true;
+                e.SuppressKeyPress = true;
 
-                ////    Pq_vPart_No.Text = row.Cells["IM_PartNo"].Value.ToString();
-                //if (dataGridView2.CurrentRow != null) // Ensure a row is selected
-                //{
-                //    DataGridViewRow row = dataGridView2.CurrentRow;
+                DataGridViewRow row = dataGridView2.CurrentRow;
+                if (row == null && dataGridView2.SelectedRows.Count > 0)
+                    row = dataGridView2.SelectedRows[0];
 
-                //    // Retrieve the value from the "IM_PartNo" column
-                //    if (row.Cells["IM_PartName"].Value != null) //(row.Cells["IM_PartNo"].Value != null)
-                //    {
-                //        Pq_vPart_No.Text = row.Cells["IM_PartName"].Value.ToString();
-                //        Pq_vPart_Name.Text = row.Cells["IM_PartNo"].Value.ToString();
-                //    }
-                //}
+                if (row != null && isReqNo_Load)
+                {
+                    Pq_vPart_No.Text = row.Cells["IM_PartName"].Value.ToString();
+                    isReqNo_Load = true;
+                    Pq_vPart_Name.Text = row.Cells["IM_PartNo"].Value.ToString();
+                    LoadRMSpec_byid(row.Cells["IM_ID"].Value.ToString());
+                    LoadRMSpec_id(row.Cells["IM_ID"].Value.ToString());
+                    LoadBOM_id(row.Cells["IM_ID"].Value.ToString());
+                }
+
+                dataGridView2.Visible = false;
+                textBox6.Text = "";
+                SpecDetails();
             }
-            dataGridView2.Visible = false;
-            textBox6.Text = "";
-            
         }
         public void display1()
         {
@@ -887,6 +1151,9 @@ namespace CRM_App.production
 
                 Pq_vPart_No.Text = row.Cells["IM_PartName"].Value?.ToString() ?? "";
                 Pq_vPart_Name.Text = row.Cells["IM_PartNo"].Value?.ToString() ?? "";
+                LoadRMSpec_byid(row.Cells["IM_ID"].Value.ToString());
+                LoadRMSpec_id(row.Cells["IM_ID"].Value.ToString());
+                LoadBOM_id(row.Cells["IM_ID"].Value.ToString());
             }
             else
             {
@@ -894,6 +1161,8 @@ namespace CRM_App.production
             }
             textBox6.Text = "";
             dataGridView2.Visible = false;
+            SpecDetails();
+
         }
 
         private void dataGridView2_KeyUp(object sender, KeyEventArgs e)

@@ -11,6 +11,7 @@ using Maintanence_Printing_Tool;
 using CRM_App.Transaction;
 using GenuineHR.Reports;
 using CRM_App.Master;
+using CRM_App.Quality;
 
 namespace CRM_App.Production
 {
@@ -299,13 +300,26 @@ namespace CRM_App.Production
 
         private void Button9_Click_1(object sender, EventArgs e)
         {
+            //change_Color(sender);
+            //LarchERP.Master.Calibration_List ObjSupplier_Perfomanace = new LarchERP.Master.Calibration_List();
+
+            //BodyPanel.Controls.Clear();
+            //if (ObjSupplier_Perfomanace.IsDisposed)
+            //{
+            //    ObjSupplier_Perfomanace = new LarchERP.Master.Calibration_List();
+            //}
+            //ObjSupplier_Perfomanace.TopLevel = false;
+            //ObjSupplier_Perfomanace.FormBorderStyle = FormBorderStyle.None;
+            //ObjSupplier_Perfomanace.Dock = DockStyle.Fill;
+            //BodyPanel.Controls.Add(ObjSupplier_Perfomanace);
+            //ObjSupplier_Perfomanace.Show();
             change_Color(sender);
-            LarchERP.Master.Calibration_List ObjSupplier_Perfomanace = new LarchERP.Master.Calibration_List();
+            Melting_QC_Approval ObjSupplier_Perfomanace = new Melting_QC_Approval();
 
             BodyPanel.Controls.Clear();
             if (ObjSupplier_Perfomanace.IsDisposed)
             {
-                ObjSupplier_Perfomanace = new LarchERP.Master.Calibration_List();
+                ObjSupplier_Perfomanace = new Melting_QC_Approval();
             }
             ObjSupplier_Perfomanace.TopLevel = false;
             ObjSupplier_Perfomanace.FormBorderStyle = FormBorderStyle.None;

@@ -120,7 +120,7 @@ namespace CRM_App
             // pnlLogoBox
             // 
             this.pnlLogoBox.BackColor = System.Drawing.Color.Transparent;
-            this.pnlLogoBox.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnlLogoBox.BackgroundImage")));
+            this.pnlLogoBox.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BMAutoCastingsLogo.png")));
             this.pnlLogoBox.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pnlLogoBox.Controls.Add(this.pictureBox1);
             this.pnlLogoBox.Location = new System.Drawing.Point(633, 128);

@@ -13,7 +13,7 @@ using Electronika.Transaction;
 using Electronika.Master;
 using CRM_App.Transaction;
 using CRM_App.Approvals;
-
+using CRM_App.Quality;
 namespace GenuineHR.Master
 {
     public partial class Apprval_Menu : Form
@@ -228,7 +228,19 @@ namespace GenuineHR.Master
 
         private void button6_Click(object sender, EventArgs e)
         {
+            change_Color(sender);
+            Melting_QC_Approval ObjApprovalMaterials = new Melting_QC_Approval();
 
+            BodyPanel.Controls.Clear();
+            if (ObjApprovalMaterials.IsDisposed)
+            {
+                ObjApprovalMaterials = new Melting_QC_Approval();
+            }
+            ObjApprovalMaterials.TopLevel = false;
+            ObjApprovalMaterials.FormBorderStyle = FormBorderStyle.None;
+            ObjApprovalMaterials.Dock = DockStyle.Fill;
+            BodyPanel.Controls.Add(ObjApprovalMaterials);
+            ObjApprovalMaterials.Show();
         }
 
         private void button9_Click(object sender, EventArgs e)

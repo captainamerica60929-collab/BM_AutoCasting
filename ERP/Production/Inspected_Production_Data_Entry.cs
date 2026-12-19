@@ -1053,5 +1053,29 @@ namespace CRM_App.Production
         {
 
         }
+
+        private void textBox7_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                try
+                {
+                    DataTable dt = dbFunctions.getTable("select * from Rejection_Method_Master where Rej_cStatus = 'A' and Rej_Type='Rejection' and  Rej_Code=  '" + textBox7.Text + "' ");
+                    if (dt.Rows.Count > 0)
+                    {
+                        Rejection.SelectedValue = int.Parse(dt.Rows[0]["Rej_iid"].ToString());
+                    }
+
+
+                }
+                catch
+                {
+                    MessageBox.Show("Code Doesn't Exist", "Error", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+
+
+
+                }
+            }
+        }
     }
 }

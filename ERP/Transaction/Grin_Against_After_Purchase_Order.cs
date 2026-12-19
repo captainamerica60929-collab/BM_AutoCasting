@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -99,7 +99,7 @@ namespace CRM_App.Transaction
 
                 if (isSupplierLoad)
                 {
-                    DataTable dt = dbFunctions.getTable("pr_Get_GRN_For_Purchase_Order_Approval1 '" + GRN_vGRN_No.SelectedValue.ToString() + "'");
+                    DataTable dt = dbFunctions.getTable("pr_Get_GRN_For_Purchase_Order_Approval1 '" + GRN_vGRN_No.Text.ToString() + "'");
                     if (dt.Rows.Count > 0)
                     {
 
@@ -133,14 +133,36 @@ namespace CRM_App.Transaction
 
         void display_QC()
         {
+            // For Others type, do not load QC inspection values
+            if (GRN_iType.Text.Trim().Equals("Others", StringComparison.OrdinalIgnoreCase))
+                return;
 
-            if (!dataGridView1.SelectedRows[0].Cells["Document"].Value.ToString().Equals("Not Uploaded"))
+            if (dataGridView1.SelectedRows.Count == 0)
+                return;
+
+            object docVal = dataGridView1.SelectedRows[0].Cells["Document"].Value;
+            string docText = (docVal == null || docVal == DBNull.Value) ? "" : docVal.ToString().Trim();
+
+            // Skip QC for rows with no document or "Not Uploaded" or Other Parts (ID=0)
+            if (string.IsNullOrEmpty(docText) || docText.Equals("Not Uploaded"))
             {
-                DataTable dt = dbFunctions.getTable("pr_get_Inspection_Details " + dataGridView1.SelectedRows[0].Cells["Item ID"].Value.ToString() + "," + dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
+               // MessageBox.Show("Pleas  Upload Document Before UpDate QC Details", "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-                dataGridView2.DataSource = dt;
-                dbFunctions.DGVStyle(dataGridView2);
+            object idVal = dataGridView1.SelectedRows[0].Cells["Item ID"].Value;
+            string itemID = (idVal == null || idVal == DBNull.Value) ? "0" : idVal.ToString();
+            // Skip QC for Other Parts rows (Item ID = 0)
+            if (itemID == "0")
+                return;
 
+            DataTable dt = dbFunctions.getTable("pr_get_Inspection_Details " + itemID + "," + dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
+
+            dataGridView2.DataSource = dt;
+            dbFunctions.DGVStyle(dataGridView2);
+
+            if (dt.Rows.Count > 0)
+            {
                 dataGridView2.Columns["Description"].ReadOnly = true;
                 dataGridView2.Columns["Type"].Visible = false;
                 dataGridView2.Columns["Specification"].ReadOnly = true;
@@ -152,13 +174,24 @@ namespace CRM_App.Transaction
                 dataGridView2.Columns["Result"].ReadOnly = true;
                 dataGridView2.Columns["Result"].Width = 80;
                 Load_Doc_No();
-
-            }
-            else
-            {
-               // MessageBox.Show("Pleas  Upload Document Before UpDate QC Details", "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+
+
+        private bool IsOtherPart(string partNo, DataTable dtOtherParts)
+        {
+            if (dtOtherParts == null || dtOtherParts.Rows.Count == 0 || string.IsNullOrEmpty(partNo))
+                return false;
+
+            string trimmedPartNo = partNo.Trim();
+            foreach (DataRow dr in dtOtherParts.Rows)
+            {
+                if (string.Equals(dr["IM_PartNo"].ToString().Trim(), trimmedPartNo, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
         private void Display()
         {
             if (GRN_vGRN_No.SelectedIndex < 0)
@@ -168,43 +201,77 @@ namespace CRM_App.Transaction
 
             if (selectedValue == null)
                 return;
-           
-               
-                //string Query = "Pr_Display_GRN_Details '" + GRN_vGRN_No.SelectedValue.ToString() + "'";
-             
-                try
+
+            try
             {
-                    string grnValue = selectedValue.ToString();
+                string grnValue = selectedValue.ToString();
+
                 string Query = "Pr_Display_GRN_Details1 '" + grnValue.Replace("'", "''") + "'";
-                    //DataTable dtDetails = dbFunctions.getTable("Pr_Display_GRN_Details1 '" + GRN_vGRN_No.SelectedValue.ToString() + "'");
-                    DataTable dtDetails = dbFunctions.getTable(Query);
+
+                DataTable dtDetails = dbFunctions.getTable(Query);
+                DataTable dtOtherParts = dbFunctions.getTable("pr_Otherparts");
+
+                // For pr_Otherparts items, do not pre-fill DB QC values; user enters OK Qty in dataGridView1
+                foreach (DataRow row in dtDetails.Rows)
+                {
+                    string partNo = row["Part No"] != null ? row["Part No"].ToString() : "";
+                    if (IsOtherPart(partNo, dtOtherParts))
+                    {
+                        if (dtDetails.Columns.Contains("QC OK Bag"))
+                            row["QC OK Bag"] = 0;
+                        if (dtDetails.Columns.Contains("Reject Bag"))
+                            row["Reject Bag"] = 0;
+                    }
+                }
+
                 dataGridView1.DataSource = dtDetails;
                 dbFunctions.DGVStyle(dataGridView1);
+
+                if (dataGridView1.Columns["Qty/Bag"] != null)
+                    dataGridView1.Columns["Qty/Bag"].ReadOnly = true;
+                // "Qty" column may not exist - set only if present
+                if (dataGridView1.Columns["Qty"] != null)
+                    dataGridView1.Columns["Qty"].ReadOnly = true;
+
                 if (dtDetails.Rows.Count > 0)
                 {
                     GRNDID = dtDetails.Rows[0]["ID"].ToString();
                     ItemID = dtDetails.Rows[0]["Item ID"].ToString();
                 }
-                dataGridView1.Columns["Item ID"].Visible = false;
-                dataGridView1.Columns["Part Name"].ReadOnly = true;
-                dataGridView1.Columns["Part No"].ReadOnly = true;
-                dataGridView1.Columns["Unit Rate"].ReadOnly = true;
-                dataGridView1.Columns["No of Bag"].ReadOnly = true;
-                dataGridView1.Columns["Qty/Bag"].ReadOnly = true;
-                dataGridView1.Columns["Qty"].ReadOnly = true;
-                dataGridView1.Columns["Total Qty"].ReadOnly = true;
-                dataGridView1.Columns["Document"].ReadOnly = true;
-                dataGridView1.Columns["Location"].Visible = false;
 
-               
-                dataGridView1.Rows[0].Selected = true;
+                if (dataGridView1.Columns["Item ID"] != null)
+                    dataGridView1.Columns["Item ID"].Visible = false;
+                if (dataGridView1.Columns["Part Name"] != null)
+                    dataGridView1.Columns["Part Name"].ReadOnly = true;
+                if (dataGridView1.Columns["Part No"] != null)
+                    dataGridView1.Columns["Part No"].ReadOnly = true;
+                if (dataGridView1.Columns["Unit Rate"] != null)
+                    dataGridView1.Columns["Unit Rate"].ReadOnly = true;
+                if (dataGridView1.Columns["No of Bag"] != null)
+                    dataGridView1.Columns["No of Bag"].ReadOnly = true;
+                if (dataGridView1.Columns["Qty/Bag"] != null)
+                    dataGridView1.Columns["Qty/Bag"].ReadOnly = true;
+                // "Qty" column may not exist - set only if present
+                if (dataGridView1.Columns["Qty"] != null)
+                    dataGridView1.Columns["Qty"].ReadOnly = true;
+                // "Total Qty" column may not exist - set only if present
+                if (dataGridView1.Columns["Total Qty"] != null)
+                    dataGridView1.Columns["Total Qty"].ReadOnly = true;
+                if (dataGridView1.Columns["Document"] != null)
+                    dataGridView1.Columns["Document"].ReadOnly = true;
+                if (dataGridView1.Columns["Location"] != null)
+                    dataGridView1.Columns["Location"].Visible = false;
+
+                if (dataGridView1.Rows.Count > 0)
+                    dataGridView1.Rows[0].Selected = true;
             }
-            catch 
+            catch (Exception ex)
             {
-                //MessageBox.Show(""+ex);
+                MessageBox.Show(ex.Message);
             }
-
         }
+
+
 
 
         public bool Validate()
@@ -235,10 +302,13 @@ namespace CRM_App.Transaction
 
         public void save()
         {
-            
+            dataGridView1.EndEdit();
+
             for (int i = 0; i < dataGridView1.Rows.Count; i++)
             {
-            try
+                if (dataGridView1.Rows[i].IsNewRow) continue;
+
+                try
                 {
                     decimal x = decimal.Parse(dataGridView1.Rows[i].Cells["QC OK Bag"].Value.ToString());
                 }
@@ -248,24 +318,29 @@ namespace CRM_App.Transaction
                 return;
                 }
 
-            try
-            {
-                decimal x = decimal.Parse(dataGridView1.Rows[i].Cells["Reject Bag"].Value.ToString());
-            }
-            catch
-            {
+                try
+                {
+                    decimal x = decimal.Parse(dataGridView1.Rows[i].Cells["Reject Bag"].Value.ToString());
+                }
+                catch
+                {
 
-                MessageBox.Show("Invalid Rejection Bag", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
+                    MessageBox.Show("Invalid Rejection Bag", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
 
             }
 
             bool Flag = true;
+            bool isOthersType = GRN_iType.Text.Trim().Equals("Others", StringComparison.OrdinalIgnoreCase);
+            DataTable dtOtherParts = dbFunctions.getTable("pr_Otherparts");
 
             for (int i = 0; i < dataGridView1.Rows.Count; i++)
             {
+                if (dataGridView1.Rows[i].IsNewRow) continue;
 
+                string partNo = dataGridView1.Rows[i].Cells["Part No"].Value != null ? dataGridView1.Rows[i].Cells["Part No"].Value.ToString() : "";
+                bool useGridQty = isOthersType || IsOtherPart(partNo, dtOtherParts);
 
                 SqlConnection con = new SqlConnection(dbFunctions.connectionstring);
                 try
@@ -280,6 +355,13 @@ namespace CRM_App.Transaction
                     com.Parameters.Add("@GRND_iid", SqlDbType.Int).Value = dataGridView1.Rows[i].Cells["ID"].Value.ToString();
                     com.Parameters.Add("@Apporved_by", SqlDbType.VarChar).Value = dbFunctions.username;
 
+                    // For Others / pr_Otherparts items, take OK Qty and Reject Qty directly from dataGridView1
+                    if (useGridQty)
+                    {
+                        com.Parameters.Add("@GRND_QC_OK_Qty", SqlDbType.Decimal).Value = decimal.Parse(dataGridView1.Rows[i].Cells["QC OK Bag"].Value.ToString());
+                        com.Parameters.Add("@GRND_Rejection_Qty", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Reject Bag"].Value.ToString();
+                    }
+
                     com.ExecuteNonQuery();
                    
                    
@@ -288,6 +370,11 @@ namespace CRM_App.Transaction
                 {
                     Flag = false;
                     MessageBox.Show("Error " + ex.Message);
+                }
+                finally
+                {
+                    if (con.State == ConnectionState.Open)
+                        con.Close();
                 }
             }
 
@@ -303,7 +390,7 @@ namespace CRM_App.Transaction
 
         public void print_QC_Lable()
         {
-            DataTable dt = dbFunctions.getTable("pr_get_Lable_For_Print  " + GRN_vGRN_No.SelectedValue.ToString());
+            DataTable dt = dbFunctions.getTable("pr_get_Lable_For_Print  " + GRN_vGRN_No.Text.ToString());
             
             for (int i = 0; i < dt.Rows.Count; i++)
             {
@@ -368,16 +455,20 @@ namespace CRM_App.Transaction
 
         public void Load_Doc_No()
         {
-            DataTable dt = dbFunctions.getTable("pr_get_Inspection_Details_Doc_No " + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString());
+            if (dataGridView1.SelectedRows.Count == 0)
+                return;
+
+            object idVal = dataGridView1.SelectedRows[0].Cells["ID"].Value;
+            if (idVal == null || idVal == DBNull.Value || idVal.ToString() == "0")
+                return;
+
+            DataTable dt = dbFunctions.getTable("pr_get_Inspection_Details_Doc_No " + idVal.ToString());
             if (dt.Rows.Count > 0)
             {
                 MS_vRev_dated.Text = dt.Rows[0]["Rev Date"].ToString();
                 MS_vRev_No.Text = dt.Rows[0]["MS_vRev_No"].ToString();
                 MS_vDoc_No.Text = dt.Rows[0]["MS_vDoc_No"].ToString();
-                
-
             }
-
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -502,7 +593,7 @@ namespace CRM_App.Transaction
 
             string fileName = openFileDialog1.SafeFileName;
 
-            string dist = Location + GRN_vGRN_No.Text.Replace('/','_') + "_" + dataGridView1.Rows[0].Cells[0].Value.ToString() + "_" + fileName;
+            string dist = dbFunctions.Location + GRN_vGRN_No.Text.Replace('/','_') + "_" + dataGridView1.Rows[0].Cells[0].Value.ToString() + "_" + fileName;
             string Loc = GRN_vGRN_No.Text.Replace('/', '_') + "_" + dataGridView1.Rows[0].Cells[0].Value.ToString() + "_" + fileName;
        
             try
@@ -531,7 +622,7 @@ namespace CRM_App.Transaction
                     if (result == DialogResult.Yes)
                     {
 
-                        string Path = Location + "" + dataGridView1.SelectedRows[0].Cells["Location"].Value.ToString();
+                        string Path = dbFunctions.Location + "" + dataGridView1.SelectedRows[0].Cells["Location"].Value.ToString();
                         System.Diagnostics.Process.Start(Path);
                     }
                 }
@@ -629,6 +720,11 @@ namespace CRM_App.Transaction
         }
 
         private void Panel4_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label12_Click(object sender, EventArgs e)
         {
 
         }

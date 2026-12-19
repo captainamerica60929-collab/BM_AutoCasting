@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -36,9 +36,31 @@ namespace CRM_App.Transaction
         {
             InitializeComponent();
         }
+        public void QC_Check()
+        {
+            //string userName = (dbFunctions.username ?? "").Trim().ToUpper();
+            //string rights = (dbFunctions.rights ?? "").Trim();
 
+            //// Only Quality login (User_Mst: Quality / Rights_Master: 2 = Quality) can perform QC actions.
+            //// Admin (3), Purchase (6), Store (5), and pdc (1) are restricted to view-only on QC actions.
+            //bool isQualityUser = (userName == "QUALITY" || rights == "2");
+
+            //button1.Enabled = false;
+            //button3.Enabled = isQualityUser;
+            //button2.Enabled = isQualityUser;
+            //button5.Enabled = isQualityUser;
+            //button6.Enabled = isQualityUser;
+            //button11.Enabled = isQualityUser;
+            //button12.Enabled = isQualityUser;
+            //Podc_Description.Enabled = isQualityUser;
+            //checkBox1.Enabled = isQualityUser;
+            //dataGridView1.ReadOnly = false;
+            //dataGridView2.ReadOnly = !isQualityUser;
+        }
+             
         private void Grin_Against_After_Purchase_Order_Load(object sender, EventArgs e)
         {
+
             Get_GRN_No();
             LoadType();
 
@@ -57,6 +79,7 @@ namespace CRM_App.Transaction
                 }
             }
             dataClass.printerName = cmbPrinter.Text;
+            QC_Check();
         }
 
         //public void Get_GRN_No()
@@ -120,7 +143,7 @@ namespace CRM_App.Transaction
 
                 if (isSupplierLoad)
                 {
-                    GRN_Details = dbFunctions.getTable("pr_Get_GRN_For_Purchase_Order_Approval1 '" + GRN_vGRN_No.SelectedValue.ToString() + "'");
+                    GRN_Details = dbFunctions.getTable("pr_Get_GRN_For_Purchase_Order_Approval1 '" + GRN_vGRN_No.Text.ToString() + "'");
                     if (GRN_Details.Rows.Count > 0)
                     {
                         GRN_dGRN_Date.Value = DateTime.Parse(GRN_Details.Rows[0]["GRN_dGRN_Date"].ToString());
@@ -159,7 +182,7 @@ namespace CRM_App.Transaction
                 string grnValue = selectedValue.ToString();
                 //string Query = "Pr_Display_GRN_Details '" + GRN_vGRN_No.SelectedValue.ToString() + "'";
                 string Query =
-          "Pr_Display_GRN_Details '" +
+          "Pr_Display_GRN_Details_New '" +
           grnValue.Replace("'", "''") +
           "'";
                 DataTable dtDetails = dbFunctions.getTable(Query);
@@ -427,21 +450,21 @@ namespace CRM_App.Transaction
 
             //if (!dataGridView1.SelectedRows[0].Cells["Document"].Value.ToString().Equals("Not Uploaded"))
             //{
-                DataTable dt = dbFunctions.getTable("pr_get_Inspection_Details " + dataGridView1.SelectedRows[0].Cells["Item ID"].Value.ToString() + "," + dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
+            DataTable dt = dbFunctions.getTable("pr_get_Inspection_Details " + dataGridView1.SelectedRows[0].Cells["Item ID"].Value.ToString() + "," + dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
 
-                dataGridView2.DataSource = dt;
-                dbFunctions.DGVStyle(dataGridView2);
+            dataGridView2.DataSource = dt;
+            dbFunctions.DGVStyle(dataGridView2);
 
-                dataGridView2.Columns["Description"].ReadOnly = true;
-                dataGridView2.Columns["Type"].Visible = false;
-                dataGridView2.Columns["Specification"].ReadOnly = true;
-                dataGridView2.Columns["Min"].ReadOnly = true;
-                dataGridView2.Columns["Max"].ReadOnly = true;
-                dataGridView2.Columns["Equal"].Visible = false;
-                dataGridView2.Columns["Text"].ReadOnly = true;
-                dataGridView2.Columns["Check Method"].ReadOnly = true;
-                dataGridView2.Columns["Result"].ReadOnly = true;
-                dataGridView2.Columns["Result"].Width = 80;
+            dataGridView2.Columns["Description"].ReadOnly = true;
+            dataGridView2.Columns["Type"].Visible = false;
+            dataGridView2.Columns["Specification"].ReadOnly = true;
+            dataGridView2.Columns["Min"].ReadOnly = true;
+            dataGridView2.Columns["Max"].ReadOnly = true;
+            dataGridView2.Columns["Equal"].Visible = false;
+            dataGridView2.Columns["Text"].ReadOnly = true;
+            dataGridView2.Columns["Check Method"].ReadOnly = true;
+            dataGridView2.Columns["Result"].ReadOnly = true;
+            dataGridView2.Columns["Result"].Width = 80;
             //try
             //{
             //    String a = "";
@@ -484,7 +507,7 @@ namespace CRM_App.Transaction
 
 
             Load_Doc_No();
-            
+
 
             //}
             //else
@@ -550,7 +573,7 @@ namespace CRM_App.Transaction
 
         public void SaveDetails()
         {
-            String a = "";
+           String a = "";
             if (dataGridView2.SelectedRows.Count > 0)
             {
                 int selectedRowIndex = dataGridView2.SelectedRows[0].Index; // Get the selected row index
@@ -694,7 +717,7 @@ namespace CRM_App.Transaction
 
             string fileName = openFileDialog1.SafeFileName;
 
-            string dist = Location + GRN_vGRN_No.Text.Replace('/', '_').Substring(0,8) + "_" + dataGridView1.SelectedRows[0].Cells[0].Value.ToString() + "_" + fileName;
+            string dist = dbFunctions.Location + GRN_vGRN_No.Text.Replace('/', '_').Substring(0,8) + "_" + dataGridView1.SelectedRows[0].Cells[0].Value.ToString() + "_" + fileName;
             string Loc = GRN_vGRN_No.Text.Replace('/', '_').Substring(0, 8) + "_" + dataGridView1.SelectedRows[0].Cells[0].Value.ToString() + "_" + fileName;
        
             try
@@ -725,7 +748,7 @@ namespace CRM_App.Transaction
                         if (result == DialogResult.Yes)
                         {
 
-                            string Path = Location + "" + dataGridView1.SelectedRows[0].Cells["Location"].Value.ToString();
+                            string Path = dbFunctions.Location + "" + dataGridView1.SelectedRows[0].Cells["Location"].Value.ToString();
                             System.Diagnostics.Process.Start(Path);
                         }
                     }
@@ -835,22 +858,25 @@ namespace CRM_App.Transaction
 
         private void dataGridView1_CellValidating(object sender, DataGridViewCellValidatingEventArgs e)
         {
+            if (dataGridView1.ReadOnly || !dataGridView1.IsCurrentCellDirty)
+                return;
+
             string columnName = dataGridView1.Columns[e.ColumnIndex].Name;
 
-            if (columnName == "QC OK Bag") // Replace with actual column name
+            if (columnName == "QC OK Bag") 
             {
                 if (int.TryParse(e.FormattedValue.ToString(), out int qcOkValue))
                 {
                     int rowIndex = e.RowIndex;
 
-                    // Get No of Bag value from the same row
+                  
                     int noOfBagValue = 0;
                     if (int.TryParse(dataGridView1.Rows[rowIndex].Cells["No of Bag"].Value?.ToString(), out noOfBagValue))
                     {
                         if (qcOkValue > noOfBagValue)
                         {
                             MessageBox.Show("QC OK Bag value cannot be more than No of Bag", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            e.Cancel = true; // Prevent the cell from being updated
+                            e.Cancel = true; 
                         }
                     }
                 }
@@ -872,14 +898,13 @@ namespace CRM_App.Transaction
 
               
 
-                //Pack_No.Text = fileName;
             }
         }
 
         private void button6_Click(object sender, EventArgs e)
         {
             Clear1();
-          //  imagesave();
+       
         }
 
         private void splitContainer1_Panel2_Paint(object sender, PaintEventArgs e)

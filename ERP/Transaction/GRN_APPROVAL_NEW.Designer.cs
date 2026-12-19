@@ -74,13 +74,13 @@ namespace CRM_App.Transaction
             this.label31 = new System.Windows.Forms.Label();
             this.label32 = new System.Windows.Forms.Label();
             this.label33 = new System.Windows.Forms.Label();
+            this.button10 = new System.Windows.Forms.Button();
+            this.button8 = new System.Windows.Forms.Button();
+            this.button9 = new System.Windows.Forms.Button();
             this.panel7 = new System.Windows.Forms.Panel();
             this.label5 = new System.Windows.Forms.Label();
             this.panel8 = new System.Windows.Forms.Panel();
             this.openFileDialog2 = new System.Windows.Forms.OpenFileDialog();
-            this.button10 = new System.Windows.Forms.Button();
-            this.button8 = new System.Windows.Forms.Button();
-            this.button9 = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.panel6.SuspendLayout();
@@ -139,7 +139,7 @@ namespace CRM_App.Transaction
             this.Podc_FileName.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Podc_FileName.Location = new System.Drawing.Point(467, 149);
             this.Podc_FileName.Name = "Podc_FileName";
-            this.Podc_FileName.Size = new System.Drawing.Size(21, 16);
+            this.Podc_FileName.Size = new System.Drawing.Size(22, 16);
             this.Podc_FileName.TabIndex = 149;
             this.Podc_FileName.Text = "--";
             this.Podc_FileName.Visible = false;
@@ -599,39 +599,6 @@ namespace CRM_App.Transaction
             this.label33.TabIndex = 142;
             this.label33.Text = "*";
             // 
-            // panel7
-            // 
-            this.panel7.BackColor = System.Drawing.Color.Firebrick;
-            this.panel7.Location = new System.Drawing.Point(9, 10);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(12, 13);
-            this.panel7.TabIndex = 3;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.Black;
-            this.label5.Location = new System.Drawing.Point(23, 6);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(260, 19);
-            this.label5.TabIndex = 2;
-            this.label5.Text = "GRN Against After Purchase Order";
-            // 
-            // panel8
-            // 
-            this.panel8.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel8.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.panel8.Location = new System.Drawing.Point(5, 31);
-            this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(1095, 2);
-            this.panel8.TabIndex = 1;
-            // 
-            // openFileDialog2
-            // 
-            this.openFileDialog2.FileName = "openFileDialog2";
-            // 
             // button10
             // 
             this.button10.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -689,6 +656,39 @@ namespace CRM_App.Transaction
             this.button9.UseVisualStyleBackColor = true;
             this.button9.Visible = false;
             // 
+            // panel7
+            // 
+            this.panel7.BackColor = System.Drawing.Color.Firebrick;
+            this.panel7.Location = new System.Drawing.Point(9, 10);
+            this.panel7.Name = "panel7";
+            this.panel7.Size = new System.Drawing.Size(12, 13);
+            this.panel7.TabIndex = 3;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.Color.Black;
+            this.label5.Location = new System.Drawing.Point(23, 6);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(260, 19);
+            this.label5.TabIndex = 2;
+            this.label5.Text = "GRN Against After Purchase Order";
+            // 
+            // panel8
+            // 
+            this.panel8.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel8.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.panel8.Location = new System.Drawing.Point(5, 31);
+            this.panel8.Name = "panel8";
+            this.panel8.Size = new System.Drawing.Size(1095, 2);
+            this.panel8.TabIndex = 1;
+            // 
+            // openFileDialog2
+            // 
+            this.openFileDialog2.FileName = "openFileDialog2";
+            // 
             // GRN_APPROVAL_NEW
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -698,6 +698,7 @@ namespace CRM_App.Transaction
             this.ForeColor = System.Drawing.Color.Black;
             this.Name = "GRN_APPROVAL_NEW";
             this.Text = "GRN_APPROVAL_NEW";
+            this.Load += new System.EventHandler(this.GRN_APPROVAL_NEW_Load);
             this.groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.panel6.ResumeLayout(false);

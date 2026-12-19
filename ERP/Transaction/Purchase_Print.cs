@@ -32,29 +32,60 @@ namespace CRM_App.Transaction
        
         public void Display()
         {
-            DataTable dt = dbFunctions.getTable("Pr_Fetch_Purchase_Order_Approval_Print  '" + From_Date.Value.ToString("yyyyMMdd") + "','" + To_Date.Value.ToString("yyyyMMdd") + "'");
-            dataGridView1.DataSource = dt;
-           
+            try
+            {
+                DataTable dt = dbFunctions.getTable("Pr_Fetch_Purchase_Order_Approval_Print  '" + From_Date.Value.ToString("yyyyMMdd") + "','" + To_Date.Value.ToString("yyyyMMdd") + "',''");
+                dataGridView1.DataSource = dt;
 
-            dbFunctions.DGVStyleAutoSizeColumn(dataGridView1); dataGridView1.Columns[0].Visible = false;
-            dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            calculation();
+                if (dataGridView1.Columns.Count > 0)
+                {
+                    dbFunctions.DGVStyleAutoSizeColumn(dataGridView1);
+                    dataGridView1.Columns[0].Visible = false;
+                }
+                dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+                calculation();
+            }
+            catch (Exception ex)
+            {
+                dbFunctions.Logs(ex.Message, dbFunctions.username);
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         public void calculation()
         {
-            decimal Sub_Total = 0.0m; 
-
+            decimal Sub_Total = 0.0m;
             decimal Grand_Total = 0.0m;
 
-            decimal Rej_Price = 0.0m;
-            
+            bool hasSubTotal = dataGridView1.Columns.Contains("Sub Total");
+            bool hasGrandTotal = dataGridView1.Columns.Contains("Grand Total");
 
             for (int i = 0; i < dataGridView1.Rows.Count; i++)
             {
-                Sub_Total += decimal.Parse(dataGridView1.Rows[i].Cells["Sub Total"].Value.ToString());
-                Grand_Total += decimal.Parse(dataGridView1.Rows[i].Cells["Grand Total"].Value.ToString());
+                if (dataGridView1.Rows[i].IsNewRow)
+                    continue;
 
+                if (hasSubTotal)
+                {
+                    object subObj = dataGridView1.Rows[i].Cells["Sub Total"].Value;
+                    if (subObj != null && subObj != DBNull.Value)
+                    {
+                        decimal subVal;
+                        if (decimal.TryParse(subObj.ToString(), out subVal))
+                            Sub_Total += subVal;
+                    }
+                }
+
+                if (hasGrandTotal)
+                {
+                    object grandObj = dataGridView1.Rows[i].Cells["Grand Total"].Value;
+                    if (grandObj != null && grandObj != DBNull.Value)
+                    {
+                        decimal grandVal;
+                        if (decimal.TryParse(grandObj.ToString(), out grandVal))
+                            Grand_Total += grandVal;
+                    }
+                }
             }
             txtsubtotal.Text = Sub_Total.ToString();
             txtgrandtotal.Text = Grand_Total.ToString();

@@ -27,7 +27,7 @@ namespace GenuineHR.Reports
 
         void getdata()
         {
-            DataTable dt = dbFunctions.getTable("pr_fetch_monthwise_prodution_rejection_details '"+ todate.Value.ToString("yyyyMM01")+ "'");
+            DataTable dt = dbFunctions.getTable("pr_fetch_monthwise_prodution_rejection_details '"+ Fromdate.Value.ToString("yyyyMMdd")+ "','" + Todate.Value.ToString("yyyyMMdd") + "'");
             dataGridView1.DataSource = dt;
             dbFunctions.DGVStyle(dataGridView1);
             txt_Rows.Text = "Total Rows Count :" + (dataGridView1.Rows.Count).ToString();
@@ -149,7 +149,7 @@ namespace GenuineHR.Reports
 
                 Machine_plan oRpt = new Machine_plan();
 
-                string SQlQuery = "Machinewise_Plan '" + todate.Value.ToString("yyyyMMdd") + "'";// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
+                string SQlQuery = "Machinewise_Plan '" + Fromdate.Value.ToString("yyyyMMdd") + "'";// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
                 dbFunctions.printpdf("QC", SQlQuery, oRpt);
                 Cursor.Current = Cursors.Default;
             }
@@ -205,7 +205,7 @@ namespace GenuineHR.Reports
 
                 Month_Wise_Prodution_Rejection_Report oRpt = new Month_Wise_Prodution_Rejection_Report();
 
-                string SQlQuery = "pr_fetch_monthwise_prodution_rejection_list '"+ todate.Value.ToString("yyyyMMdd") + "'";// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
+                string SQlQuery = "pr_fetch_monthwise_prodution_rejection_list '"+ Fromdate.Value.ToString("yyyyMMdd") + "'";// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
                 dbFunctions.printpdf("P&D_List", SQlQuery, oRpt);
                 Cursor.Current = Cursors.Default;
             }
@@ -220,7 +220,7 @@ namespace GenuineHR.Reports
 
                 Production_Idle_Hours_Report oRpt = new Production_Idle_Hours_Report();
 
-                string SQlQuery = "pr_fetch_Production_Idle_list '" + todate.Value.ToString("yyyyMMdd") + "'";// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
+                string SQlQuery = "pr_fetch_Production_Idle_list '" + Fromdate.Value.ToString("yyyyMMdd") + "'";// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
                 dbFunctions.printpdf("Idle_List", SQlQuery, oRpt);
                 Cursor.Current = Cursors.Default;
             }
@@ -235,7 +235,7 @@ namespace GenuineHR.Reports
 
                 Final_Inspection_Rejection_Report oRpt = new Final_Inspection_Rejection_Report();
 
-                string SQlQuery = "pr_fetch_daily_inhouse_rej '" + todate.Value.ToString("yyyyMMdd") + "'";// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
+                string SQlQuery = "pr_fetch_daily_inhouse_rej '" + Fromdate.Value.ToString("yyyyMMdd") + "'";// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
                 dbFunctions.printpdf("InHouse_List", SQlQuery, oRpt);
                 Cursor.Current = Cursors.Default;
             }
@@ -245,7 +245,7 @@ namespace GenuineHR.Reports
         private void Button5_Click(object sender, EventArgs e)
         {
             search = true;
-            DataTable dt = dbFunctions.getTable("pr_fetch_reson_Idle_list '" + todate.Value.ToString("yyyyMM01") + "'");
+            DataTable dt = dbFunctions.getTable("pr_fetch_reson_Idle_list '" + Fromdate.Value.ToString("yyyyMM01") + "'");
             dataGridView1.DataSource = dt;
             dbFunctions.DGVStyle(dataGridView1);
             txt_Rows.Text = "Total Rows Count :" + (dataGridView1.Rows.Count).ToString();
@@ -254,7 +254,7 @@ namespace GenuineHR.Reports
 
         private void Button6_Click(object sender, EventArgs e)
         {
-            DataTable dt = dbFunctions.getTable("pr_fetch_daily_inhouse_rej '" + todate.Value.ToString("yyyyMM01") + "'");
+            DataTable dt = dbFunctions.getTable("pr_fetch_daily_inhouse_rej '" + Fromdate.Value.ToString("yyyyMM01") + "'");
             dataGridView1.DataSource = dt;
             dbFunctions.DGVStyle(dataGridView1);
             txt_Rows.Text = "Total Rows Count :" + (dataGridView1.Rows.Count).ToString();
@@ -269,7 +269,7 @@ namespace GenuineHR.Reports
 
                 Production_Inspection_Rejection_Report oRpt = new Production_Inspection_Rejection_Report();
 
-                string SQlQuery = "pr_fetch_daily_production_rej '" + todate.Value.ToString("yyyyMMdd") + "'";// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
+                string SQlQuery = "pr_fetch_daily_production_rej '" + Fromdate.Value.ToString("yyyyMMdd") + "'";// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
                 dbFunctions.printpdf("InHouse_List", SQlQuery, oRpt);
                 Cursor.Current = Cursors.Default;
             }
@@ -280,7 +280,7 @@ namespace GenuineHR.Reports
         private void button11_Click(object sender, EventArgs e)
         {
             search = false;
-            DataTable dt = dbFunctions.getTable("pr_fetch_daywise_prodution_rejection_details '" + todate.Value.ToString("yyyyMMdd") + "'");
+            DataTable dt = dbFunctions.getTable("pr_fetch_daywise_prodution_rejection_details '" + Fromdate.Value.ToString("yyyyMMdd") + "','" + Todate.Value.ToString("yyyyMMdd") + "'");
             dataGridView1.DataSource = dt;
             dbFunctions.DGVStyle(dataGridView1);
         }
@@ -288,7 +288,7 @@ namespace GenuineHR.Reports
         private void button12_Click(object sender, EventArgs e)
         {
             search = true;
-            DataTable dt = dbFunctions.getTable("pr_fetch_day_reson_Idle_list '" + todate.Value.ToString("yyyyMMdd") + "'");
+            DataTable dt = dbFunctions.getTable("pr_fetch_day_reson_Idle_list '" + Fromdate.Value.ToString("yyyyMMdd") + "'");
             dataGridView1.DataSource = dt;
             dbFunctions.DGVStyle(dataGridView1);
             txt_Rows.Text = "Total Rows Count :" + (dataGridView1.Rows.Count).ToString();
@@ -298,7 +298,7 @@ namespace GenuineHR.Reports
         private void button14_Click(object sender, EventArgs e)
         {
             search = false;
-            DataTable dt = dbFunctions.getTable("pr_fetch_Production_Idle_list '" + todate.Value.ToString("yyyyMMdd") + "'");// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
+            DataTable dt = dbFunctions.getTable("pr_fetch_Production_Idle_list '" + Fromdate.Value.ToString("yyyyMMdd") + "'");// '" + dataGridView1.SelectedRows[0].Cells["Date"].Value.ToString() + "'," + dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString() + ",'" + dataGridView1.SelectedRows[0].Cells["Shift"].Value.ToString() + "'";
             dataGridView1.DataSource = dt;
             dbFunctions.DGVStyle(dataGridView1);
         }
@@ -306,7 +306,7 @@ namespace GenuineHR.Reports
         private void button13_Click(object sender, EventArgs e)
         {
             search = false;
-            DataTable dt = dbFunctions.getTable("pr_fetch_daily_inhouse_rej '" + todate.Value.ToString("yyyyMMdd") + "'");
+            DataTable dt = dbFunctions.getTable("pr_fetch_daily_inhouse_rej '" + Fromdate.Value.ToString("yyyyMMdd") + "'");
                   dataGridView1.DataSource = dt;
             dbFunctions.DGVStyle(dataGridView1);
         }
@@ -314,7 +314,7 @@ namespace GenuineHR.Reports
         private void button15_Click(object sender, EventArgs e)
         {
             search = false;
-            DataTable dt = dbFunctions.getTable("pr_fetch_daily_production_rej '" + todate.Value.ToString("yyyyMMdd") + "'");
+            DataTable dt = dbFunctions.getTable("pr_fetch_daily_production_rej '" + Fromdate.Value.ToString("yyyyMMdd") + "'");
             dataGridView1.DataSource = dt;
             dbFunctions.DGVStyle(dataGridView1);
         }
@@ -322,7 +322,7 @@ namespace GenuineHR.Reports
         private void button16_Click(object sender, EventArgs e)
         {
             search = false;
-            DataTable dt = dbFunctions.getTable("pr_fetch_monthwise_prodution_rejection_list '" + todate.Value.ToString("yyyyMMdd") + "'");
+            DataTable dt = dbFunctions.getTable("pr_fetch_monthwise_prodution_rejection_list '" + Fromdate.Value.ToString("yyyyMMdd") + "'");
             dataGridView1.DataSource = dt;
             dbFunctions.DGVStyle(dataGridView1);
         }
@@ -387,6 +387,14 @@ namespace GenuineHR.Reports
             //{
             //    MessageBox.Show(ex.Message);
             //}
+        }
+
+        private void button17_Click(object sender, EventArgs e)
+        {
+            search = false;
+            DataTable dt = dbFunctions.getTable("pr_Production_Hourly_Summary '" + Fromdate.Value.ToString("yyyyMMdd") + "'");
+            dataGridView1.DataSource = dt;
+            dbFunctions.DGVStyle(dataGridView1);
         }
     }
 }

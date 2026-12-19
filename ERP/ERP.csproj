@@ -211,6 +211,12 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Crystal\CrystalReport1 - Copy.cs">
+      <DependentUpon>CrystalReport1 - Copy.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Crystal\Flittling_Inspection_Details.cs">
       <DependentUpon>Flittling_Inspection_Details.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -223,17 +229,53 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Master\Item\Tool_Master.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Master\Item\Tool_Master.Designer.cs">
+      <DependentUpon>Tool_Master.cs</DependentUpon>
+    </Compile>
     <Compile Include="Production\Flittling_Entry.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Production\Flittling_Entry.Designer.cs">
       <DependentUpon>Flittling_Entry.cs</DependentUpon>
     </Compile>
+    <Compile Include="Production\Melting_Logs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Production\Melting_Logs.Designer.cs">
+      <DependentUpon>Melting_Logs.cs</DependentUpon>
+    </Compile>
     <Compile Include="Production\Sandblasting_Entry.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Production\Sandblasting_Entry.Designer.cs">
       <DependentUpon>Sandblasting_Entry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Quality\Melting_QC_Approval.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Quality\Melting_QC_Approval.Designer.cs">
+      <DependentUpon>Melting_QC_Approval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Others_Stock.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\Others_Stock.Designer.cs">
+      <DependentUpon>Others_Stock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Production_Details.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\Production_Details.Designer.cs">
+      <DependentUpon>Production_Details.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Tools_Report.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\Tools_Report.Designer.cs">
+      <DependentUpon>Tools_Report.cs</DependentUpon>
     </Compile>
     <Compile Include="Transaction\GRN_APPROVAL_NEW.cs">
       <SubType>Form</SubType>
@@ -1320,6 +1362,10 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>costomercomplient.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Crystal\CrystalReport1 - Copy.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CrystalReport1 - Copy.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Crystal\DC_Print1.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>DC_Print11.cs</LastGenOutput>
@@ -1334,7 +1380,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Crystal\Flittling_Inspection_Details.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>Flittling_Inspection_Details1.cs</LastGenOutput>
+      <LastGenOutput>Flittling_Inspection_Details.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Crystal\Maintanance\DC_Print_1.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
@@ -1728,6 +1774,9 @@
     <EmbeddedResource Include="Master\Item\RejectionMethod.resx">
       <DependentUpon>RejectionMethod.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Master\Item\Tool_Master.resx">
+      <DependentUpon>Tool_Master.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Master\Reference_Master.resx">
       <DependentUpon>Reference_Master.cs</DependentUpon>
     </EmbeddedResource>
@@ -1870,6 +1919,9 @@
     <EmbeddedResource Include="Production\Flittling_Entry.resx">
       <DependentUpon>Flittling_Entry.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Production\Melting_Logs.resx">
+      <DependentUpon>Melting_Logs.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Production\Monthly_Pro_Schedule.resx">
       <DependentUpon>Monthly_Pro_Schedule.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -1960,6 +2012,9 @@
     <EmbeddedResource Include="Quality\Final_Inspection_Entry.resx">
       <DependentUpon>Final_Inspection_Entry.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Quality\Melting_QC_Approval.resx">
+      <DependentUpon>Melting_QC_Approval.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Quality\Quality_Menu.resx">
       <DependentUpon>Quality_Menu.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -1967,6 +2022,12 @@
     <EmbeddedResource Include="Reports\Assemblyandinvoicereport.resx">
       <DependentUpon>Assemblyandinvoicereport.cs</DependentUpon>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Others_Stock.resx">
+      <DependentUpon>Others_Stock.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Production_Details.resx">
+      <DependentUpon>Production_Details.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Return_Report.resx">
       <DependentUpon>Return_Report.cs</DependentUpon>
@@ -2033,6 +2094,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Quality_Entry.resx">
       <DependentUpon>Quality_Entry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Tools_Report.resx">
+      <DependentUpon>Tools_Report.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Wip_Stock.resx">
       <DependentUpon>Wip_Stock.cs</DependentUpon>

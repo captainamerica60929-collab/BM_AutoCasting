@@ -24,6 +24,7 @@ namespace CRM_App.Transaction
         private void Purchase_Approval_print_Load(object sender, EventArgs e)
         {
             Display();
+            LoadItemType();
         }
 
 
@@ -31,7 +32,7 @@ namespace CRM_App.Transaction
         public void Display1()
         {
             dataGridView1.DataSource = null;
-            DataTable dt = dbFunctions.getTable("pr_get_GRN_Details_byDate_Details  '" + From_Date.Value.ToString("yyyyMMdd") + "','" + To_Date.Value.ToString("yyyyMMdd") + "'");
+            DataTable dt = dbFunctions.getTable("pr_get_GRN_Details_byDate_Details  '" + From_Date.Value.ToString("yyyyMMdd") + "','" + To_Date.Value.ToString("yyyyMMdd") + "','"+IM_Type.Text+"'");
             dataGridView1.DataSource = dt;
             //dataGridView1.Columns["PO No"].Visible = true;
 
@@ -40,11 +41,24 @@ namespace CRM_App.Transaction
             //dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             calculation();
         }
-       
+        public void LoadItemType()
+        {
+            try
+            {
+                DataTable dt = dbFunctions.getTable("pr_LoadItemType");
+                IM_Type.DataSource = dt;
+                IM_Type.DisplayMember = "Ty_TypeName";
+                IM_Type.ValueMember = "Ty_ID";
+                IM_Type.SelectedIndex = -1;
+            }
+            catch
+            {
+            }
+        }
         public void Display()
         {
             dataGridView1.DataSource = null;
-            DataTable dt = dbFunctions.getTable("pr_get_GRN_Details_byDate  '" + From_Date.Value.ToString("yyyyMMdd") + "','" + To_Date.Value.ToString("yyyyMMdd") + "'");
+            DataTable dt = dbFunctions.getTable("pr_get_GRN_Details_byDate  '" + From_Date.Value.ToString("yyyyMMdd") + "','" + To_Date.Value.ToString("yyyyMMdd") + "','"+IM_Type.Text +"'");
             dataGridView1.DataSource = dt;
            //dataGridView1.Columns["PO No"].Visible = true;
            

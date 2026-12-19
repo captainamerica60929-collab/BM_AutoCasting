@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-
+using CRM_App.Master.Item;
 using System.Text;
 using System.Windows.Forms;
 using Maintanence_Printing_Tool;
@@ -141,6 +141,23 @@ namespace LarchERP.Master
                     if (ObjOthers_Master.IsDisposed)
                     {
                         ObjOthers_Master = new Sub_Part();
+                    }
+                    ObjOthers_Master.TopLevel = false;
+                    ObjOthers_Master.FormBorderStyle = FormBorderStyle.None;
+                    ObjOthers_Master.Dock = DockStyle.Fill;
+                    panel1.Controls.Add(ObjOthers_Master);
+                    ObjOthers_Master.Show();
+                } else if (IM_Type.SelectedValue.ToString() == "8")
+                {
+                    Tool_Master ObjOthers_Master = new Tool_Master();
+
+                    panel1.Controls.Clear();
+                    panel1.Visible = true;
+
+                    //panel1.Dock = System.Windows.Forms.DockStyle.Fill;
+                    if (ObjOthers_Master.IsDisposed)
+                    {
+                        ObjOthers_Master = new Tool_Master();
                     }
                     ObjOthers_Master.TopLevel = false;
                     ObjOthers_Master.FormBorderStyle = FormBorderStyle.None;

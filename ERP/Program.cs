@@ -1,3 +1,4 @@
+using CRM_App.Production;
 using System;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
@@ -17,6 +18,8 @@ namespace CRM_App
             Application.SetCompatibleTextRenderingDefault(false);
 
             Application.Run(new LoginForm());
+           // Application.Run(new Production_Data_Entry());
+
 
         }
     }

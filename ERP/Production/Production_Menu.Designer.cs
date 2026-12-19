@@ -71,10 +71,10 @@
             this.button26.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button26.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button26.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button26.Location = new System.Drawing.Point(-5, 91);
-            this.button26.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button26.Location = new System.Drawing.Point(-6, 114);
+            this.button26.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button26.Name = "button26";
-            this.button26.Size = new System.Drawing.Size(269, 2);
+            this.button26.Size = new System.Drawing.Size(303, 2);
             this.button26.TabIndex = 28;
             this.button26.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button26.UseVisualStyleBackColor = false;
@@ -85,10 +85,10 @@
             this.button15.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button15.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button15.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button15.Location = new System.Drawing.Point(-5, 697);
-            this.button15.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button15.Location = new System.Drawing.Point(-6, 871);
+            this.button15.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button15.Name = "button15";
-            this.button15.Size = new System.Drawing.Size(269, 2);
+            this.button15.Size = new System.Drawing.Size(303, 2);
             this.button15.TabIndex = 22;
             this.button15.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button15.UseVisualStyleBackColor = false;
@@ -118,9 +118,9 @@
             this.panel2.Controls.Add(this.pictureBox1);
             this.panel2.Controls.Add(this.button15);
             this.panel2.Location = new System.Drawing.Point(0, 0);
-            this.panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(245, 836);
+            this.panel2.Size = new System.Drawing.Size(275, 1044);
             this.panel2.TabIndex = 0;
             // 
             // button10
@@ -130,10 +130,10 @@
             this.button10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button10.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button10.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button10.Location = new System.Drawing.Point(-13, 193);
-            this.button10.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button10.Location = new System.Drawing.Point(-15, 241);
+            this.button10.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button10.Name = "button10";
-            this.button10.Size = new System.Drawing.Size(269, 2);
+            this.button10.Size = new System.Drawing.Size(303, 2);
             this.button10.TabIndex = 60;
             this.button10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button10.UseVisualStyleBackColor = false;
@@ -145,10 +145,10 @@
             this.button17.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button17.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button17.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button17.Location = new System.Drawing.Point(-15, 438);
-            this.button17.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button17.Location = new System.Drawing.Point(-17, 548);
+            this.button17.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button17.Name = "button17";
-            this.button17.Size = new System.Drawing.Size(269, 2);
+            this.button17.Size = new System.Drawing.Size(303, 2);
             this.button17.TabIndex = 59;
             this.button17.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button17.UseVisualStyleBackColor = false;
@@ -163,10 +163,10 @@
             this.button13.ForeColor = System.Drawing.SystemColors.ControlText;
             this.button13.Image = ((System.Drawing.Image)(resources.GetObject("button13.Image")));
             this.button13.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button13.Location = new System.Drawing.Point(-15, 540);
-            this.button13.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button13.Location = new System.Drawing.Point(-17, 675);
+            this.button13.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button13.Name = "button13";
-            this.button13.Size = new System.Drawing.Size(263, 32);
+            this.button13.Size = new System.Drawing.Size(296, 40);
             this.button13.TabIndex = 58;
             this.button13.Text = "    Sub Part  Issue";
             this.button13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -183,10 +183,10 @@
             this.button14.ForeColor = System.Drawing.SystemColors.ControlText;
             this.button14.Image = ((System.Drawing.Image)(resources.GetObject("button14.Image")));
             this.button14.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button14.Location = new System.Drawing.Point(-1, 245);
-            this.button14.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button14.Location = new System.Drawing.Point(-1, 306);
+            this.button14.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button14.Name = "button14";
-            this.button14.Size = new System.Drawing.Size(263, 32);
+            this.button14.Size = new System.Drawing.Size(296, 40);
             this.button14.TabIndex = 57;
             this.button14.Text = "    Sub Part Request";
             this.button14.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -201,10 +201,10 @@
             this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button7.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button7.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button7.Location = new System.Drawing.Point(0, 393);
-            this.button7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button7.Location = new System.Drawing.Point(0, 491);
+            this.button7.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(269, 2);
+            this.button7.Size = new System.Drawing.Size(303, 2);
             this.button7.TabIndex = 56;
             this.button7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button7.UseVisualStyleBackColor = false;
@@ -217,10 +217,10 @@
             this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button6.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button6.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button6.Location = new System.Drawing.Point(1, 342);
-            this.button6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button6.Location = new System.Drawing.Point(1, 428);
+            this.button6.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(269, 2);
+            this.button6.Size = new System.Drawing.Size(303, 2);
             this.button6.TabIndex = 43;
             this.button6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button6.UseVisualStyleBackColor = false;
@@ -233,10 +233,10 @@
             this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button4.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button4.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button4.Location = new System.Drawing.Point(-3, 292);
-            this.button4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button4.Location = new System.Drawing.Point(-3, 365);
+            this.button4.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(269, 2);
+            this.button4.Size = new System.Drawing.Size(303, 2);
             this.button4.TabIndex = 41;
             this.button4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button4.UseVisualStyleBackColor = false;
@@ -249,10 +249,10 @@
             this.button12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button12.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button12.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button12.Location = new System.Drawing.Point(-3, 284);
-            this.button12.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button12.Location = new System.Drawing.Point(-3, 355);
+            this.button12.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button12.Name = "button12";
-            this.button12.Size = new System.Drawing.Size(269, 2);
+            this.button12.Size = new System.Drawing.Size(303, 2);
             this.button12.TabIndex = 39;
             this.button12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button12.UseVisualStyleBackColor = false;
@@ -267,10 +267,10 @@
             this.MaterialReturn.ForeColor = System.Drawing.SystemColors.ControlText;
             this.MaterialReturn.Image = ((System.Drawing.Image)(resources.GetObject("MaterialReturn.Image")));
             this.MaterialReturn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.MaterialReturn.Location = new System.Drawing.Point(-3, 145);
-            this.MaterialReturn.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.MaterialReturn.Location = new System.Drawing.Point(-3, 181);
+            this.MaterialReturn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.MaterialReturn.Name = "MaterialReturn";
-            this.MaterialReturn.Size = new System.Drawing.Size(263, 46);
+            this.MaterialReturn.Size = new System.Drawing.Size(296, 58);
             this.MaterialReturn.TabIndex = 36;
             this.MaterialReturn.Text = "    Material Return";
             this.MaterialReturn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -284,10 +284,10 @@
             this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button8.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button8.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button8.Location = new System.Drawing.Point(-3, 235);
-            this.button8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button8.Location = new System.Drawing.Point(-3, 294);
+            this.button8.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(269, 2);
+            this.button8.Size = new System.Drawing.Size(303, 2);
             this.button8.TabIndex = 35;
             this.button8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button8.UseVisualStyleBackColor = false;
@@ -301,10 +301,10 @@
             this.RouteCardList.ForeColor = System.Drawing.SystemColors.ControlText;
             this.RouteCardList.Image = ((System.Drawing.Image)(resources.GetObject("RouteCardList.Image")));
             this.RouteCardList.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.RouteCardList.Location = new System.Drawing.Point(-3, 193);
-            this.RouteCardList.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.RouteCardList.Location = new System.Drawing.Point(-3, 241);
+            this.RouteCardList.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.RouteCardList.Name = "RouteCardList";
-            this.RouteCardList.Size = new System.Drawing.Size(263, 46);
+            this.RouteCardList.Size = new System.Drawing.Size(296, 58);
             this.RouteCardList.TabIndex = 34;
             this.RouteCardList.Text = "    Route Card List";
             this.RouteCardList.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -315,9 +315,9 @@
             // 
             this.panel3.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel3.BackgroundImage")));
             this.panel3.Location = new System.Drawing.Point(1, 0);
-            this.panel3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(268, 46);
+            this.panel3.Size = new System.Drawing.Size(302, 58);
             this.panel3.TabIndex = 6;
             // 
             // button3
@@ -327,10 +327,10 @@
             this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button3.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button3.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button3.Location = new System.Drawing.Point(-3, 139);
-            this.button3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button3.Location = new System.Drawing.Point(-3, 174);
+            this.button3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(269, 2);
+            this.button3.Size = new System.Drawing.Size(303, 2);
             this.button3.TabIndex = 32;
             this.button3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button3.UseVisualStyleBackColor = false;
@@ -344,10 +344,10 @@
             this.MaterialIssue.ForeColor = System.Drawing.SystemColors.ControlText;
             this.MaterialIssue.Image = ((System.Drawing.Image)(resources.GetObject("MaterialIssue.Image")));
             this.MaterialIssue.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.MaterialIssue.Location = new System.Drawing.Point(3, 580);
-            this.MaterialIssue.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.MaterialIssue.Location = new System.Drawing.Point(3, 725);
+            this.MaterialIssue.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.MaterialIssue.Name = "MaterialIssue";
-            this.MaterialIssue.Size = new System.Drawing.Size(263, 46);
+            this.MaterialIssue.Size = new System.Drawing.Size(296, 58);
             this.MaterialIssue.TabIndex = 31;
             this.MaterialIssue.Text = "    Material Issue";
             this.MaterialIssue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -362,10 +362,10 @@
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button1.Location = new System.Drawing.Point(-3, 187);
-            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button1.Location = new System.Drawing.Point(-3, 234);
+            this.button1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(269, 2);
+            this.button1.Size = new System.Drawing.Size(303, 2);
             this.button1.TabIndex = 30;
             this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button1.UseVisualStyleBackColor = false;
@@ -379,10 +379,10 @@
             this.ProductionRequest.ForeColor = System.Drawing.SystemColors.ControlText;
             this.ProductionRequest.Image = ((System.Drawing.Image)(resources.GetObject("ProductionRequest.Image")));
             this.ProductionRequest.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.ProductionRequest.Location = new System.Drawing.Point(-3, 94);
-            this.ProductionRequest.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.ProductionRequest.Location = new System.Drawing.Point(-3, 118);
+            this.ProductionRequest.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.ProductionRequest.Name = "ProductionRequest";
-            this.ProductionRequest.Size = new System.Drawing.Size(263, 46);
+            this.ProductionRequest.Size = new System.Drawing.Size(296, 58);
             this.ProductionRequest.TabIndex = 29;
             this.ProductionRequest.Text = "    Production Plan";
             this.ProductionRequest.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -398,10 +398,10 @@
             this.ProductionPlan.ForeColor = System.Drawing.SystemColors.ControlText;
             this.ProductionPlan.Image = ((System.Drawing.Image)(resources.GetObject("ProductionPlan.Image")));
             this.ProductionPlan.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.ProductionPlan.Location = new System.Drawing.Point(-5, 46);
-            this.ProductionPlan.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.ProductionPlan.Location = new System.Drawing.Point(-6, 58);
+            this.ProductionPlan.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.ProductionPlan.Name = "ProductionPlan";
-            this.ProductionPlan.Size = new System.Drawing.Size(263, 46);
+            this.ProductionPlan.Size = new System.Drawing.Size(296, 58);
             this.ProductionPlan.TabIndex = 17;
             this.ProductionPlan.Text = "    Monthly Plan VS Actual Plan";
             this.ProductionPlan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -413,10 +413,10 @@
             this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(-3, 677);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox1.Location = new System.Drawing.Point(-3, 846);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(269, 155);
+            this.pictureBox1.Size = new System.Drawing.Size(303, 194);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 27;
             this.pictureBox1.TabStop = false;
@@ -430,10 +430,10 @@
             this.button9.ForeColor = System.Drawing.SystemColors.ControlText;
             this.button9.Image = ((System.Drawing.Image)(resources.GetObject("button9.Image")));
             this.button9.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button9.Location = new System.Drawing.Point(284, 393);
-            this.button9.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button9.Location = new System.Drawing.Point(320, 491);
+            this.button9.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button9.Name = "button9";
-            this.button9.Size = new System.Drawing.Size(272, 46);
+            this.button9.Size = new System.Drawing.Size(306, 58);
             this.button9.TabIndex = 55;
             this.button9.Text = "    Calibration Entry";
             this.button9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -450,10 +450,10 @@
             this.button5.ForeColor = System.Drawing.SystemColors.ControlText;
             this.button5.Image = ((System.Drawing.Image)(resources.GetObject("button5.Image")));
             this.button5.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button5.Location = new System.Drawing.Point(281, 342);
-            this.button5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button5.Location = new System.Drawing.Point(316, 428);
+            this.button5.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(263, 46);
+            this.button5.Size = new System.Drawing.Size(296, 58);
             this.button5.TabIndex = 44;
             this.button5.Text = "    Assembly Details";
             this.button5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -470,10 +470,10 @@
             this.button2.ForeColor = System.Drawing.SystemColors.ControlText;
             this.button2.Image = ((System.Drawing.Image)(resources.GetObject("button2.Image")));
             this.button2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button2.Location = new System.Drawing.Point(281, 292);
-            this.button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button2.Location = new System.Drawing.Point(316, 365);
+            this.button2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(263, 46);
+            this.button2.Size = new System.Drawing.Size(296, 58);
             this.button2.TabIndex = 42;
             this.button2.Text = "    Assembly Production";
             this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -486,7 +486,7 @@
             this.splitContainer1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.splitContainer1.FixedPanel = System.Windows.Forms.FixedPanel.Panel1;
             this.splitContainer1.Location = new System.Drawing.Point(0, 0);
-            this.splitContainer1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.splitContainer1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
@@ -496,9 +496,9 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.BodyPanel);
-            this.splitContainer1.Size = new System.Drawing.Size(953, 837);
+            this.splitContainer1.Size = new System.Drawing.Size(1072, 1046);
             this.splitContainer1.SplitterDistance = 184;
-            this.splitContainer1.SplitterWidth = 5;
+            this.splitContainer1.SplitterWidth = 6;
             this.splitContainer1.TabIndex = 8;
             // 
             // BodyPanel
@@ -510,19 +510,19 @@
             this.BodyPanel.Controls.Add(this.button9);
             this.BodyPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.BodyPanel.Location = new System.Drawing.Point(0, 0);
-            this.BodyPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.BodyPanel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.BodyPanel.Name = "BodyPanel";
-            this.BodyPanel.Size = new System.Drawing.Size(764, 837);
+            this.BodyPanel.Size = new System.Drawing.Size(882, 1046);
             this.BodyPanel.TabIndex = 0;
             this.BodyPanel.ControlRemoved += new System.Windows.Forms.ControlEventHandler(this.BodyPanel_ControlRemoved);
             // 
             // Production_Menu
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(953, 837);
+            this.ClientSize = new System.Drawing.Size(1072, 1046);
             this.Controls.Add(this.splitContainer1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "Production_Menu";
             this.Text = "Production_Menu";
             this.Load += new System.EventHandler(this.Production_Menu_Load);

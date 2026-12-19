@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -16,6 +16,9 @@ namespace CRM_App.Production
         string LabelBarCodeID = "SMFAA00000";
         public string ErrorMessage = "";
         public string ID = "";
+        private bool isPopulatingFromGrid = false;
+        private string editingShift = "";
+        private string editingHour = "";
         public Production_Data_Entry()
         {
             InitializeComponent();
@@ -30,6 +33,14 @@ namespace CRM_App.Production
         {
             panel5.Visible = false;
             panel14.Visible = false;
+            panel2.Visible = false;
+            AdjustMainGridBounds();
+            Shift.Enabled = true;
+            comboBox1.Enabled = true;
+            Shift.SelectedIndexChanged -= ShiftOrHour_SelectedIndexChanged;
+            Shift.SelectedIndexChanged += ShiftOrHour_SelectedIndexChanged;
+            comboBox1.SelectedIndexChanged -= ShiftOrHour_SelectedIndexChanged;
+            comboBox1.SelectedIndexChanged += ShiftOrHour_SelectedIndexChanged;
             loadrej();
 
 
@@ -121,6 +132,13 @@ namespace CRM_App.Production
 
         private void insert()
         {
+            if (string.IsNullOrEmpty(comboBox1.Text))
+            {
+                MessageBox.Show("Please select Hour from Hours dropdown", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                comboBox1.Focus();
+                return;
+            }
+
             SqlConnection con = new SqlConnection(dbFunctions.connectionstring);
             try
             {
@@ -130,20 +148,46 @@ namespace CRM_App.Production
                 com.CommandType = CommandType.StoredProcedure;
                 com.CommandText = "pr_Insert_Production_Details";
 
-                com.Parameters.Add("@PD_Route_Card_ID", SqlDbType.VarChar).Value = dbFunctions.Route_Card_ID;
-                com.Parameters.Add("@PD_Date", SqlDbType.DateTime).Value = PD_Date.Text.ToString();
-                com.Parameters.Add("@PD_CreatedBy", SqlDbType.VarChar).Value = PD_CreatedBy.Text.ToString();
-                com.Parameters.Add("@PD_Shift", SqlDbType.VarChar).Value = Shift.Text.ToString();
-                com.Parameters.Add("@PD_OK_Qty", SqlDbType.Int).Value = PD_OK_Qty.Text.ToString();
-                com.Parameters.Add("@PD_Reject_Qty", SqlDbType.Int).Value = PD_Reject_Qty.Text.ToString();
-                //com.Parameters.Add("@PD_EM_id", SqlDbType.Int).Value = Employee_Name.SelectedValue.ToString();
-                com.Parameters.Add("@PD_EM_name", SqlDbType.VarChar).Value = Employee_Name.Text.ToString();
-                //com.Parameters.Add("@PD_time", SqlDbType.VarChar).Value = Production_time.Text.ToString();
-                com.Parameters.Add("@pd_time1", SqlDbType.DateTime).Value = pdtime12.Text.ToString();
-                com.Parameters.Add("@pd_time2", SqlDbType.DateTime).Value = pdtime13.Text.ToString();
-                com.Parameters.Add("@pd_lumps", SqlDbType.VarChar).Value = pd_lumps.Text.ToString();
-                com.Parameters.Add("@pd_cavity", SqlDbType.Int).Value = textBox6.Text.ToString();
+                int producedQty = 0;
+                if (!string.IsNullOrWhiteSpace(textBox1.Text)) int.TryParse(textBox1.Text, out producedQty);
+                else if (!string.IsNullOrWhiteSpace(textBox4.Text)) int.TryParse(textBox4.Text, out producedQty);
 
+                int rejectQty = 0;
+                if (!string.IsNullOrWhiteSpace(textBox5.Text)) int.TryParse(textBox5.Text, out rejectQty);
+                else if (!string.IsNullOrWhiteSpace(PD_Reject_Qty.Text)) int.TryParse(PD_Reject_Qty.Text, out rejectQty);
+
+                int okQty = 0;
+                if (!string.IsNullOrWhiteSpace(PD_OK_Qty.Text)) int.TryParse(PD_OK_Qty.Text, out okQty);
+                else okQty = producedQty - rejectQty;
+
+                int cavity = 1;
+                if (!string.IsNullOrWhiteSpace(textBox6.Text)) int.TryParse(textBox6.Text, out cavity);
+
+                com.Parameters.Add("@PD_Route_Card_ID", SqlDbType.VarChar).Value = dbFunctions.Route_Card_ID;
+                com.Parameters.Add("@PD_Date", SqlDbType.DateTime).Value = PD_Date.Value.ToString("dd-MMM-yyyy");
+                com.Parameters.Add("@PD_Shift", SqlDbType.VarChar).Value = Shift.Text.ToString();
+                com.Parameters.Add("@PD_Hour", SqlDbType.VarChar).Value = comboBox1.Text.ToString();
+                com.Parameters.Add("@PD_Produced_Qty", SqlDbType.Int).Value = producedQty;
+                com.Parameters.Add("@PD_OK_Qty", SqlDbType.Int).Value = okQty;
+                com.Parameters.Add("@PD_Reject_Qty", SqlDbType.Int).Value = rejectQty;
+                com.Parameters.Add("@PD_Rej_Code", SqlDbType.VarChar).Value = PD_Reject_Qty.Text.ToString();
+                com.Parameters.Add("@PD_CreatedBy", SqlDbType.VarChar).Value = PD_CreatedBy.Text.ToString();
+                com.Parameters.Add("@PD_EM_name", SqlDbType.VarChar).Value = Employee_Name.Text.ToString();
+                com.Parameters.Add("@pd_time1", SqlDbType.DateTime).Value = pdtime12.Value;
+                com.Parameters.Add("@pd_time2", SqlDbType.DateTime).Value = pdtime13.Value;
+                com.Parameters.Add("@pd_lumps", SqlDbType.VarChar).Value = pd_lumps.Text.ToString();
+
+                com.Parameters.Add("@MachiningFeed", SqlDbType.VarChar).Value = MachiningFeed.Text.ToString();
+                com.Parameters.Add("@ProductionStatus", SqlDbType.VarChar).Value = ProductionStatus.Text.ToString();
+                com.Parameters.Add("@DIE_charge", SqlDbType.VarChar).Value = DIE.Text.ToString();
+
+                com.Parameters.Add("@Tip_Size", SqlDbType.VarChar).Value = tipsize.Text.ToString();
+                com.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = start_date.Value;
+                com.Parameters.Add("@EndDate", SqlDbType.DateTime).Value = End_date.Value;
+
+                com.Parameters.Add("@TIPUSAGE", SqlDbType.VarChar).Value = Overalltip.Text.ToString();
+
+                com.Parameters.Add("@pd_cavity", SqlDbType.Int).Value = cavity;
 
                 com.ExecuteNonQuery();
                 com.Connection.Close();
@@ -152,7 +196,7 @@ namespace CRM_App.Production
                 Clear();
                 display();
                 textBox4.Enabled = false;
-                textBox5.Enabled = false;
+                textBox5.Enabled = true;
 
             }
             catch (Exception Ex)
@@ -164,6 +208,12 @@ namespace CRM_App.Production
 
         public void Clear()
         {
+            ID = "";
+            editingShift = "";
+            editingHour = "";
+            btnsave.Text = "&Save";
+            Shift.Enabled = true;
+            comboBox1.Enabled = true;
             textBox1.Text = "";
             PD_OK_Qty.Text = "";
             PD_Reject_Qty.Text = "";
@@ -172,51 +222,438 @@ namespace CRM_App.Production
             textBox6.Text = "";
             textBox5.Text = "";
             textBox4.Text = "";
+            MachiningFeed.Text = "";
+            ProductionStatus.SelectedIndex = -1;
+            DIE.SelectedIndex = -1;
+            tipsize.Text = "";
+            start_date.Value = DateTime.Now;
+            End_date.Value = DateTime.Now;
+            Overalltip.Text = "";
+
             // Production_time.Text = "";
         }
 
         public void display()
         {
             DataTable dt = dbFunctions.getTable("pr_Display_Production_Route_Card  " + dbFunctions.Route_Card_ID);
-            dataGridView1.DataSource = dt;
-            dbFunctions.DGVStyleAutoSizeColumn(dataGridView1);
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.Columns["Date"].Width = 90;
-
-            dataGridView1.Columns["OK Qty"].Width = 90;
-            dataGridView1.Columns["Rej Qty"].Width = 90;
-            dataGridView1.Columns["Edit"].Width = 49;
-            if (dt.Rows.Count > 0)
+            if (dt != null && dt.Columns.Count >= 13 && dt.Rows.Count > 0)
             {
-                dataGridView1.Rows[0].Selected = false;
-            }
-            dataGridView1.Columns["OK Qty"].DefaultCellStyle.ForeColor = Color.Green;
-            dataGridView1.Columns["Rej Qty"].DefaultCellStyle.ForeColor = Color.Red;
-            dataGridView1.Columns["Edit"].DefaultCellStyle.ForeColor = Color.Blue;
+                int[] totalCols = new int[] { 1, 2, 3, 5, 6, 7, 9, 10, 11 };
+                DataRow totalRow = dt.NewRow();
+                totalRow[0] = "Total";
 
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.CellSelect;
+                foreach (int c in totalCols)
+                {
+                    decimal colSum = 0;
+                    for (int r = 0; r < dt.Rows.Count; r++)
+                    {
+                        decimal v = 0;
+                        if (decimal.TryParse(Convert.ToString(dt.Rows[r][c]), out v))
+                            colSum += v;
+                    }
+
+                    if (dt.Columns[c].DataType == typeof(string))
+                        totalRow[c] = colSum.ToString("0");
+                    else
+                        totalRow[c] = Convert.ChangeType(colSum, dt.Columns[c].DataType);
+                }
+
+                dt.Rows.Add(totalRow);
+            }
+
+            dataGridView1.DataSource = dt;
+            dataGridView1.RowHeadersVisible = false;
+            dataGridView1.AllowUserToAddRows = false;
             dataGridView1.ReadOnly = true;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.CellSelect;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.EnableHeadersVisualStyles = false;
+            dataGridView1.ColumnHeadersVisible = true;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridView1.ColumnHeadersHeight = 60;
+            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            dataGridView1.GridColor = Color.Black;
+            dataGridView1.DefaultCellStyle.Font = new Font("Verdana", 9.5f, FontStyle.Regular);
+
+            for (int r = 0; r < dataGridView1.Rows.Count; r++)
+            {
+                dataGridView1.Rows[r].Height = 25;
+                if (string.Equals(Convert.ToString(dataGridView1.Rows[r].Cells[0].Value).Trim(), "Total", StringComparison.OrdinalIgnoreCase))
+                {
+                    dataGridView1.Rows[r].DefaultCellStyle.Font = new Font("Verdana", 9.5f, FontStyle.Bold);
+                }
+            }
+
+            if (dataGridView1.Columns.Count >= 13)
+            {
+                dataGridView1.Columns[0].HeaderText = "Output at";
+                dataGridView1.Columns[0].FillWeight = 95;
+                dataGridView1.Columns[0].DefaultCellStyle.Font = new Font("Verdana", 9.5f, FontStyle.Bold);
+                dataGridView1.Columns[0].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+
+                // Shift I
+                dataGridView1.Columns[1].HeaderText = "Produced";
+                dataGridView1.Columns[2].HeaderText = "Ok Qty";
+                dataGridView1.Columns[3].HeaderText = "Qty";
+                dataGridView1.Columns[4].HeaderText = "Code";
+
+                // Shift II
+                dataGridView1.Columns[5].HeaderText = "Produced";
+                dataGridView1.Columns[6].HeaderText = "Ok Qty";
+                dataGridView1.Columns[7].HeaderText = "Qty";
+                dataGridView1.Columns[8].HeaderText = "Code";
+
+                // Shift III
+                dataGridView1.Columns[9].HeaderText = "Produced";
+                dataGridView1.Columns[10].HeaderText = "Ok Qty";
+                dataGridView1.Columns[11].HeaderText = "Qty";
+                dataGridView1.Columns[12].HeaderText = "Code";
+
+                // Color styling
+                dataGridView1.Columns[2].DefaultCellStyle.ForeColor = Color.Green;
+                dataGridView1.Columns[3].DefaultCellStyle.ForeColor = Color.Red;
+                dataGridView1.Columns[6].DefaultCellStyle.ForeColor = Color.Green;
+                dataGridView1.Columns[7].DefaultCellStyle.ForeColor = Color.Red;
+                dataGridView1.Columns[10].DefaultCellStyle.ForeColor = Color.Green;
+                dataGridView1.Columns[11].DefaultCellStyle.ForeColor = Color.Red;
+
+                for (int c = 1; c < 13; c++)
+                {
+                    dataGridView1.Columns[c].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                }
+            }
+
+            dataGridView1.Paint -= DataGridView1_PaintGroupedHeaders;
+            dataGridView1.Paint += DataGridView1_PaintGroupedHeaders;
+
+            dataGridView1.CellClick -= dataGridView1_CellClick;
+            dataGridView1.CellClick += dataGridView1_CellClick;
 
             decimal OK = 0.0m;
             decimal Rejection = 0.0m;
 
             for (int i = 0; i < dataGridView1.Rows.Count; i++)
             {
-                OK += decimal.Parse(dataGridView1.Rows[i].Cells["OK Qty"].Value.ToString());
-                Rejection += decimal.Parse(dataGridView1.Rows[i].Cells["Rej Qty"].Value.ToString());
+                if (string.Equals(Convert.ToString(dataGridView1.Rows[i].Cells[0].Value).Trim(), "Total", StringComparison.OrdinalIgnoreCase))
+                    continue;
 
+                for (int c = 2; c <= 10; c += 4)
+                {
+                    decimal v = 0;
+                    if (decimal.TryParse(Convert.ToString(dataGridView1.Rows[i].Cells[c].Value), out v))
+                        OK += v;
+                }
+                for (int c = 3; c <= 11; c += 4)
+                {
+                    decimal v = 0;
+                    if (decimal.TryParse(Convert.ToString(dataGridView1.Rows[i].Cells[c].Value), out v))
+                        Rejection += v;
+                }
             }
 
             label26.Text = (OK).ToString("0");
             label27.Text = (Rejection).ToString("0");
             label28.Text = (OK + Rejection).ToString("0");
 
-            label33.Text = (decimal.Parse(txtxplanQty.Text) - (OK + Rejection)).ToString("0");
-
-            label31.Text = (decimal.Parse(txtxplanQty.Text)).ToString("0");
+            decimal planQty = 0;
+            if (decimal.TryParse(txtxplanQty.Text, out planQty))
+            {
+                label33.Text = (planQty - (OK + Rejection)).ToString("0");
+                label31.Text = planQty.ToString("0");
+            }
         }
+
+        private void DataGridView1_PaintGroupedHeaders(object sender, PaintEventArgs e)
+        {
+            if (dataGridView1.Columns.Count < 13) return;
+
+            Graphics g = e.Graphics;
+            using (SolidBrush headerBg = new SolidBrush(Color.White))
+            using (Pen borderPen = new Pen(Color.Black, 1f))
+            using (Font titleFont = new Font("Verdana", 9.5f, FontStyle.Bold))
+            using (Font subTitleFont = new Font("Verdana", 8.5f, FontStyle.Bold))
+            using (StringFormat sf = new StringFormat() { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+            {
+                Rectangle r0 = dataGridView1.GetCellDisplayRectangle(0, -1, true);
+                if (r0.Width > 0 && r0.Height > 0)
+                {
+                    // Col 0: Tier 1 (blank), Tier 2 ("Time"), Tier 3 ("Output at")
+                    Rectangle r0T1 = new Rectangle(r0.Left, r0.Top, r0.Width, 20);
+                    Rectangle r0T2 = new Rectangle(r0.Left, r0.Top + 20, r0.Width, 20);
+                    Rectangle r0T3 = new Rectangle(r0.Left, r0.Top + 40, r0.Width, r0.Height - 40);
+                    g.FillRectangle(headerBg, r0T1);
+                    g.DrawRectangle(borderPen, r0T1);
+                    g.FillRectangle(headerBg, r0T2);
+                    g.DrawRectangle(borderPen, r0T2);
+                    g.DrawString("Time", subTitleFont, Brushes.Black, r0T2, sf);
+                    g.FillRectangle(headerBg, r0T3);
+                    g.DrawRectangle(borderPen, r0T3);
+                    g.DrawString("Output at", subTitleFont, Brushes.Black, r0T3, sf);
+                }
+
+                DrawShiftGroup(g, headerBg, borderPen, titleFont, subTitleFont, sf, 1, "Shift I");
+                DrawShiftGroup(g, headerBg, borderPen, titleFont, subTitleFont, sf, 5, "Shift II");
+                DrawShiftGroup(g, headerBg, borderPen, titleFont, subTitleFont, sf, 9, "Shift III");
+            }
+        }
+
+        private void DrawShiftGroup(Graphics g, Brush headerBg, Pen borderPen, Font titleFont, Font subTitleFont, StringFormat sf, int startCol, string shiftTitle)
+        {
+            Rectangle rStart = dataGridView1.GetCellDisplayRectangle(startCol, -1, true);
+            Rectangle rEnd = dataGridView1.GetCellDisplayRectangle(startCol + 3, -1, true);
+            if (rStart.Width <= 0 || rEnd.Width <= 0) return;
+
+            int totalW = rEnd.Right - rStart.Left;
+
+            // Level 1: Shift Title
+            Rectangle rShift = new Rectangle(rStart.Left, rStart.Top, totalW, 20);
+            g.FillRectangle(headerBg, rShift);
+            g.DrawRectangle(borderPen, rShift);
+            g.DrawString(shiftTitle, titleFont, Brushes.Black, rShift, sf);
+
+            // Level 2: Production (Produced + Ok Qty)
+            Rectangle rProdEnd = dataGridView1.GetCellDisplayRectangle(startCol + 1, -1, true);
+            int prodW = rProdEnd.Right - rStart.Left;
+            Rectangle rProd = new Rectangle(rStart.Left, rStart.Top + 20, prodW, 20);
+            g.FillRectangle(headerBg, rProd);
+            g.DrawRectangle(borderPen, rProd);
+            g.DrawString("Production", subTitleFont, Brushes.Black, rProd, sf);
+
+            // Level 2: Rejection (Qty + Code)
+            Rectangle rRejStart = dataGridView1.GetCellDisplayRectangle(startCol + 2, -1, true);
+            int rejW = rEnd.Right - rRejStart.Left;
+            Rectangle rRej = new Rectangle(rRejStart.Left, rStart.Top + 20, rejW, 20);
+            g.FillRectangle(headerBg, rRej);
+            g.DrawRectangle(borderPen, rRej);
+            g.DrawString("Rejection", subTitleFont, Brushes.Black, rRej, sf);
+
+            // Level 3: Sub-column headers
+            string[] subHeaders = new string[] { "Produced", "Ok Qty", "Qty", "Code" };
+            for (int offset = 0; offset < 4; offset++)
+            {
+                Rectangle rSub = dataGridView1.GetCellDisplayRectangle(startCol + offset, -1, true);
+                if (rSub.Width > 0)
+                {
+                    Rectangle rCell = new Rectangle(rSub.Left, rSub.Top + 40, rSub.Width, rSub.Height - 40);
+                    g.FillRectangle(headerBg, rCell);
+                    g.DrawRectangle(borderPen, rCell);
+                    g.DrawString(subHeaders[offset], subTitleFont, Brushes.Black, rCell, sf);
+                }
+            }
+        }
+
+        private void ShiftOrHour_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (isPopulatingFromGrid)
+                return;
+
+            // In Update mode, do not allow changing to another Shift/Hour or switching to Insert
+            if (btnsave.Text.ToString().Equals("&Update") && !string.IsNullOrEmpty(editingShift))
+            {
+                if (!string.Equals(Shift.Text.Trim(), editingShift, StringComparison.OrdinalIgnoreCase) ||
+                    !string.Equals(comboBox1.Text.Trim(), editingHour, StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageBox.Show("Wrongly shift/hour selected! Only " + editingShift + " (" + editingHour + ") can be updated.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void LoadEntryForShiftAndHour(string shift, string hour, bool clearWhenNotFound)
+        {
+            textBox4.Enabled = true;
+            textBox5.Enabled = true;
+
+            if (string.IsNullOrWhiteSpace(shift) || string.IsNullOrWhiteSpace(hour))
+            {
+                ID = "";
+                editingShift = "";
+                editingHour = "";
+                btnsave.Text = "&Save";
+                return;
+            }
+
+            string q = "SELECT TOP 1 PD_iid, PD_Date, PD_OK_Qty, PD_Reject_Qty, PD_Produced_Qty, PD_Rej_Code, pd_cavity, pd_lumps, " +
+                       "ProductionStatus, MachiningFeed, DIE_charge, Tip_Size, StartDate, EndDate, TIPUSAGE " +
+                       "FROM Production_Details " +
+                       "WHERE PD_Route_Card_ID = '" + dbFunctions.Route_Card_ID + "' " +
+                       "AND LTRIM(RTRIM(PD_Shift)) = '" + shift.Trim().Replace("'", "''") + "' " +
+                       "AND LTRIM(RTRIM(ISNULL(PD_Hour, ''))) = '" + hour.Trim().Replace("'", "''") + "' " +
+                       "AND PD_Status = 'A' " +
+                       "ORDER BY CASE WHEN CONVERT(varchar, PD_Date, 112) = '" + PD_Date.Value.ToString("yyyyMMdd") + "' THEN 0 ELSE 1 END, PD_Date DESC, PD_iid DESC";
+            DataTable dtCheck = dbFunctions.getTable(q);
+
+            if (dtCheck.Rows.Count > 0)
+            {
+                ID = dtCheck.Rows[0]["PD_iid"].ToString();
+                editingShift = shift.Trim();
+                editingHour = hour.Trim();
+                btnsave.Text = "&Update";
+
+                try
+                {
+                    if (dtCheck.Rows[0]["PD_Date"] != DBNull.Value)
+                    {
+                        DateTime rowDate = Convert.ToDateTime(dtCheck.Rows[0]["PD_Date"]);
+                        if (rowDate >= PD_Date.MinDate && rowDate <= PD_Date.MaxDate)
+                            PD_Date.Value = rowDate;
+                    }
+                }
+                catch { }
+
+                int cavity = 0;
+                if (dtCheck.Rows[0]["pd_cavity"] != DBNull.Value)
+                {
+                    textBox6.Text = dtCheck.Rows[0]["pd_cavity"].ToString();
+                    int.TryParse(textBox6.Text, out cavity);
+                }
+                else
+                {
+                    textBox6.Text = "";
+                }
+
+                if (dtCheck.Rows[0]["pd_lumps"] != DBNull.Value)
+                    pd_lumps.Text = dtCheck.Rows[0]["pd_lumps"].ToString();
+                else
+                    pd_lumps.Text = "";
+
+                MachiningFeed.Text = dtCheck.Rows[0]["MachiningFeed"] != DBNull.Value ? dtCheck.Rows[0]["MachiningFeed"].ToString() : "";
+                string prodStatus = dtCheck.Rows[0]["ProductionStatus"] != DBNull.Value ? dtCheck.Rows[0]["ProductionStatus"].ToString().Trim() : "";
+                if (!string.IsNullOrEmpty(prodStatus)) ProductionStatus.Text = prodStatus;
+                else ProductionStatus.SelectedIndex = -1;
+
+                string dieCharge = dtCheck.Rows[0]["DIE_charge"] != DBNull.Value ? dtCheck.Rows[0]["DIE_charge"].ToString().Trim() : "";
+                if (!string.IsNullOrEmpty(dieCharge)) DIE.Text = dieCharge;
+                else DIE.SelectedIndex = -1;
+
+                tipsize.Text = dtCheck.Rows[0]["Tip_Size"] != DBNull.Value ? dtCheck.Rows[0]["Tip_Size"].ToString() : "";
+                Overalltip.Text = dtCheck.Rows[0]["TIPUSAGE"] != DBNull.Value ? dtCheck.Rows[0]["TIPUSAGE"].ToString() : "";
+
+                try
+                {
+                    if (dtCheck.Rows[0]["StartDate"] != DBNull.Value)
+                        start_date.Value = Convert.ToDateTime(dtCheck.Rows[0]["StartDate"]);
+                    if (dtCheck.Rows[0]["EndDate"] != DBNull.Value)
+                        End_date.Value = Convert.ToDateTime(dtCheck.Rows[0]["EndDate"]);
+                }
+                catch { }
+
+                string producedVal = dtCheck.Rows[0]["PD_Produced_Qty"] != DBNull.Value ? dtCheck.Rows[0]["PD_Produced_Qty"].ToString() : "";
+                string okVal = dtCheck.Rows[0]["PD_OK_Qty"] != DBNull.Value ? dtCheck.Rows[0]["PD_OK_Qty"].ToString() : "";
+                string rejVal = dtCheck.Rows[0]["PD_Reject_Qty"] != DBNull.Value ? dtCheck.Rows[0]["PD_Reject_Qty"].ToString() : "";
+                string rejCodeVal = dtCheck.Rows[0]["PD_Rej_Code"] != DBNull.Value ? dtCheck.Rows[0]["PD_Rej_Code"].ToString() : "";
+
+                int produced = 0;
+                int.TryParse(producedVal, out produced);
+                if (cavity > 0 && produced > 0 && (produced % cavity == 0))
+                    textBox4.Text = (produced / cavity).ToString();
+                else
+                    textBox4.Text = "";
+
+                textBox1.Text = producedVal;
+                textBox5.Text = rejVal;
+                PD_Reject_Qty.Text = !string.IsNullOrEmpty(rejCodeVal) ? rejCodeVal : rejVal;
+                PD_OK_Qty.Text = okVal;
+            }
+            else
+            {
+                ID = "";
+                editingShift = "";
+                editingHour = "";
+                btnsave.Text = "&Save";
+                if (clearWhenNotFound)
+                {
+                    textBox4.Text = "";
+                    textBox1.Text = "";
+                    PD_OK_Qty.Text = "";
+                    textBox5.Text = "";
+                    PD_Reject_Qty.Text = "";
+                    textBox6.Text = "";
+                    pd_lumps.Text = "";
+                    MachiningFeed.Text = "";
+                    ProductionStatus.SelectedIndex = -1;
+                    DIE.SelectedIndex = -1;
+                    tipsize.Text = "";
+                    Overalltip.Text = "";
+                    start_date.Value = DateTime.Now;
+                    End_date.Value = DateTime.Now;
+                }
+            }
+        }
+
+        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= dataGridView1.Rows.Count) return;
+
+            isPopulatingFromGrid = true;
+            try
+            {
+                string hour = Convert.ToString(dataGridView1.Rows[e.RowIndex].Cells[0].Value).Trim();
+                if (string.Equals(hour, "Total", StringComparison.OrdinalIgnoreCase)) return;
+
+                if (!string.IsNullOrEmpty(hour))
+                {
+                    comboBox1.SelectedItem = hour;
+                    if (comboBox1.Text != hour)
+                        comboBox1.Text = hour;
+                }
+
+                string selectedShift = Shift.Text;
+                if (e.ColumnIndex >= 1 && e.ColumnIndex <= 4)
+                    selectedShift = "Shift I";
+                else if (e.ColumnIndex >= 5 && e.ColumnIndex <= 8)
+                    selectedShift = "Shift II";
+                else if (e.ColumnIndex >= 9 && e.ColumnIndex <= 12)
+                    selectedShift = "Shift III";
+
+                if (!string.IsNullOrEmpty(selectedShift))
+                {
+                    Shift.SelectedItem = selectedShift;
+                    if (Shift.Text != selectedShift)
+                        Shift.Text = selectedShift;
+                }
+
+                LoadEntryForShiftAndHour(selectedShift, hour, true);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                isPopulatingFromGrid = false;
+            }
+        }
+
         private void Update()
         {
+            // Block Update if user changed Shift or Hour dropdown away from the selected grid entry
+            if (!string.IsNullOrEmpty(editingShift) &&
+                (!string.Equals(Shift.Text.Trim(), editingShift, StringComparison.OrdinalIgnoreCase) ||
+                 !string.Equals(comboBox1.Text.Trim(), editingHour, StringComparison.OrdinalIgnoreCase)))
+            {
+                MessageBox.Show("Wrongly shift/hour selected! Cannot update " + editingShift + " (" + editingHour + ") when " + Shift.Text + " (" + comboBox1.Text + ") is selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // Verify ID belongs to the currently selected Shift & Hour
+            int currentId = 0;
+            int.TryParse(ID, out currentId);
+            string verifyQuery = "SELECT TOP 1 PD_iid FROM Production_Details " +
+                                 "WHERE PD_Route_Card_ID = '" + dbFunctions.Route_Card_ID + "' " +
+                                 "AND LTRIM(RTRIM(PD_Shift)) = '" + Shift.Text.Trim().Replace("'", "''") + "' " +
+                                 "AND LTRIM(RTRIM(ISNULL(PD_Hour, ''))) = '" + comboBox1.Text.Trim().Replace("'", "''") + "' " +
+                                 "AND PD_Status = 'A' " +
+                                 "ORDER BY CASE WHEN PD_iid = " + currentId + " THEN 0 ELSE 1 END, PD_Date DESC, PD_iid DESC";
+            DataTable dtVerify = dbFunctions.getTable(verifyQuery);
+            if (dtVerify.Rows.Count == 0)
+            {
+                MessageBox.Show("No existing entry found for " + Shift.Text + " (" + comboBox1.Text + ") to update. Use Save for new entry.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ID = "";
+                btnsave.Text = "&Save";
+                return;
+            }
+            ID = dtVerify.Rows[0]["PD_iid"].ToString();
+
             SqlConnection con = new SqlConnection(dbFunctions.connectionstring);
             try
             {
@@ -226,14 +663,50 @@ namespace CRM_App.Production
                 com.CommandType = CommandType.StoredProcedure;
                 com.CommandText = "pr_Update_Production_Details";
 
-                com.Parameters.Add("@PD_iid", SqlDbType.VarChar).Value = ID;
-                com.Parameters.Add("@PD_OK_Qty", SqlDbType.Int).Value = PD_OK_Qty.Text.ToString();
-                com.Parameters.Add("@PD_Reject_Qty", SqlDbType.Int).Value = PD_Reject_Qty.Text.ToString();
+                int producedQty = 0;
+                if (!string.IsNullOrWhiteSpace(textBox1.Text)) int.TryParse(textBox1.Text, out producedQty);
+                else if (!string.IsNullOrWhiteSpace(textBox4.Text)) int.TryParse(textBox4.Text, out producedQty);
 
+                int rejectQty = 0;
+                if (!string.IsNullOrWhiteSpace(textBox5.Text)) int.TryParse(textBox5.Text, out rejectQty);
+                else if (!string.IsNullOrWhiteSpace(PD_Reject_Qty.Text)) int.TryParse(PD_Reject_Qty.Text, out rejectQty);
+
+                int okQty = 0;
+                if (!string.IsNullOrWhiteSpace(PD_OK_Qty.Text)) int.TryParse(PD_OK_Qty.Text, out okQty);
+                else okQty = producedQty - rejectQty;
+
+                int cavity = 1;
+                if (!string.IsNullOrWhiteSpace(textBox6.Text)) int.TryParse(textBox6.Text, out cavity);
+
+                com.Parameters.Add("@PD_iid", SqlDbType.Int).Value = string.IsNullOrWhiteSpace(ID) ? 0 : Convert.ToInt32(ID);
+                com.Parameters.Add("@PD_Date", SqlDbType.VarChar).Value = PD_Date.Value.ToString("dd-MMM-yyyy");
+                com.Parameters.Add("@PD_Shift", SqlDbType.VarChar).Value = Shift.Text.ToString();
+                com.Parameters.Add("@PD_Hour", SqlDbType.VarChar).Value = comboBox1.Text.ToString();
+                com.Parameters.Add("@PD_Produced_Qty", SqlDbType.Int).Value = producedQty;
+                com.Parameters.Add("@PD_OK_Qty", SqlDbType.Int).Value = okQty;
+                com.Parameters.Add("@PD_Reject_Qty", SqlDbType.Int).Value = rejectQty;
+                com.Parameters.Add("@PD_Rej_Code", SqlDbType.VarChar).Value = PD_Reject_Qty.Text.ToString();
+                com.Parameters.Add("@User", SqlDbType.VarChar).Value = dbFunctions.username;
+                com.Parameters.Add("@pd_time1", SqlDbType.VarChar).Value = pdtime12.Value.ToString("dd-MM-yyyy HH:mm:ss");
+                com.Parameters.Add("@pd_time2", SqlDbType.VarChar).Value = pdtime13.Value.ToString("dd-MM-yyyy HH:mm:ss");
+                com.Parameters.Add("@pd_cavity", SqlDbType.Int).Value = cavity;
+                com.Parameters.Add("@pd_lumps", SqlDbType.VarChar).Value = pd_lumps.Text.ToString();
+
+                com.Parameters.Add("@MachiningFeed", SqlDbType.VarChar).Value = MachiningFeed.Text.ToString();
+                com.Parameters.Add("@ProductionStatus", SqlDbType.VarChar).Value = ProductionStatus.Text.ToString();
+                com.Parameters.Add("@DIE_charge", SqlDbType.VarChar).Value = DIE.Text.ToString();
+
+                com.Parameters.Add("@Tip_Size", SqlDbType.VarChar).Value = tipsize.Text.ToString();
+                com.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = start_date.Value;
+                com.Parameters.Add("@EndDate", SqlDbType.DateTime).Value = End_date.Value;
+
+                com.Parameters.Add("@TIPUSAGE", SqlDbType.VarChar).Value = Overalltip.Text.ToString();
+                
 
                 com.ExecuteNonQuery();
                 com.Connection.Close();
                 MessageBox.Show("Details Updated Successfully ", "Sucess", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ID = "";
                 Clear();
                 display();
 
@@ -354,55 +827,147 @@ namespace CRM_App.Production
             Clear();
         }
 
+        private void AdjustMainGridBounds()
+        {
+            int gridTop = panel1.Bottom + 2;
+            int gridHeight = Math.Max(100, label25.Top - gridTop - 6);
+            dataGridView1.Location = new Point(3, gridTop);
+            dataGridView1.Size = new Size(Math.Max(100, panel6.ClientSize.Width - 6), gridHeight);
+        }
+
         private void Production_Data_Entry_Shown(object sender, EventArgs e)
         {
+            AdjustMainGridBounds();
             display();
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.ColumnIndex == 10)
+            if (e.ColumnIndex == 13)
             {
                 getdata();
             }
         }
 
 
+        //public void getdata()
+        //{
+        //    panel3.Visible = true;
+        //    try
+        //    {
+        //        dataGridView2.Columns.RemoveAt(6);
+        //    }
+        //    catch { }
+        //    dataGridView2.DataSource = null;
+        //    DataTable dt = dbFunctions.getTable("pr_edit_Production_Detail  " + dbFunctions.Route_Card_ID);
+        //    dataGridView2.DataSource = dt;
+        //    dbFunctions.DGVStyleAutoSizeColumn(dataGridView2);
+        //    dataGridView2.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+
+        //    //dataGridView2.Columns[1].ReadOnly = true;
+        //    //dataGridView2.Columns[2].ReadOnly = true;
+        //    dataGridView2.Columns[1].Width = 100;
+        //    dataGridView2.Columns[2].Width = 100;
+        //    dataGridView2.Columns[5].Width = 100;
+        //    dataGridView2.Columns[3].Width = 100;
+        //    dataGridView2.Columns[4].Width = 100;
+        //    //dataGridView2.Columns["Time1"].DefaultCellStyle.Format = "yyyy-MM-dd HH:mm:ss";
+        //    //dataGridView2.Columns["Time2"].DefaultCellStyle.Format = "yyyy-MM-dd HH:mm:ss";
+        //    dataGridView2.Columns["Time1"].DefaultCellStyle.Format = "dd-MM-yyyy hh:mm tt";
+        //    dataGridView2.Columns["Time2"].DefaultCellStyle.Format = "dd-MM-yyyy hh:mm tt";
+
+
+        //    DataGridViewButtonColumn doWork = new DataGridViewButtonColumn();
+        //    doWork.HeaderText = " ";
+        //    doWork.Text = "Update";
+        //    dataGridView2.Columns.Insert(8, doWork);
+        //    dataGridView2.Columns[8].Width = 93;
+        //    for (int i = 0; i < dataGridView2.Rows.Count; i++)
+        //    {
+        //        dataGridView2.Rows[i].Cells[8].Value = "Update";
+        //    }
+        //}
+
         public void getdata()
         {
             panel3.Visible = true;
+
             try
             {
-                dataGridView2.Columns.RemoveAt(6);
+                dataGridView2.DataSource = null;
+                dataGridView2.Columns.Clear();
+
+                DataTable dt = dbFunctions.getTable(
+                    "pr_edit_Production_Detail " + dbFunctions.Route_Card_ID
+                );
+
+                dataGridView2.DataSource = dt;
+
+                dbFunctions.DGVStyleAutoSizeColumn(dataGridView2);
+
+                dataGridView2.AutoSizeColumnsMode =
+                    DataGridViewAutoSizeColumnsMode.None;
+
+                // Set column widths safely
+                if (dataGridView2.Columns.Count > 1)
+                    dataGridView2.Columns[1].Width = 100;
+
+                if (dataGridView2.Columns.Count > 2)
+                    dataGridView2.Columns[2].Width = 100;
+
+                if (dataGridView2.Columns.Count > 3)
+                    dataGridView2.Columns[3].Width = 100;
+
+                if (dataGridView2.Columns.Count > 4)
+                    dataGridView2.Columns[4].Width = 100;
+
+                if (dataGridView2.Columns.Count > 5)
+                    dataGridView2.Columns[5].Width = 100;
+
+                // Format time columns only if they exist
+                if (dataGridView2.Columns.Contains("Time1"))
+                {
+                    dataGridView2.Columns["Time1"]
+                        .DefaultCellStyle.Format = "dd-MM-yyyy hh:mm tt";
+                }
+
+                if (dataGridView2.Columns.Contains("Time2"))
+                {
+                    dataGridView2.Columns["Time2"]
+                        .DefaultCellStyle.Format = "dd-MM-yyyy hh:mm tt";
+                }
+
+                // Add Update button
+                // Update button
+                DataGridViewButtonColumn doWork = new DataGridViewButtonColumn();
+                doWork.Name = "Update";
+                doWork.HeaderText = "";
+                doWork.Text = "Update";
+                doWork.UseColumnTextForButtonValue = true;
+                doWork.Width = 93;
+
+                // Delete button
+                DataGridViewButtonColumn doDelete = new DataGridViewButtonColumn();
+                doDelete.Name = "Delete";
+                doDelete.HeaderText = "";
+                doDelete.Text = "Delete";
+                doDelete.UseColumnTextForButtonValue = true;
+                doDelete.Width = 93;
+
+                // Add buttons at the end
+                dataGridView2.Columns.Add(doWork);
+                dataGridView2.Columns.Add(doDelete);
             }
-            catch { }
-            dataGridView2.DataSource = null;
-            DataTable dt = dbFunctions.getTable("pr_edit_Production_Detail  " + dbFunctions.Route_Card_ID);
-            dataGridView2.DataSource = dt;
-            dbFunctions.DGVStyleAutoSizeColumn(dataGridView2);
-            dataGridView2.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
-
-            //dataGridView2.Columns[1].ReadOnly = true;
-            //dataGridView2.Columns[2].ReadOnly = true;
-            dataGridView2.Columns[1].Width = 100;
-            dataGridView2.Columns[2].Width = 100;
-            dataGridView2.Columns[5].Width = 100;
-            dataGridView2.Columns[3].Width = 100;
-            dataGridView2.Columns[4].Width = 100;
-            //dataGridView2.Columns["Time1"].DefaultCellStyle.Format = "yyyy-MM-dd HH:mm:ss";
-            //dataGridView2.Columns["Time2"].DefaultCellStyle.Format = "yyyy-MM-dd HH:mm:ss";
-            dataGridView2.Columns["Time1"].DefaultCellStyle.Format = "dd-MM-yyyy hh:mm tt";
-            dataGridView2.Columns["Time2"].DefaultCellStyle.Format = "dd-MM-yyyy hh:mm tt";
-
-
-            DataGridViewButtonColumn doWork = new DataGridViewButtonColumn();
-            doWork.HeaderText = " ";
-            doWork.Text = "Update";
-            dataGridView2.Columns.Insert(8, doWork);
-            dataGridView2.Columns[8].Width = 93;
-            for (int i = 0; i < dataGridView2.Rows.Count; i++)
+            catch (Exception Ex)
             {
-                dataGridView2.Rows[i].Cells[8].Value = "Update";
+                dbFunctions.Logs(Ex.Message, dbFunctions.username);
+
+                MessageBox.Show(
+                    Ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
             }
         }
 
@@ -435,6 +1000,27 @@ namespace CRM_App.Production
 
                 MessageBox.Show("Updated Successfully", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 getdata();
+            } if (e.ColumnIndex == 9)
+            {
+                DataTable dt = dbFunctions.getTable(
+                "pr_delete_Production_Details1 '"
+                + dataGridView2.Rows[e.RowIndex].Cells["ID"].Value.ToString() + "','"
+                + dataGridView2.Rows[e.RowIndex].Cells["Date"].Value.ToString() + "','"
+                + dataGridView2.Rows[e.RowIndex].Cells["Shift"].Value.ToString() + "','"
+                + dataGridView2.Rows[e.RowIndex].Cells["OK"].Value.ToString() + "','"
+                + dataGridView2.Rows[e.RowIndex].Cells["Rejection"].Value.ToString() + "','"
+                + dbFunctions.username + "','"
+                + Convert.ToDateTime(dataGridView2.Rows[e.RowIndex].Cells["Time1"].Value).ToString("dd-MM-yyyy HH:mm:ss") + "','"
+                + Convert.ToDateTime(dataGridView2.Rows[e.RowIndex].Cells["Time2"].Value).ToString("dd-MM-yyyy HH:mm:ss") + "'"
+            );
+
+                //DataTable dt = dbFunctions.getTable("pr_Update_Production_Details '" + dataGridView2.Rows[e.RowIndex].Cells[0].Value.ToString() + "','" + dataGridView2.Rows[e.RowIndex].Cells[4].Value.ToString() + "','" + dataGridView2.Rows[e.RowIndex].Cells[5].Value.ToString() + "','" + dbFunctions.username + "','" + dataGridView2.Rows[e.RowIndex].Cells["Time1"].Value.ToString() + "','" + dataGridView2.Rows[e.RowIndex].Cells["Time2"].Value.ToString() + "'");
+                //DataTable dt = dbFunctions.getTable("pr_Update_Production_Details '" + dataGridView2.Rows[e.RowIndex].Cells[0].Value.ToString() + "','" + dataGridView2.Rows[e.RowIndex].Cells[4].Value.ToString() + "','" + dataGridView2.Rows[e.RowIndex].Cells[5].Value.ToString() + "','" + dbFunctions.username + "','" + Convert.ToDateTime(dataGridView2.Rows[e.RowIndex].Cells["Time1"].Value):yyyy - MM - dd HH: mm: ss + "','" + Convert.ToDateTime(dataGridView2.Rows[e.RowIndex].Cells["Time2"].Value):yyyy - MM - dd HH: mm: ss + "'");
+                //DataTable dt = dbFunctions.getTable($"EXEC pr_Update_Production_Details {dataGridView2.Rows[e.RowIndex].Cells[0].Value}, {dataGridView2.Rows[e.RowIndex].Cells[4].Value}, {dataGridView2.Rows[e.RowIndex].Cells[5].Value}, '{Convert.ToDateTime(dataGridView2.Rows[e.RowIndex].Cells["Time1"].Value):yyyy-MM-dd HH:mm:ss}', '{Convert.ToDateTime(dataGridView2.Rows[e.RowIndex].Cells["Time2"].Value):yyyy-MM-dd HH:mm:ss}', '{dbFunctions.username}'");
+                //DataTable dt = dbFunctions.getTable($"EXEC pr_Update_Production_Details {dataGridView2.Rows[e.RowIndex].Cells[0].Value}, {dataGridView2.Rows[e.RowIndex].Cells[4].Value}, {dataGridView2.Rows[e.RowIndex].Cells[5].Value}, '{dataGridView2.Rows[e.RowIndex].Cells["Time1"].Value}', '{dataGridView2.Rows[e.RowIndex].Cells["Time2"].Value}', '{dbFunctions.username}'");
+
+                MessageBox.Show("Entry Deleted Successfully", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                getdata();
             }
         }
 
@@ -458,6 +1044,10 @@ namespace CRM_App.Production
             }
 
             catch { }
+
+            if (isPopulatingFromGrid)
+                return;
+
             try
             {
                 int A = Int32.Parse(PD_Reject_Qty.Text);
@@ -484,6 +1074,11 @@ namespace CRM_App.Production
         string ID1 = "0";
         private void Button9_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(comboBox1.Text))
+            {
+                MessageBox.Show("Hours should not be empty", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             SqlConnection con = new SqlConnection(dbFunctions.connectionstring);
             try
             {
@@ -498,12 +1093,12 @@ namespace CRM_App.Production
                     {
                         ID1 = dd.Rows[0][0].ToString();
                     }
-                    com.CommandText = "insert into Production_Rejection (prej_id,prej_rid,prej_rejection,prej_name,prej_qty,pjrej_status,prej_darstatus,prej_date,prej_shift,prej_prodate) Values (@prej_id,@prej_rid,@prej_rejection,@prej_name,@prej_qty,@pjrej_status,@prej_darstatus,getdate(),@prej_shift,@prej_prodate)";
+                    com.CommandText = "insert into Production_Rejection (prej_id,prej_rid,prej_rejection,prej_name,prej_qty,pjrej_status,prej_darstatus,prej_date,prej_shift,prej_prodate,prej_Hour) Values (@prej_id,@prej_rid,@prej_rejection,@prej_name,@prej_qty,@pjrej_status,@prej_darstatus,getdate(),@prej_shift,@prej_prodate,@prej_Hour)";
                     //Type = "NEW";
                 }
                 else
                 {
-                    com.CommandText = "update  Production_Rejection Set prej_rid=@prej_rid,prej_rejection=@prej_rejection,prej_name=@prej_name,prej_qty=@prej_qty,pjrej_status=@pjrej_status,prej_darstatus=@prej_darstatus,prej_date=getdate(),prej_shift=@prej_shift,prej_prodate=@prej_prodate where prej_id=@prej_id ";
+                    com.CommandText = "update  Production_Rejection Set prej_rid=@prej_rid,prej_rejection=@prej_rejection,prej_name=@prej_name,prej_qty=@prej_qty,pjrej_status=@pjrej_status,prej_darstatus=@prej_darstatus,prej_date=getdate(),prej_shift=@prej_shift,prej_prodate=@prej_prodate,prej_Hour=@prej_Hour where prej_id=@prej_id ";
                     //Type = "EDIT";
 
                 }
@@ -518,6 +1113,7 @@ namespace CRM_App.Production
                 // com.Parameters.Add("@prej_date", SqlDbType.VarChar).Value = DateTime.Now;
                 com.Parameters.Add("@pjrej_status", SqlDbType.VarChar).Value = "A"; 
                 com.Parameters.Add("@prej_darstatus", SqlDbType.VarChar).Value = "p";
+                com.Parameters.Add("@prej_Hour", SqlDbType.VarChar).Value = comboBox1.Text;
 
 
 
@@ -542,6 +1138,7 @@ namespace CRM_App.Production
                         SELECT
                             prej_id AS[ID],
                             prej_shift AS[Shft],
+                            prej_Hour as [Hrs],
                             FORMAT(prej_prodate, 'dd-MM-yyyy') AS[Date],
                             prej_name AS[Rejection Name],
                             prej_qty AS[Qty]
@@ -841,7 +1438,7 @@ namespace CRM_App.Production
 
             int counttotal = (Count * qty);
 
-            int total = (a + counttotal);
+            int total = ( counttotal);
 
             // int okqty = int.Parse(dataGridView1.SelectedRows[0].Cells["OK QTY"].Value.ToString());
 
@@ -1016,29 +1613,143 @@ namespace CRM_App.Production
         {
             textBox4.Enabled = true;
             textBox5.Enabled = true;
-            cal();
+            if (!isPopulatingFromGrid)
+                cal();
         }
 
         private void textBox4_TextChanged(object sender, EventArgs e)
         {
-            cal();
+            if (!isPopulatingFromGrid)
+                cal();
         }
 
         private void cal()
         {
-            int value4 = string.IsNullOrWhiteSpace(textBox4.Text) ? 0 : Convert.ToInt32(textBox4.Text);
-            int value6 = string.IsNullOrWhiteSpace(textBox6.Text) ? 0 : Convert.ToInt32(textBox6.Text);
-            int value5 = string.IsNullOrWhiteSpace(textBox5.Text) ? 0 : Convert.ToInt32(textBox5.Text);
+            int value4 = 0;
+            int value6 = 0;
+            int value5 = 0;
+            int.TryParse(textBox4.Text, out value4);
+            int.TryParse(textBox6.Text, out value6);
+            int.TryParse(textBox5.Text, out value5);
 
             textBox1.Text = (value4 * value6).ToString();
-            PD_Reject_Qty.Text = (value5).ToString();
-
-
+            PD_Reject_Qty.Text = value5.ToString();
         }
 
         private void textBox5_TextChanged(object sender, EventArgs e)
         {
-            cal();
+            if (isPopulatingFromGrid)
+                return;
+
+            int value5 = 0;
+            int.TryParse(textBox5.Text, out value5);
+            PD_Reject_Qty.Text = value5.ToString();
+        }
+
+        private void label21_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtPartName_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtPartNo_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtModel_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label64_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel14_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void textBox7_KeyDown(object sender, KeyEventArgs e)
+        {
+
+        }
+
+        private void textBox7_KeyPress(object sender, KeyPressEventArgs e)
+        {
+           
+        }
+
+        private void textBox7_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                try
+                {
+                    DataTable dt = dbFunctions.getTable("select * from Rejection_Method_Master where Rej_cStatus = 'A' and Rej_Type='Rejection' and  Rej_Code=  '" + textBox7.Text + "' ");
+                    if (dt.Rows.Count > 0)
+                    {
+                        Rejection.SelectedValue = int.Parse(dt.Rows[0]["Rej_iid"].ToString());
+                    }
+
+
+                }
+                catch
+                {
+                    MessageBox.Show("Code Doesn't Exist", "Error", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+
+
+
+                }
+            }
+
+        }
+
+        private void textBox8_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                try
+                {
+                    DataTable dt = dbFunctions.getTable("select * from Rejection_Method_Master where Rej_cStatus = 'A' and Rej_Type='idle' and  Rej_Code=  '" + textBox8.Text + "' ");
+                    if (dt.Rows.Count > 0)
+                    {
+                        comboBox2.SelectedValue = int.Parse(dt.Rows[0]["Rej_iid"].ToString());
+                    }
+
+
+                }
+                catch
+                {
+                    MessageBox.Show("Code Doesn't Exist", "Error", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+
+
+
+                }
+            }
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            Cursor.Current = Cursors.WaitCursor;
+            dbFunctions.ExportExcel(dataGridView1);
+            Cursor.Current = Cursors.Default;
         }
     }
 }

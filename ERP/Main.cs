@@ -361,7 +361,7 @@ namespace GenuineHR
             {
                 this.Hide();
 
-                Log1 lg = new Log1();
+                LoginForm lg = new LoginForm();
                 lg.Show();
             }
         }
