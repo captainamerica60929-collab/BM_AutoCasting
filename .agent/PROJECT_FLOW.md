@@ -1,5 +1,5 @@
 # Project Flow
-Last updated: 2026-12-18 11:35 +05:30 by CHG-20261218-001
+Last updated: 2026-12-19 10:34 +05:30 by CHG-20261219-001
 
 ## 1. Project purpose
 BM AutoCasting ERP (`CRM_App`) — a C# .NET Framework 4.6.1 Windows Forms desktop ERP application managing Master Data, Purchasing & Transactions, Production, Quality Control, Maintenance, Sales, Approvals, and Reporting backed by SQL Server stored procedures and Crystal Reports / Excel exports.
@@ -44,6 +44,8 @@ BM AutoCasting ERP (`CRM_App`) — a C# .NET Framework 4.6.1 Windows Forms deskt
 - **Output binary**: `ERP\bin\Debug\CERP.exe`
 
 ## 5. Change history pointers
+- `CHG-20261219-001` — Added `packages/` and `*.rar` to `.gitignore`, untracked `packages/`, `ERP/bin/`, `ERP/obj/`, `.vs/` from git history, merged `New_Solu` into `main`, and pushed to `origin/main`.
+- `CHG-20261218-002` — Initialized `main` merge attempt (`--allow-unrelated-histories -X theirs`) with backup branches `backup/New_Solu-20261218` and `backup/origin-main-20261218`.
 - `CHG-20261218-001` — Initialized change-control system (`GEMINI.md`, `.agent/RULES.md`, `.agent/CHANGELOG.md`, `.agent/PROJECT_FLOW.md`, `.agent/backups/CHG-20261218-001/`).
 
 ## 6. Open items / review notes
