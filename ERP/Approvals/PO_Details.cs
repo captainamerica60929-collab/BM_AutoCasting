@@ -8,7 +8,7 @@ using System.Text;
 using System.Windows.Forms;
 using Maintanence_Printing_Tool;
 using CRM_App.Crystal;
-
+using System.Data.SqlClient;
 
 namespace CRM_App.Transaction
 {
@@ -24,12 +24,28 @@ namespace CRM_App.Transaction
         private void Purchase_Approval_print_Load(object sender, EventArgs e)
         {
             Display();
+            Reason.Visible = false;
+            label4.Visible = false;
+            LoadItemType();
         }
 
-       
+        public void LoadItemType()
+        {
+            try
+            {
+                DataTable dt = dbFunctions.getTable("pr_LoadItemType");
+                IM_Type.DataSource = dt;
+                IM_Type.DisplayMember = "Ty_TypeName";
+                IM_Type.ValueMember = "Ty_ID";
+                IM_Type.SelectedIndex = -1;
+            }
+            catch
+            {
+            }
+        }
         public void Display()
         {
-            DataTable dt = dbFunctions.getTable("Pr_Fetch_Purchase_Order_Approval_Print  '" + From_Date.Value.ToString("yyyyMMdd") + "','" + To_Date.Value.ToString("yyyyMMdd") + "'");
+            DataTable dt = dbFunctions.getTable("Pr_Fetch_Purchase_Order_Approval_Print  '" + From_Date.Value.ToString("yyyyMMdd") + "','" + To_Date.Value.ToString("yyyyMMdd") + "','"+IM_Type.Text+"'");
             dataGridView1.DataSource = dt;
            
 
@@ -181,6 +197,77 @@ namespace CRM_App.Transaction
                 MessageBox.Show("Please Select one Row", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            DataTable dt = dbFunctions.getTable("Pr_Fetch_Purchase_Order_Approval_Print_Reject  '" + From_Date.Value.ToString("yyyyMMdd") + "','" + To_Date.Value.ToString("yyyyMMdd") + "'");
+            dataGridView1.DataSource = dt;
+
+
+            dbFunctions.DGVStyleAutoSizeColumn(dataGridView1); dataGridView1.Columns[0].Visible = false;
+            dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            calculation();
+        }
+        public bool Is_Clicked = false;
+        private void button11_Click(object sender, EventArgs e)
+        {
+            if (Is_Clicked == false)
+            {
+                Is_Clicked = true;
+                label4.Visible = true;
+                Reason.Visible = true;
+            }
+            else
+            {
+                if (string.IsNullOrEmpty(Reason.Text))
+                {
+                    MessageBox.Show("Error","Reason should not be Empty",MessageBoxButtons.OK,MessageBoxIcon.Exclamation);
+                }
+                else
+                {
+                    
+
+                        SqlConnection con = new SqlConnection(dbFunctions.connectionstring);
+                        try
+                        {
+                            con.Open();
+                            SqlCommand com = new SqlCommand();
+                            com.Connection = con;
+                            com.CommandType = CommandType.StoredProcedure;
+                            com.CommandText = "Reject_PO";
+                            //com.Parameters.Add("@PO_iID", SqlDbType.Int).Value = PO_No.SelectedValue.ToString();
+                            com.Parameters.Add("@Id", SqlDbType.VarChar).Value = dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString();
+                        com.Parameters.Add("@Reason", SqlDbType.VarChar).Value = Reason.Text.ToString();
+                            //com.Parameters.Add("@PO_vApproved_by", SqlDbType.VarChar).Value = dbFunctions.username;
+                            //com.Parameters.Add("@PO_vCreatedby", SqlDbType.VarChar).Value = dbFunctions.username;
+                            com.ExecuteNonQuery(); com.Connection.Close();
+                            MessageBox.Show("PO Rejected  Successfully ", "Sucess", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        Is_Clicked = false;
+                        label4.Visible = false;
+                        Reason.Visible = false;
+                        //display();
+                    }
+
+                        catch (Exception Ex)
+                        {
+                            dbFunctions.Logs(Ex.Message, dbFunctions.username);
+                            MessageBox.Show(Ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+                    
+                }
+            }
+        }
+
+        private void button12_Click(object sender, EventArgs e)
+        {
+            DataTable dt = dbFunctions.getTable("Pr_Fetch_Purchase_Order_Approval_Print_Reject_rej  '" + From_Date.Value.ToString("yyyyMMdd") + "','" + To_Date.Value.ToString("yyyyMMdd") + "'");
+            dataGridView1.DataSource = dt;
+
+
+            dbFunctions.DGVStyleAutoSizeColumn(dataGridView1); dataGridView1.Columns[0].Visible = false;
+            dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            calculation();
         }
     }
 }

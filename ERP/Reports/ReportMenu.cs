@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -58,8 +58,31 @@ namespace GenuineHR.Reports
                 obj.Show();
 
             }
+            if (str.Equals("Production Details"))
+            {
+                BodyPanel.Controls.Clear();
+                CRM_App.Reports.Production_Details obj = new CRM_App.Reports.Production_Details();
+                obj.TopLevel = false;
+                obj.Dock = DockStyle.Fill;
+                obj.FormBorderStyle = FormBorderStyle.None;
+                BodyPanel.Controls.Add(obj);
+                obj.Show();
 
-            if (str.Equals("B/O Stock"))
+            }
+
+            if (str.Equals("Out Source Stock"))
+            {
+                BodyPanel.Controls.Clear();
+                Reports.BO_Stock obj = new Reports.BO_Stock();
+                obj.TopLevel = false;
+                obj.Dock = DockStyle.Fill;
+                obj.FormBorderStyle = FormBorderStyle.None;
+                BodyPanel.Controls.Add(obj);
+                obj.Show();
+                obj.UpdateCellColors();
+
+            }
+            if (str.Equals("Tools Stock"))
             {
                 BodyPanel.Controls.Clear();
                 Reports.BO_Stock obj = new Reports.BO_Stock();
@@ -242,6 +265,27 @@ namespace GenuineHR.Reports
             {
                 BodyPanel.Controls.Clear();
                 FG_Stock obj = new FG_Stock();
+                obj.TopLevel = false;
+                obj.Dock = DockStyle.Fill;
+                obj.FormBorderStyle = FormBorderStyle.None;
+                BodyPanel.Controls.Add(obj);
+                obj.Show();
+
+            }if (str.Equals("Others Stock"))
+            {
+                BodyPanel.Controls.Clear();
+                CRM_App.Reports.Others_Stock obj = new CRM_App.Reports.Others_Stock();
+                obj.TopLevel = false;
+                obj.Dock = DockStyle.Fill;
+                obj.FormBorderStyle = FormBorderStyle.None;
+                BodyPanel.Controls.Add(obj);
+                obj.Show();
+
+            }
+            if (str.Equals("Tools"))
+            {
+                BodyPanel.Controls.Clear();
+                CRM_App.Reports.Tools_Report obj = new CRM_App.Reports.Tools_Report();
                 obj.TopLevel = false;
                 obj.Dock = DockStyle.Fill;
                 obj.FormBorderStyle = FormBorderStyle.None;

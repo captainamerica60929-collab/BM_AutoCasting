@@ -21,5 +21,10 @@ namespace CRM_App.Transaction
         {
 
         }
+
+        private void GRN_APPROVAL_NEW_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

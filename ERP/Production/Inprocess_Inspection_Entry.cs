@@ -105,7 +105,7 @@ namespace CRM_App.Production
                 if (dt.Rows.Count > 0)
                 {
                     dataGridView1.DataSource = dt;
-                    dbFunctions.DGVStyleAutoSizeColumn(dataGridView1);
+                    dbFunctions.DGVStyleAutoSizeColumn1(dataGridView1);
                     dataGridView1.Columns[0].Frozen = true;
                     dataGridView1.Columns[1].Frozen = true;
                     dataGridView1.Columns[2].Frozen = true;
@@ -128,7 +128,7 @@ namespace CRM_App.Production
 
                     DataTable dtb = dbFunctions.getTable("pr_Fetch_INPROCESS_INSPECTIONDetails '" + iTemId + "'");
                     dataGridView1.DataSource = dtb;
-                    dbFunctions.DGVStyleAutoSizeColumn(dataGridView1);
+                    dbFunctions.DGVStyleAutoSizeColumn1(dataGridView1);
                     dataGridView1.Columns[0].Frozen = true;
                     dataGridView1.Columns[1].Frozen = true;
                     dataGridView1.Columns[2].Frozen = true;
@@ -429,7 +429,10 @@ namespace CRM_App.Production
         {
 
         }
-      
-     
+
+        private void btnDisplay_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

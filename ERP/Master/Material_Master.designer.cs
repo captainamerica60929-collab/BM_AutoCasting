@@ -49,7 +49,7 @@
             this.txt_Rows.BackColor = System.Drawing.Color.Transparent;
             this.txt_Rows.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txt_Rows.ForeColor = System.Drawing.Color.Blue;
-            this.txt_Rows.Location = new System.Drawing.Point(647, 364);
+            this.txt_Rows.Location = new System.Drawing.Point(587, 364);
             this.txt_Rows.Name = "txt_Rows";
             this.txt_Rows.Size = new System.Drawing.Size(180, 19);
             this.txt_Rows.TabIndex = 51;
@@ -64,7 +64,7 @@
             this.label70.ForeColor = System.Drawing.Color.Red;
             this.label70.Location = new System.Drawing.Point(468, 364);
             this.label70.Name = "label70";
-            this.label70.Size = new System.Drawing.Size(22, 25);
+            this.label70.Size = new System.Drawing.Size(31, 37);
             this.label70.TabIndex = 254;
             this.label70.Text = "*";
             // 
@@ -95,7 +95,7 @@
             this.panel6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel6.Location = new System.Drawing.Point(0, 0);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(839, 383);
+            this.panel6.Size = new System.Drawing.Size(779, 383);
             this.panel6.TabIndex = 255;
             // 
             // IM_Type
@@ -104,7 +104,7 @@
             this.IM_Type.FormattingEnabled = true;
             this.IM_Type.Location = new System.Drawing.Point(136, 39);
             this.IM_Type.Name = "IM_Type";
-            this.IM_Type.Size = new System.Drawing.Size(269, 27);
+            this.IM_Type.Size = new System.Drawing.Size(269, 36);
             this.IM_Type.TabIndex = 257;
             this.IM_Type.SelectedIndexChanged += new System.EventHandler(this.IM_Type_SelectedIndexChanged);
             // 
@@ -114,7 +114,7 @@
             this.label14.ForeColor = System.Drawing.Color.Black;
             this.label14.Location = new System.Drawing.Point(80, 42);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(55, 19);
+            this.label14.Size = new System.Drawing.Size(78, 28);
             this.label14.TabIndex = 258;
             this.label14.Text = "Type  :";
             // 
@@ -125,7 +125,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.Location = new System.Drawing.Point(3, 64);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(833, 317);
+            this.panel1.Size = new System.Drawing.Size(773, 317);
             this.panel1.TabIndex = 259;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
@@ -139,7 +139,7 @@
             this.button10.ForeColor = System.Drawing.SystemColors.WindowText;
             this.button10.Image = ((System.Drawing.Image)(resources.GetObject("button10.Image")));
             this.button10.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button10.Location = new System.Drawing.Point(755, -2);
+            this.button10.Location = new System.Drawing.Point(695, -2);
             this.button10.Name = "button10";
             this.button10.Size = new System.Drawing.Size(81, 30);
             this.button10.TabIndex = 256;
@@ -162,7 +162,7 @@
             this.label5.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.Location = new System.Drawing.Point(23, 6);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(127, 19);
+            this.label5.Size = new System.Drawing.Size(188, 28);
             this.label5.TabIndex = 2;
             this.label5.Text = "Material Master";
             // 
@@ -173,14 +173,14 @@
             this.panel8.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.panel8.Location = new System.Drawing.Point(5, 31);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(828, 2);
+            this.panel8.Size = new System.Drawing.Size(768, 2);
             this.panel8.TabIndex = 1;
             // 
             // Material_Master
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 19F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 28F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(839, 383);
+            this.ClientSize = new System.Drawing.Size(779, 383);
             this.Controls.Add(this.panel6);
             this.Controls.Add(this.label70);
             this.Controls.Add(this.label69);

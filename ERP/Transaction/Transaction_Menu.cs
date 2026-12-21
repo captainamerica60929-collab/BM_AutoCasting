@@ -82,9 +82,9 @@ namespace CRM_App.Transaction
                 Supplier_Problem.Visible=false;
                 Deliver_Schedule_Details.Visible=false;
                 Deliver_Performance.Visible = false;
-            button7.Visible = false;
-            MaterialIssue.Visible = false;
-            button1.Visible = false;
+                button7.Visible = false;
+                MaterialIssue.Visible = false;
+                button1.Visible = false;
         }
 
         public void MenuRights_fn()
@@ -235,7 +235,7 @@ namespace CRM_App.Transaction
                 {
                     if (dtMenuRights.Rows[i]["MenuId"].ToString() == "Sub Part  Issue")
                     {
-                       // button1.Visible = true;
+                        //button1.Visible = true;
                     }
 
                 }

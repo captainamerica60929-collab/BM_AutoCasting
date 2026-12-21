@@ -106,6 +106,7 @@
             this.label70 = new System.Windows.Forms.Label();
             this.label69 = new System.Windows.Forms.Label();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+            this.Tools = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel6.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -133,6 +134,7 @@
             // 
             this.panel6.BackColor = System.Drawing.SystemColors.ButtonFace;
             this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel6.Controls.Add(this.Tools);
             this.panel6.Controls.Add(this.button1);
             this.panel6.Controls.Add(this.groupBox1);
             this.panel6.Controls.Add(this.MS_vInspection_Type);
@@ -213,7 +215,9 @@
             "RM INSPECTION",
             "INPROCESS INSPECTION",
             "FINAL INSPECTION",
-            "B/O INSPECTION"});
+            "Out Source INSPECTION",
+            "Sub Part",
+            "Tools"});
             this.MS_vInspection_Type.Location = new System.Drawing.Point(135, 39);
             this.MS_vInspection_Type.Name = "MS_vInspection_Type";
             this.MS_vInspection_Type.Size = new System.Drawing.Size(297, 27);
@@ -1090,6 +1094,20 @@
             // 
             this.openFileDialog1.FileName = "openFileDialog1";
             // 
+            // Tools
+            // 
+            this.Tools.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            this.Tools.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            this.Tools.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.Tools.FormattingEnabled = true;
+            this.Tools.Items.AddRange(new object[] {
+            "Tools"});
+            this.Tools.Location = new System.Drawing.Point(137, 11);
+            this.Tools.Name = "Tools";
+            this.Tools.Size = new System.Drawing.Size(297, 27);
+            this.Tools.TabIndex = 293;
+            this.Tools.SelectedIndexChanged += new System.EventHandler(this.Tools_SelectedIndexChanged);
+            // 
             // MaterialInspectionStandard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 19F);
@@ -1205,5 +1223,6 @@
         private System.Windows.Forms.PictureBox Person;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.OpenFileDialog openFileDialog1;
+        private System.Windows.Forms.ComboBox Tools;
     }
 }

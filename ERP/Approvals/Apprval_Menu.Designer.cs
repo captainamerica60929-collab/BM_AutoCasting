@@ -31,26 +31,26 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Apprval_Menu));
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.button4 = new System.Windows.Forms.Button();
+            this.button3 = new System.Windows.Forms.Button();
+            this.button2 = new System.Windows.Forms.Button();
+            this.button12 = new System.Windows.Forms.Button();
+            this.button10 = new System.Windows.Forms.Button();
+            this.button8 = new System.Windows.Forms.Button();
+            this.button20 = new System.Windows.Forms.Button();
+            this.button7 = new System.Windows.Forms.Button();
+            this.BodyPanel = new System.Windows.Forms.Panel();
             this.button5 = new System.Windows.Forms.Button();
             this.InvoiceApproval = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
             this.pref = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
             this.RMPart = new System.Windows.Forms.Button();
-            this.button12 = new System.Windows.Forms.Button();
             this.FGPart = new System.Windows.Forms.Button();
-            this.button10 = new System.Windows.Forms.Button();
-            this.button8 = new System.Windows.Forms.Button();
             this.PurchaseOrder = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
             this.Customers = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.button20 = new System.Windows.Forms.Button();
-            this.button7 = new System.Windows.Forms.Button();
             this.Suppliers = new System.Windows.Forms.Button();
-            this.BodyPanel = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -108,64 +108,6 @@
             this.panel2.Size = new System.Drawing.Size(203, 634);
             this.panel2.TabIndex = 0;
             // 
-            // button5
-            // 
-            this.button5.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.button5.FlatAppearance.BorderSize = 0;
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button5.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.button5.Image = ((System.Drawing.Image)(resources.GetObject("button5.Image")));
-            this.button5.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button5.Location = new System.Drawing.Point(-3, 366);
-            this.button5.Margin = new System.Windows.Forms.Padding(4);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(267, 43);
-            this.button5.TabIndex = 45;
-            this.button5.Text = "    Production ";
-            this.button5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button5.UseVisualStyleBackColor = false;
-            this.button5.Click += new System.EventHandler(this.button5_Click);
-            // 
-            // InvoiceApproval
-            // 
-            this.InvoiceApproval.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.InvoiceApproval.FlatAppearance.BorderSize = 0;
-            this.InvoiceApproval.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.InvoiceApproval.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.InvoiceApproval.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.InvoiceApproval.Image = ((System.Drawing.Image)(resources.GetObject("InvoiceApproval.Image")));
-            this.InvoiceApproval.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.InvoiceApproval.Location = new System.Drawing.Point(-3, 430);
-            this.InvoiceApproval.Margin = new System.Windows.Forms.Padding(4);
-            this.InvoiceApproval.Name = "InvoiceApproval";
-            this.InvoiceApproval.Size = new System.Drawing.Size(267, 43);
-            this.InvoiceApproval.TabIndex = 35;
-            this.InvoiceApproval.Text = "    Invoice Approval";
-            this.InvoiceApproval.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.InvoiceApproval.UseVisualStyleBackColor = false;
-            this.InvoiceApproval.Visible = false;
-            this.InvoiceApproval.Click += new System.EventHandler(this.button6_Click);
-            // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
-            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button1.Location = new System.Drawing.Point(-3, 322);
-            this.button1.Margin = new System.Windows.Forms.Padding(4);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(267, 43);
-            this.button1.TabIndex = 43;
-            this.button1.Text = "    Approved PO List";
-            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.button1_Click_1);
-            // 
             // button4
             // 
             this.button4.BackColor = System.Drawing.SystemColors.ButtonFace;
@@ -180,25 +122,6 @@
             this.button4.TabIndex = 44;
             this.button4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button4.UseVisualStyleBackColor = false;
-            // 
-            // pref
-            // 
-            this.pref.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.pref.FlatAppearance.BorderSize = 0;
-            this.pref.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.pref.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pref.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.pref.Image = ((System.Drawing.Image)(resources.GetObject("pref.Image")));
-            this.pref.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.pref.Location = new System.Drawing.Point(-1, 277);
-            this.pref.Margin = new System.Windows.Forms.Padding(4);
-            this.pref.Name = "pref";
-            this.pref.Size = new System.Drawing.Size(267, 43);
-            this.pref.TabIndex = 41;
-            this.pref.Text = "    Deliver Schedule";
-            this.pref.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.pref.UseVisualStyleBackColor = false;
-            this.pref.Click += new System.EventHandler(this.pref_Click);
             // 
             // button3
             // 
@@ -230,25 +153,6 @@
             this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button2.UseVisualStyleBackColor = false;
             // 
-            // RMPart
-            // 
-            this.RMPart.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.RMPart.FlatAppearance.BorderSize = 0;
-            this.RMPart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.RMPart.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.RMPart.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.RMPart.Image = ((System.Drawing.Image)(resources.GetObject("RMPart.Image")));
-            this.RMPart.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.RMPart.Location = new System.Drawing.Point(-3, 229);
-            this.RMPart.Margin = new System.Windows.Forms.Padding(4);
-            this.RMPart.Name = "RMPart";
-            this.RMPart.Size = new System.Drawing.Size(267, 43);
-            this.RMPart.TabIndex = 38;
-            this.RMPart.Text = "    RM Part";
-            this.RMPart.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.RMPart.UseVisualStyleBackColor = false;
-            this.RMPart.Click += new System.EventHandler(this.button11_Click);
-            // 
             // button12
             // 
             this.button12.BackColor = System.Drawing.SystemColors.ButtonFace;
@@ -263,25 +167,6 @@
             this.button12.TabIndex = 39;
             this.button12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button12.UseVisualStyleBackColor = false;
-            // 
-            // FGPart
-            // 
-            this.FGPart.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.FGPart.FlatAppearance.BorderSize = 0;
-            this.FGPart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.FGPart.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.FGPart.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.FGPart.Image = ((System.Drawing.Image)(resources.GetObject("FGPart.Image")));
-            this.FGPart.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.FGPart.Location = new System.Drawing.Point(-3, 183);
-            this.FGPart.Margin = new System.Windows.Forms.Padding(4);
-            this.FGPart.Name = "FGPart";
-            this.FGPart.Size = new System.Drawing.Size(267, 43);
-            this.FGPart.TabIndex = 36;
-            this.FGPart.Text = "    FG Part ";
-            this.FGPart.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.FGPart.UseVisualStyleBackColor = false;
-            this.FGPart.Click += new System.EventHandler(this.button9_Click);
             // 
             // button10
             // 
@@ -312,6 +197,162 @@
             this.button8.TabIndex = 34;
             this.button8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button8.UseVisualStyleBackColor = false;
+            // 
+            // button20
+            // 
+            this.button20.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.button20.FlatAppearance.BorderColor = System.Drawing.SystemColors.ButtonShadow;
+            this.button20.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button20.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button20.ForeColor = System.Drawing.SystemColors.ButtonShadow;
+            this.button20.Location = new System.Drawing.Point(-3, 181);
+            this.button20.Margin = new System.Windows.Forms.Padding(4);
+            this.button20.Name = "button20";
+            this.button20.Size = new System.Drawing.Size(269, 2);
+            this.button20.TabIndex = 26;
+            this.button20.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button20.UseVisualStyleBackColor = false;
+            // 
+            // button7
+            // 
+            this.button7.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.button7.FlatAppearance.BorderColor = System.Drawing.SystemColors.ButtonShadow;
+            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button7.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button7.ForeColor = System.Drawing.SystemColors.ButtonShadow;
+            this.button7.Location = new System.Drawing.Point(-3, 135);
+            this.button7.Margin = new System.Windows.Forms.Padding(4);
+            this.button7.Name = "button7";
+            this.button7.Size = new System.Drawing.Size(269, 2);
+            this.button7.TabIndex = 7;
+            this.button7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button7.UseVisualStyleBackColor = false;
+            // 
+            // BodyPanel
+            // 
+            this.BodyPanel.BackColor = System.Drawing.Color.White;
+            this.BodyPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.BodyPanel.Location = new System.Drawing.Point(0, 0);
+            this.BodyPanel.Margin = new System.Windows.Forms.Padding(4);
+            this.BodyPanel.Name = "BodyPanel";
+            this.BodyPanel.Size = new System.Drawing.Size(899, 634);
+            this.BodyPanel.TabIndex = 0;
+            this.BodyPanel.ControlRemoved += new System.Windows.Forms.ControlEventHandler(this.BodyPanel_ControlRemoved);
+            // 
+            // button5
+            // 
+            this.button5.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.button5.FlatAppearance.BorderSize = 0;
+            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button5.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button5.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.button5.Image = ((System.Drawing.Image)(resources.GetObject("button5.Image")));
+            this.button5.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button5.Location = new System.Drawing.Point(-3, 420);
+            this.button5.Margin = new System.Windows.Forms.Padding(4);
+            this.button5.Name = "button5";
+            this.button5.Size = new System.Drawing.Size(267, 43);
+            this.button5.TabIndex = 45;
+            this.button5.Text = "    Production ";
+            this.button5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button5.UseVisualStyleBackColor = false;
+            this.button5.Click += new System.EventHandler(this.button5_Click);
+            // 
+            // InvoiceApproval
+            // 
+            this.InvoiceApproval.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.InvoiceApproval.FlatAppearance.BorderSize = 0;
+            this.InvoiceApproval.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.InvoiceApproval.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.InvoiceApproval.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.InvoiceApproval.Image = ((System.Drawing.Image)(resources.GetObject("InvoiceApproval.Image")));
+            this.InvoiceApproval.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.InvoiceApproval.Location = new System.Drawing.Point(-3, 373);
+            this.InvoiceApproval.Margin = new System.Windows.Forms.Padding(4);
+            this.InvoiceApproval.Name = "InvoiceApproval";
+            this.InvoiceApproval.Size = new System.Drawing.Size(267, 43);
+            this.InvoiceApproval.TabIndex = 35;
+            this.InvoiceApproval.Text = "    Invoice Approval";
+            this.InvoiceApproval.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.InvoiceApproval.UseVisualStyleBackColor = false;
+            this.InvoiceApproval.Visible = false;
+            this.InvoiceApproval.Click += new System.EventHandler(this.button6_Click);
+            // 
+            // button1
+            // 
+            this.button1.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
+            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button1.Location = new System.Drawing.Point(-3, 322);
+            this.button1.Margin = new System.Windows.Forms.Padding(4);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(267, 43);
+            this.button1.TabIndex = 43;
+            this.button1.Text = "    Approved PO List";
+            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button1.UseVisualStyleBackColor = false;
+            this.button1.Click += new System.EventHandler(this.button1_Click_1);
+            // 
+            // pref
+            // 
+            this.pref.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.pref.FlatAppearance.BorderSize = 0;
+            this.pref.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.pref.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pref.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.pref.Image = ((System.Drawing.Image)(resources.GetObject("pref.Image")));
+            this.pref.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.pref.Location = new System.Drawing.Point(-1, 277);
+            this.pref.Margin = new System.Windows.Forms.Padding(4);
+            this.pref.Name = "pref";
+            this.pref.Size = new System.Drawing.Size(267, 43);
+            this.pref.TabIndex = 41;
+            this.pref.Text = "    Deliver Schedule";
+            this.pref.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.pref.UseVisualStyleBackColor = false;
+            this.pref.Click += new System.EventHandler(this.pref_Click);
+            // 
+            // RMPart
+            // 
+            this.RMPart.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.RMPart.FlatAppearance.BorderSize = 0;
+            this.RMPart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.RMPart.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.RMPart.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.RMPart.Image = ((System.Drawing.Image)(resources.GetObject("RMPart.Image")));
+            this.RMPart.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.RMPart.Location = new System.Drawing.Point(-3, 229);
+            this.RMPart.Margin = new System.Windows.Forms.Padding(4);
+            this.RMPart.Name = "RMPart";
+            this.RMPart.Size = new System.Drawing.Size(267, 43);
+            this.RMPart.TabIndex = 38;
+            this.RMPart.Text = "    RM Part";
+            this.RMPart.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.RMPart.UseVisualStyleBackColor = false;
+            this.RMPart.Click += new System.EventHandler(this.button11_Click);
+            // 
+            // FGPart
+            // 
+            this.FGPart.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.FGPart.FlatAppearance.BorderSize = 0;
+            this.FGPart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.FGPart.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.FGPart.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.FGPart.Image = ((System.Drawing.Image)(resources.GetObject("FGPart.Image")));
+            this.FGPart.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.FGPart.Location = new System.Drawing.Point(-3, 183);
+            this.FGPart.Margin = new System.Windows.Forms.Padding(4);
+            this.FGPart.Name = "FGPart";
+            this.FGPart.Size = new System.Drawing.Size(267, 43);
+            this.FGPart.TabIndex = 36;
+            this.FGPart.Text = "    FG Part ";
+            this.FGPart.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.FGPart.UseVisualStyleBackColor = false;
+            this.FGPart.Click += new System.EventHandler(this.button9_Click);
             // 
             // PurchaseOrder
             // 
@@ -373,36 +414,6 @@
             this.pictureBox1.TabIndex = 27;
             this.pictureBox1.TabStop = false;
             // 
-            // button20
-            // 
-            this.button20.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.button20.FlatAppearance.BorderColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button20.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button20.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button20.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button20.Location = new System.Drawing.Point(-3, 181);
-            this.button20.Margin = new System.Windows.Forms.Padding(4);
-            this.button20.Name = "button20";
-            this.button20.Size = new System.Drawing.Size(269, 2);
-            this.button20.TabIndex = 26;
-            this.button20.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button20.UseVisualStyleBackColor = false;
-            // 
-            // button7
-            // 
-            this.button7.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.button7.FlatAppearance.BorderColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button7.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button7.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.button7.Location = new System.Drawing.Point(-3, 135);
-            this.button7.Margin = new System.Windows.Forms.Padding(4);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(269, 2);
-            this.button7.TabIndex = 7;
-            this.button7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button7.UseVisualStyleBackColor = false;
-            // 
             // Suppliers
             // 
             this.Suppliers.BackColor = System.Drawing.SystemColors.ButtonFace;
@@ -421,17 +432,6 @@
             this.Suppliers.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.Suppliers.UseVisualStyleBackColor = false;
             this.Suppliers.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // BodyPanel
-            // 
-            this.BodyPanel.BackColor = System.Drawing.Color.White;
-            this.BodyPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.BodyPanel.Location = new System.Drawing.Point(0, 0);
-            this.BodyPanel.Margin = new System.Windows.Forms.Padding(4);
-            this.BodyPanel.Name = "BodyPanel";
-            this.BodyPanel.Size = new System.Drawing.Size(899, 634);
-            this.BodyPanel.TabIndex = 0;
-            this.BodyPanel.ControlRemoved += new System.Windows.Forms.ControlEventHandler(this.BodyPanel_ControlRemoved);
             // 
             // Apprval_Menu
             // 

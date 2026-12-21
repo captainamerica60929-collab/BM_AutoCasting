@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -26,6 +26,7 @@ namespace CRM_App.Master
             Load_Mould();
             LoadMachineNo();
             comboBox1.Text = "Active";
+            display();
         }
         private void Loadasoe()
         {
@@ -48,10 +49,13 @@ namespace CRM_App.Master
         {
             DataTable dt = dbFunctions.getTable("pr_Display_FG_Details '6'");
             dataGridView1.DataSource = dt;
+            dataGridView1.Visible = true;
             dbFunctions.DGVStyle(dataGridView1);
             for (int i = 0; i < dt.Rows.Count; i++)
             {
-                if (dataGridView1.Rows[i].Cells["Operation Type"].Value.ToString().Equals("Waiting"))
+                if (dataGridView1.Rows[i].Cells["Operation Type"] != null &&
+                    dataGridView1.Rows[i].Cells["Operation Type"].Value != null &&
+                    dataGridView1.Rows[i].Cells["Operation Type"].Value.ToString().Equals("Waiting"))
                 {
                     dataGridView1.Rows[i].DefaultCellStyle.BackColor = Color.Cornsilk;
                 }
@@ -63,11 +67,11 @@ namespace CRM_App.Master
         {
             try
             {
-                DataTable dt = dbFunctions.getTable("pr_LoadMachine");
-                IM_MachineNo    .DataSource = dt;
-                IM_MachineNo.DisplayMember = "MM_MachineName";
-                IM_MachineNo.ValueMember = "MM_ID";
-                IM_MachineNo.SelectedIndex = -1;
+                //DataTable dt = dbFunctions.getTable("pr_LoadMachine");
+                //IM_MachineNo    .DataSource = dt;
+                //IM_MachineNo.DisplayMember = "MM_MachineName";
+                //IM_MachineNo.ValueMember = "MM_ID";
+                //IM_MachineNo.SelectedIndex = -1;
                 //isMoldLoadAssy = true;
             }
             catch
@@ -77,11 +81,11 @@ namespace CRM_App.Master
 
         public void Load_Mould()
         {
-            DataTable dt = dbFunctions.getTable("pr_GetMoldNumber12");
-            IM_MouldNumer.DataSource = dt;
-            IM_MouldNumer.DisplayMember = "MLD_MouldNo";
-            IM_MouldNumer.ValueMember = "MLD_ID";
-            IM_MouldNumer.SelectedIndex = -1;
+            //DataTable dt = dbFunctions.getTable("pr_GetMoldNumber12");
+            //IM_MouldNumer.DataSource = dt;
+            //IM_MouldNumer.DisplayMember = "MLD_MouldNo";
+            //IM_MouldNumer.ValueMember = "MLD_ID";
+            //IM_MouldNumer.SelectedIndex = -1;
         }
 
         public void LoadCurrency()
@@ -198,9 +202,9 @@ namespace CRM_App.Master
 
                 if ((string.IsNullOrEmpty(IM_MachineNo.Text.Trim())))
                 {
-                    ErrorMessage = "Machine Number Should Not be Empty";
-                    IM_MachineNo.Focus();
-                    return true;
+                    //ErrorMessage = "Machine Number Should Not be Empty";
+                    //IM_MachineNo.Focus();
+                    //return true;
                 }
 
                 if ((string.IsNullOrEmpty(IM_MinStock.Text.Trim())))
@@ -260,9 +264,9 @@ namespace CRM_App.Master
                 com.Parameters.Add("@IM_UOM", SqlDbType.Int).Value = IM_UOM.SelectedValue.ToString();
                 com.Parameters.Add("@IM_Sales_Price", SqlDbType.VarChar).Value = IM_Sales_Price.Text.ToString();
                 com.Parameters.Add("@IM_Currency", SqlDbType.Int).Value = IM_Currency.SelectedValue.ToString();
-                com.Parameters.Add("@IM_Mould", SqlDbType.VarChar).Value = IM_MouldNumer.SelectedValue.ToString();
-                com.Parameters.Add("@IM_MouldNumer", SqlDbType.VarChar).Value = IM_MouldNumer.Text.ToString();
-                com.Parameters.Add("@IM_MachineNo", SqlDbType.Int).Value = IM_MachineNo.SelectedValue.ToString();
+                com.Parameters.Add("@IM_Mould", SqlDbType.VarChar).Value = "1";
+                com.Parameters.Add("@IM_MouldNumer", SqlDbType.VarChar).Value = "NULL";
+                com.Parameters.Add("@IM_MachineNo", SqlDbType.Int).Value = "1";
                 com.Parameters.Add("@IM_HSNCode", SqlDbType.VarChar).Value = IM_HSNCode.Text.ToString();
                 com.Parameters.Add("@IM_MinStock", SqlDbType.VarChar).Value = IM_MinStock.Text.ToString();
                 com.Parameters.Add("@IM_MaxStock", SqlDbType.VarChar).Value = IM_MaxStock.Text.ToString();
@@ -305,9 +309,9 @@ namespace CRM_App.Master
                 com.Parameters.Add("@IM_UOM", SqlDbType.Int).Value = IM_UOM.SelectedValue.ToString();
                 com.Parameters.Add("@IM_Sales_Price", SqlDbType.VarChar).Value = IM_Sales_Price.Text.ToString();
                 com.Parameters.Add("@IM_Currency", SqlDbType.Int).Value = IM_Currency.SelectedValue.ToString();
-                com.Parameters.Add("@IM_Mould", SqlDbType.VarChar).Value = IM_MouldNumer.SelectedValue.ToString();
-                com.Parameters.Add("@IM_MouldNumer", SqlDbType.VarChar).Value = IM_MouldNumer.Text.ToString();
-                com.Parameters.Add("@IM_MachineNo", SqlDbType.Int).Value = IM_MachineNo.SelectedValue.ToString();
+                com.Parameters.Add("@IM_Mould", SqlDbType.VarChar).Value = "1";
+                com.Parameters.Add("@IM_MouldNumer", SqlDbType.VarChar).Value = "NULL";
+                com.Parameters.Add("@IM_MachineNo", SqlDbType.Int).Value = "1";
                 com.Parameters.Add("@IM_HSNCode", SqlDbType.VarChar).Value = IM_HSNCode.Text.ToString();
                 com.Parameters.Add("@IM_MinStock", SqlDbType.VarChar).Value = IM_MinStock.Text.ToString();
                 com.Parameters.Add("@IM_MaxStock", SqlDbType.VarChar).Value = IM_MaxStock.Text.ToString();
@@ -342,7 +346,7 @@ namespace CRM_App.Master
             if (dataGridView1.SelectedRows.Count > 0)
             {
 
-                IM_MachineNo.Text = dataGridView1.SelectedRows[0].Cells["Machine No"].Value.ToString();
+                //IM_MachineNo.Text = dataGridView1.SelectedRows[0].Cells["Machine No"].Value.ToString();
                 DataTable dt = dbFunctions.getTable("pr_Edit_Item_Master  " + dataGridView1.SelectedRows[0].Cells[0].Value.ToString());
                 ID = dt.Rows[0]["IM_ID"].ToString();
                 IM_Plant.SelectedValue = dt.Rows[0]["IM_Plant"].ToString();
@@ -356,7 +360,7 @@ namespace CRM_App.Master
                 IM_Sales_Price.Text = dt.Rows[0]["IM_Sales_Price"].ToString();
                 IM_Currency.SelectedValue = dt.Rows[0]["IM_Currency"].ToString();
                 //IM_MouldNumer.Text = dt.Rows[0]["IM_Mould"].ToString();
-                IM_MouldNumer.Text = dt.Rows[0]["IM_MouldNumer"].ToString();
+                //IM_MouldNumer.Text = dt.Rows[0]["IM_MouldNumer"].ToString();
                 //IM_MachineNo.SelectedValue = dt.Rows[0]["IM_MachineNo"].ToString();
                 IM_HSNCode.Text = dt.Rows[0]["IM_HSNCode"].ToString();
                 IM_MinStock.Text = dt.Rows[0]["IM_MinStock"].ToString();
@@ -409,13 +413,17 @@ namespace CRM_App.Master
         {
             try
             {
-                if (string.IsNullOrEmpty(textBoxX1.Text))
+                DataTable dt = dataGridView1.DataSource as DataTable;
+                if (dt != null)
                 {
-                    (dataGridView1.DataSource as DataTable).DefaultView.RowFilter = string.Empty;
-                }
-                else
-                {
-                    (dataGridView1.DataSource as DataTable).DefaultView.RowFilter = string.Format("[FG Part No] LIKE '%{0}%' OR [FG Part Name] LIKE '%{0}%' OR [Model] LIKE '%{0}%'", textBoxX1.Text);
+                    if (string.IsNullOrEmpty(textBoxX1.Text))
+                    {
+                        dt.DefaultView.RowFilter = string.Empty;
+                    }
+                    else
+                    {
+                        dt.DefaultView.RowFilter = string.Format("[Part No] LIKE '%{0}%' OR [Part Name] LIKE '%{0}%' OR [Model] LIKE '%{0}%'", textBoxX1.Text.Replace("'", "''"));
+                    }
                 }
             }
             catch (Exception ex)
@@ -460,6 +468,11 @@ namespace CRM_App.Master
                 }
 
             }
+        }
+
+        private void IM_Plant_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

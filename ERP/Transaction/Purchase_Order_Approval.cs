@@ -327,11 +327,22 @@ namespace CRM_App.Transaction
                         PO_dFreight_Charge.Text = dt.Rows[0]["PO_dFreight_Charge"].ToString();
                         PO_dInsurence_Charge_Percentage.Text = dt.Rows[0]["PO_dInsurence_Charge_Percentage"].ToString();
                         PO_dInsurence_Charge.Text = dt.Rows[0]["PO_dInsurence_Charge"].ToString();
-                        PO_dExcise_Duty_Percent.Text = dt.Rows[0]["PO_dExcise_Duty_Percent"].ToString();
-                        PO_dExcise_Duty_Amount.Text = dt.Rows[0]["PO_dExcise_Duty_Amount"].ToString();
-                        PO_dVAT_CST_Percentage.Text = dt.Rows[0]["PO_dVAT_CST_Percentage"].ToString();
-                        PO_dVAR_CST_Amount.Text = dt.Rows[0]["PO_dVAR_CST_Amount"].ToString();
+                        
+                      
                         PO_dGrand_Total.Text = dt.Rows[0]["PO_dGrand_Total"].ToString();
+                        if (dt.Rows[0]["PO_vGST_Type1"].ToString() == "IGST")
+                        {
+                            PO_dExcise_Duty_Percent.Text = dt.Rows[0]["PO_dExcise_Duty_Percent"].ToString();
+                            PO_dExcise_Duty_Amount.Text = dt.Rows[0]["PO_dExcise_Duty_Amount"].ToString();
+                            label23.Text = "IGST";
+                        }
+                        else
+                        {
+                            PO_dExcise_Duty_Percent.Text = dt.Rows[0]["PO_dExcise_Duty_Percent"].ToString();
+                            PO_dExcise_Duty_Amount.Text = dt.Rows[0]["PO_dExcise_Duty_Amount"].ToString();
+                            PO_dVAT_CST_Percentage.Text = dt.Rows[0]["PO_dVAT_CST_Percentage"].ToString();
+                            PO_dVAR_CST_Amount.Text = dt.Rows[0]["PO_dVAR_CST_Amount"].ToString();
+                        }
 
                     }
                 }

@@ -55,6 +55,9 @@
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.label33 = new System.Windows.Forms.Label();
+            this.label32 = new System.Windows.Forms.Label();
+            this.label31 = new System.Windows.Forms.Label();
             this.PO_No = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.PO_vSupplier_Address = new System.Windows.Forms.TextBox();
@@ -107,9 +110,6 @@
             this.panel7 = new System.Windows.Forms.Panel();
             this.label5 = new System.Windows.Forms.Label();
             this.panel8 = new System.Windows.Forms.Panel();
-            this.label31 = new System.Windows.Forms.Label();
-            this.label32 = new System.Windows.Forms.Label();
-            this.label33 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -125,10 +125,11 @@
             // 
             this.PO_iAmendment_No.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_iAmendment_No.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_iAmendment_No.Location = new System.Drawing.Point(92, 66);
+            this.PO_iAmendment_No.Location = new System.Drawing.Point(123, 82);
+            this.PO_iAmendment_No.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_iAmendment_No.Name = "PO_iAmendment_No";
             this.PO_iAmendment_No.ReadOnly = true;
-            this.PO_iAmendment_No.Size = new System.Drawing.Size(186, 26);
+            this.PO_iAmendment_No.Size = new System.Drawing.Size(247, 31);
             this.PO_iAmendment_No.TabIndex = 88;
             // 
             // label11
@@ -136,9 +137,10 @@
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(10, 69);
+            this.label11.Location = new System.Drawing.Point(13, 85);
+            this.label11.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(76, 19);
+            this.label11.Size = new System.Drawing.Size(92, 23);
             this.label11.TabIndex = 89;
             this.label11.Text = "Amd. No :";
             // 
@@ -146,10 +148,11 @@
             // 
             this.PO_vWarrenty_Class.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_vWarrenty_Class.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_vWarrenty_Class.Location = new System.Drawing.Point(150, 178);
+            this.PO_vWarrenty_Class.Location = new System.Drawing.Point(200, 219);
+            this.PO_vWarrenty_Class.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_vWarrenty_Class.Name = "PO_vWarrenty_Class";
             this.PO_vWarrenty_Class.ReadOnly = true;
-            this.PO_vWarrenty_Class.Size = new System.Drawing.Size(474, 26);
+            this.PO_vWarrenty_Class.Size = new System.Drawing.Size(631, 31);
             this.PO_vWarrenty_Class.TabIndex = 120;
             // 
             // PO_dGrand_Total
@@ -157,10 +160,11 @@
             this.PO_dGrand_Total.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PO_dGrand_Total.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_dGrand_Total.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_dGrand_Total.Location = new System.Drawing.Point(975, 147);
+            this.PO_dGrand_Total.Location = new System.Drawing.Point(1265, 181);
+            this.PO_dGrand_Total.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dGrand_Total.Name = "PO_dGrand_Total";
             this.PO_dGrand_Total.ReadOnly = true;
-            this.PO_dGrand_Total.Size = new System.Drawing.Size(123, 26);
+            this.PO_dGrand_Total.Size = new System.Drawing.Size(164, 31);
             this.PO_dGrand_Total.TabIndex = 108;
             this.PO_dGrand_Total.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -170,9 +174,10 @@
             this.label29.AutoSize = true;
             this.label29.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label29.ForeColor = System.Drawing.Color.Black;
-            this.label29.Location = new System.Drawing.Point(831, 154);
+            this.label29.Location = new System.Drawing.Point(1073, 190);
+            this.label29.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label29.Name = "label29";
-            this.label29.Size = new System.Drawing.Size(140, 19);
+            this.label29.Size = new System.Drawing.Size(169, 23);
             this.label29.TabIndex = 109;
             this.label29.Text = "Grand Total Value :";
             // 
@@ -181,10 +186,11 @@
             this.PO_dSub_Total.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PO_dSub_Total.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_dSub_Total.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_dSub_Total.Location = new System.Drawing.Point(975, 0);
+            this.PO_dSub_Total.Location = new System.Drawing.Point(1265, 0);
+            this.PO_dSub_Total.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dSub_Total.Name = "PO_dSub_Total";
             this.PO_dSub_Total.ReadOnly = true;
-            this.PO_dSub_Total.Size = new System.Drawing.Size(123, 26);
+            this.PO_dSub_Total.Size = new System.Drawing.Size(164, 31);
             this.PO_dSub_Total.TabIndex = 98;
             this.PO_dSub_Total.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -193,9 +199,10 @@
             this.label28.AutoSize = true;
             this.label28.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label28.ForeColor = System.Drawing.Color.Black;
-            this.label28.Location = new System.Drawing.Point(91, 182);
+            this.label28.Location = new System.Drawing.Point(121, 224);
+            this.label28.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(50, 19);
+            this.label28.Size = new System.Drawing.Size(61, 23);
             this.label28.TabIndex = 121;
             this.label28.Text = "Note :";
             // 
@@ -203,10 +210,11 @@
             // 
             this.PO_vInspection.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_vInspection.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_vInspection.Location = new System.Drawing.Point(149, 148);
+            this.PO_vInspection.Location = new System.Drawing.Point(199, 182);
+            this.PO_vInspection.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_vInspection.Name = "PO_vInspection";
             this.PO_vInspection.ReadOnly = true;
-            this.PO_vInspection.Size = new System.Drawing.Size(475, 26);
+            this.PO_vInspection.Size = new System.Drawing.Size(633, 31);
             this.PO_vInspection.TabIndex = 118;
             // 
             // label22
@@ -214,21 +222,23 @@
             this.label22.AutoSize = true;
             this.label22.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label22.ForeColor = System.Drawing.Color.Black;
-            this.label22.Location = new System.Drawing.Point(56, 151);
+            this.label22.Location = new System.Drawing.Point(75, 186);
+            this.label22.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(89, 19);
+            this.label22.Size = new System.Drawing.Size(110, 23);
             this.label22.TabIndex = 119;
             this.label22.Text = "Inspection :";
             // 
             // PO_vPayment_Terms
             // 
             this.PO_vPayment_Terms.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.PO_vPayment_Terms.Font = new System.Drawing.Font("Cambria", 10F);
-            this.PO_vPayment_Terms.Location = new System.Drawing.Point(149, 105);
+            this.PO_vPayment_Terms.Font = new System.Drawing.Font("Cambria", 12F);
+            this.PO_vPayment_Terms.Location = new System.Drawing.Point(199, 130);
+            this.PO_vPayment_Terms.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_vPayment_Terms.Multiline = true;
             this.PO_vPayment_Terms.Name = "PO_vPayment_Terms";
             this.PO_vPayment_Terms.ReadOnly = true;
-            this.PO_vPayment_Terms.Size = new System.Drawing.Size(475, 41);
+            this.PO_vPayment_Terms.Size = new System.Drawing.Size(633, 50);
             this.PO_vPayment_Terms.TabIndex = 116;
             // 
             // PO_dExcise_Duty_Percent
@@ -236,10 +246,11 @@
             this.PO_dExcise_Duty_Percent.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PO_dExcise_Duty_Percent.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_dExcise_Duty_Percent.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_dExcise_Duty_Percent.Location = new System.Drawing.Point(904, 89);
+            this.PO_dExcise_Duty_Percent.Location = new System.Drawing.Point(1170, 110);
+            this.PO_dExcise_Duty_Percent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dExcise_Duty_Percent.Name = "PO_dExcise_Duty_Percent";
             this.PO_dExcise_Duty_Percent.ReadOnly = true;
-            this.PO_dExcise_Duty_Percent.Size = new System.Drawing.Size(65, 26);
+            this.PO_dExcise_Duty_Percent.Size = new System.Drawing.Size(86, 31);
             this.PO_dExcise_Duty_Percent.TabIndex = 103;
             // 
             // PO_dFreight_Charge_Percentage
@@ -247,10 +258,11 @@
             this.PO_dFreight_Charge_Percentage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PO_dFreight_Charge_Percentage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_dFreight_Charge_Percentage.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_dFreight_Charge_Percentage.Location = new System.Drawing.Point(904, 30);
+            this.PO_dFreight_Charge_Percentage.Location = new System.Drawing.Point(1170, 37);
+            this.PO_dFreight_Charge_Percentage.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dFreight_Charge_Percentage.Name = "PO_dFreight_Charge_Percentage";
             this.PO_dFreight_Charge_Percentage.ReadOnly = true;
-            this.PO_dFreight_Charge_Percentage.Size = new System.Drawing.Size(65, 26);
+            this.PO_dFreight_Charge_Percentage.Size = new System.Drawing.Size(86, 31);
             this.PO_dFreight_Charge_Percentage.TabIndex = 105;
             // 
             // PO_dVAT_CST_Percentage
@@ -258,10 +270,11 @@
             this.PO_dVAT_CST_Percentage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PO_dVAT_CST_Percentage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_dVAT_CST_Percentage.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_dVAT_CST_Percentage.Location = new System.Drawing.Point(904, 118);
+            this.PO_dVAT_CST_Percentage.Location = new System.Drawing.Point(1170, 146);
+            this.PO_dVAT_CST_Percentage.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dVAT_CST_Percentage.Name = "PO_dVAT_CST_Percentage";
             this.PO_dVAT_CST_Percentage.ReadOnly = true;
-            this.PO_dVAT_CST_Percentage.Size = new System.Drawing.Size(65, 26);
+            this.PO_dVAT_CST_Percentage.Size = new System.Drawing.Size(86, 31);
             this.PO_dVAT_CST_Percentage.TabIndex = 102;
             // 
             // PO_dInsurence_Charge_Percentage
@@ -269,10 +282,11 @@
             this.PO_dInsurence_Charge_Percentage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PO_dInsurence_Charge_Percentage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_dInsurence_Charge_Percentage.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_dInsurence_Charge_Percentage.Location = new System.Drawing.Point(904, 60);
+            this.PO_dInsurence_Charge_Percentage.Location = new System.Drawing.Point(1170, 74);
+            this.PO_dInsurence_Charge_Percentage.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dInsurence_Charge_Percentage.Name = "PO_dInsurence_Charge_Percentage";
             this.PO_dInsurence_Charge_Percentage.ReadOnly = true;
-            this.PO_dInsurence_Charge_Percentage.Size = new System.Drawing.Size(65, 26);
+            this.PO_dInsurence_Charge_Percentage.Size = new System.Drawing.Size(86, 31);
             this.PO_dInsurence_Charge_Percentage.TabIndex = 104;
             // 
             // PO_dVAR_CST_Amount
@@ -280,10 +294,11 @@
             this.PO_dVAR_CST_Amount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PO_dVAR_CST_Amount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_dVAR_CST_Amount.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_dVAR_CST_Amount.Location = new System.Drawing.Point(975, 118);
+            this.PO_dVAR_CST_Amount.Location = new System.Drawing.Point(1265, 146);
+            this.PO_dVAR_CST_Amount.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dVAR_CST_Amount.Name = "PO_dVAR_CST_Amount";
             this.PO_dVAR_CST_Amount.ReadOnly = true;
-            this.PO_dVAR_CST_Amount.Size = new System.Drawing.Size(123, 26);
+            this.PO_dVAR_CST_Amount.Size = new System.Drawing.Size(164, 31);
             this.PO_dVAR_CST_Amount.TabIndex = 100;
             this.PO_dVAR_CST_Amount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -292,21 +307,23 @@
             this.label17.AutoSize = true;
             this.label17.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label17.ForeColor = System.Drawing.Color.Black;
-            this.label17.Location = new System.Drawing.Point(22, 106);
+            this.label17.Location = new System.Drawing.Point(29, 130);
+            this.label17.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(124, 19);
+            this.label17.Size = new System.Drawing.Size(153, 23);
             this.label17.TabIndex = 117;
             this.label17.Text = "Payment Terms :";
             // 
             // PO_vDelivery
             // 
             this.PO_vDelivery.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.PO_vDelivery.Font = new System.Drawing.Font("Cambria", 10F);
-            this.PO_vDelivery.Location = new System.Drawing.Point(149, 61);
+            this.PO_vDelivery.Font = new System.Drawing.Font("Cambria", 12F);
+            this.PO_vDelivery.Location = new System.Drawing.Point(199, 75);
+            this.PO_vDelivery.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_vDelivery.Multiline = true;
             this.PO_vDelivery.Name = "PO_vDelivery";
             this.PO_vDelivery.ReadOnly = true;
-            this.PO_vDelivery.Size = new System.Drawing.Size(475, 41);
+            this.PO_vDelivery.Size = new System.Drawing.Size(633, 50);
             this.PO_vDelivery.TabIndex = 114;
             // 
             // label27
@@ -315,9 +332,10 @@
             this.label27.AutoSize = true;
             this.label27.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label27.ForeColor = System.Drawing.Color.Black;
-            this.label27.Location = new System.Drawing.Point(845, 120);
+            this.label27.Location = new System.Drawing.Point(1092, 148);
+            this.label27.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label27.Name = "label27";
-            this.label27.Size = new System.Drawing.Size(53, 19);
+            this.label27.Size = new System.Drawing.Size(64, 23);
             this.label27.TabIndex = 101;
             this.label27.Text = "CGST :";
             // 
@@ -331,9 +349,10 @@
             this.button8.ForeColor = System.Drawing.Color.Black;
             this.button8.Image = ((System.Drawing.Image)(resources.GetObject("button8.Image")));
             this.button8.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button8.Location = new System.Drawing.Point(942, 2);
+            this.button8.Location = new System.Drawing.Point(1256, 2);
+            this.button8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(74, 27);
+            this.button8.Size = new System.Drawing.Size(99, 34);
             this.button8.TabIndex = 1;
             this.button8.Text = "E&xcel";
             this.button8.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -349,9 +368,10 @@
             this.button9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button9.Image = ((System.Drawing.Image)(resources.GetObject("button9.Image")));
             this.button9.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button9.Location = new System.Drawing.Point(722, 3);
+            this.button9.Location = new System.Drawing.Point(963, 4);
+            this.button9.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button9.Name = "button9";
-            this.button9.Size = new System.Drawing.Size(100, 27);
+            this.button9.Size = new System.Drawing.Size(133, 34);
             this.button9.TabIndex = 2;
             this.button9.Text = "&Other PO";
             this.button9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -363,9 +383,10 @@
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label13.ForeColor = System.Drawing.Color.Black;
-            this.label13.Location = new System.Drawing.Point(72, 61);
+            this.label13.Location = new System.Drawing.Point(96, 75);
+            this.label13.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(75, 19);
+            this.label13.Size = new System.Drawing.Size(91, 23);
             this.label13.TabIndex = 115;
             this.label13.Text = "Delivery :";
             // 
@@ -374,9 +395,10 @@
             this.PO_dAmendment_Date.CustomFormat = "dd/MM/yyyy";
             this.PO_dAmendment_Date.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PO_dAmendment_Date.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.PO_dAmendment_Date.Location = new System.Drawing.Point(855, 66);
+            this.PO_dAmendment_Date.Location = new System.Drawing.Point(1140, 82);
+            this.PO_dAmendment_Date.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dAmendment_Date.Name = "PO_dAmendment_Date";
-            this.PO_dAmendment_Date.Size = new System.Drawing.Size(170, 26);
+            this.PO_dAmendment_Date.Size = new System.Drawing.Size(225, 31);
             this.PO_dAmendment_Date.TabIndex = 82;
             // 
             // dataGridView1
@@ -385,9 +407,11 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(3, 134);
+            this.dataGridView1.Location = new System.Drawing.Point(4, 165);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(1096, 280);
+            this.dataGridView1.RowHeadersWidth = 62;
+            this.dataGridView1.Size = new System.Drawing.Size(1461, 317);
             this.dataGridView1.TabIndex = 90;
             // 
             // openFileDialog1
@@ -418,10 +442,48 @@
             this.panel4.Controls.Add(this.label4);
             this.panel4.Controls.Add(this.label14);
             this.panel4.Controls.Add(this.label30);
-            this.panel4.Location = new System.Drawing.Point(2, 34);
+            this.panel4.Location = new System.Drawing.Point(3, 42);
+            this.panel4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(1098, 98);
+            this.panel4.Size = new System.Drawing.Size(1464, 121);
             this.panel4.TabIndex = 77;
+            // 
+            // label33
+            // 
+            this.label33.AutoSize = true;
+            this.label33.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label33.ForeColor = System.Drawing.Color.Black;
+            this.label33.Location = new System.Drawing.Point(1115, 84);
+            this.label33.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label33.Name = "label33";
+            this.label33.Size = new System.Drawing.Size(15, 23);
+            this.label33.TabIndex = 98;
+            this.label33.Text = ":";
+            // 
+            // label32
+            // 
+            this.label32.AutoSize = true;
+            this.label32.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label32.ForeColor = System.Drawing.Color.Black;
+            this.label32.Location = new System.Drawing.Point(1115, 46);
+            this.label32.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label32.Name = "label32";
+            this.label32.Size = new System.Drawing.Size(15, 23);
+            this.label32.TabIndex = 97;
+            this.label32.Text = ":";
+            // 
+            // label31
+            // 
+            this.label31.AutoSize = true;
+            this.label31.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label31.ForeColor = System.Drawing.Color.Black;
+            this.label31.Location = new System.Drawing.Point(1115, 9);
+            this.label31.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label31.Name = "label31";
+            this.label31.Size = new System.Drawing.Size(15, 23);
+            this.label31.TabIndex = 96;
+            this.label31.Text = ":";
+            this.label31.Visible = false;
             // 
             // PO_No
             // 
@@ -429,9 +491,10 @@
             this.PO_No.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
             this.PO_No.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PO_No.FormattingEnabled = true;
-            this.PO_No.Location = new System.Drawing.Point(92, 3);
+            this.PO_No.Location = new System.Drawing.Point(123, 4);
+            this.PO_No.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_No.Name = "PO_No";
-            this.PO_No.Size = new System.Drawing.Size(186, 27);
+            this.PO_No.Size = new System.Drawing.Size(247, 31);
             this.PO_No.TabIndex = 92;
             this.PO_No.SelectedIndexChanged += new System.EventHandler(this.PO_No_SelectedIndexChanged_1);
             // 
@@ -440,30 +503,33 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(288, 35);
+            this.label1.Location = new System.Drawing.Point(384, 43);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(74, 19);
+            this.label1.Size = new System.Drawing.Size(89, 23);
             this.label1.TabIndex = 91;
             this.label1.Text = "Address :";
             // 
             // PO_vSupplier_Address
             // 
             this.PO_vSupplier_Address.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_vSupplier_Address.Location = new System.Drawing.Point(365, 35);
+            this.PO_vSupplier_Address.Location = new System.Drawing.Point(487, 43);
+            this.PO_vSupplier_Address.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_vSupplier_Address.Multiline = true;
             this.PO_vSupplier_Address.Name = "PO_vSupplier_Address";
             this.PO_vSupplier_Address.ReadOnly = true;
-            this.PO_vSupplier_Address.Size = new System.Drawing.Size(331, 58);
+            this.PO_vSupplier_Address.Size = new System.Drawing.Size(440, 70);
             this.PO_vSupplier_Address.TabIndex = 90;
             // 
             // PO_vSupplier_Qtn_Ref
             // 
             this.PO_vSupplier_Qtn_Ref.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_vSupplier_Qtn_Ref.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_vSupplier_Qtn_Ref.Location = new System.Drawing.Point(853, 4);
+            this.PO_vSupplier_Qtn_Ref.Location = new System.Drawing.Point(1138, 5);
+            this.PO_vSupplier_Qtn_Ref.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_vSupplier_Qtn_Ref.Name = "PO_vSupplier_Qtn_Ref";
             this.PO_vSupplier_Qtn_Ref.ReadOnly = true;
-            this.PO_vSupplier_Qtn_Ref.Size = new System.Drawing.Size(172, 26);
+            this.PO_vSupplier_Qtn_Ref.Size = new System.Drawing.Size(229, 31);
             this.PO_vSupplier_Qtn_Ref.TabIndex = 86;
             this.PO_vSupplier_Qtn_Ref.Visible = false;
             // 
@@ -472,9 +538,10 @@
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.Location = new System.Drawing.Point(712, 7);
+            this.label9.Location = new System.Drawing.Point(949, 9);
+            this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(122, 19);
+            this.label9.Size = new System.Drawing.Size(149, 23);
             this.label9.TabIndex = 87;
             this.label9.Text = "Supplier Qtn Ref";
             this.label9.Visible = false;
@@ -483,10 +550,11 @@
             // 
             this.PO_SupplierName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_SupplierName.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_SupplierName.Location = new System.Drawing.Point(365, 4);
+            this.PO_SupplierName.Location = new System.Drawing.Point(487, 5);
+            this.PO_SupplierName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_SupplierName.Name = "PO_SupplierName";
             this.PO_SupplierName.ReadOnly = true;
-            this.PO_SupplierName.Size = new System.Drawing.Size(331, 26);
+            this.PO_SupplierName.Size = new System.Drawing.Size(441, 31);
             this.PO_SupplierName.TabIndex = 84;
             // 
             // label8
@@ -494,9 +562,10 @@
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.ForeColor = System.Drawing.Color.Black;
-            this.label8.Location = new System.Drawing.Point(25, 7);
+            this.label8.Location = new System.Drawing.Point(34, 9);
+            this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(61, 19);
+            this.label8.Size = new System.Drawing.Size(73, 23);
             this.label8.TabIndex = 85;
             this.label8.Text = "P.O No :";
             // 
@@ -505,9 +574,10 @@
             this.label24.AutoSize = true;
             this.label24.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label24.ForeColor = System.Drawing.Color.Black;
-            this.label24.Location = new System.Drawing.Point(712, 38);
+            this.label24.Location = new System.Drawing.Point(949, 46);
+            this.label24.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(103, 19);
+            this.label24.Size = new System.Drawing.Size(126, 23);
             this.label24.TabIndex = 83;
             this.label24.Text = "Delivery Date";
             this.label24.Click += new System.EventHandler(this.Label24_Click);
@@ -517,9 +587,10 @@
             this.PO_vSupplier_Qtn_Date.CustomFormat = "dd/MM/yyyy";
             this.PO_vSupplier_Qtn_Date.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PO_vSupplier_Qtn_Date.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.PO_vSupplier_Qtn_Date.Location = new System.Drawing.Point(853, 35);
+            this.PO_vSupplier_Qtn_Date.Location = new System.Drawing.Point(1138, 43);
+            this.PO_vSupplier_Qtn_Date.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_vSupplier_Qtn_Date.Name = "PO_vSupplier_Qtn_Date";
-            this.PO_vSupplier_Qtn_Date.Size = new System.Drawing.Size(172, 26);
+            this.PO_vSupplier_Qtn_Date.Size = new System.Drawing.Size(228, 31);
             this.PO_vSupplier_Qtn_Date.TabIndex = 78;
             // 
             // PO_dPO_Date
@@ -527,9 +598,10 @@
             this.PO_dPO_Date.CustomFormat = "dd/MM/yyyy";
             this.PO_dPO_Date.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PO_dPO_Date.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.PO_dPO_Date.Location = new System.Drawing.Point(93, 35);
+            this.PO_dPO_Date.Location = new System.Drawing.Point(124, 43);
+            this.PO_dPO_Date.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dPO_Date.Name = "PO_dPO_Date";
-            this.PO_dPO_Date.Size = new System.Drawing.Size(185, 26);
+            this.PO_dPO_Date.Size = new System.Drawing.Size(246, 31);
             this.PO_dPO_Date.TabIndex = 77;
             // 
             // label12
@@ -537,9 +609,10 @@
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.ForeColor = System.Drawing.Color.Black;
-            this.label12.Location = new System.Drawing.Point(13, 38);
+            this.label12.Location = new System.Drawing.Point(18, 46);
+            this.label12.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(73, 19);
+            this.label12.Size = new System.Drawing.Size(88, 23);
             this.label12.TabIndex = 80;
             this.label12.Text = "P.O Date :";
             // 
@@ -548,9 +621,10 @@
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.Location = new System.Drawing.Point(288, 7);
+            this.label4.Location = new System.Drawing.Point(384, 9);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(75, 19);
+            this.label4.Size = new System.Drawing.Size(91, 23);
             this.label4.TabIndex = 79;
             this.label4.Text = "Supplier :";
             // 
@@ -559,9 +633,10 @@
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label14.ForeColor = System.Drawing.Color.Black;
-            this.label14.Location = new System.Drawing.Point(712, 69);
+            this.label14.Location = new System.Drawing.Point(949, 85);
+            this.label14.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(129, 19);
+            this.label14.Size = new System.Drawing.Size(160, 23);
             this.label14.TabIndex = 81;
             this.label14.Text = "Amendment Date";
             // 
@@ -570,9 +645,10 @@
             this.label30.AutoSize = true;
             this.label30.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label30.ForeColor = System.Drawing.Color.Red;
-            this.label30.Location = new System.Drawing.Point(14, 6);
+            this.label30.Location = new System.Drawing.Point(19, 7);
+            this.label30.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label30.Name = "label30";
-            this.label30.Size = new System.Drawing.Size(16, 19);
+            this.label30.Size = new System.Drawing.Size(19, 23);
             this.label30.TabIndex = 95;
             this.label30.Text = "*";
             // 
@@ -581,10 +657,11 @@
             this.PO_dExcise_Duty_Amount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PO_dExcise_Duty_Amount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_dExcise_Duty_Amount.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_dExcise_Duty_Amount.Location = new System.Drawing.Point(975, 89);
+            this.PO_dExcise_Duty_Amount.Location = new System.Drawing.Point(1265, 110);
+            this.PO_dExcise_Duty_Amount.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dExcise_Duty_Amount.Name = "PO_dExcise_Duty_Amount";
             this.PO_dExcise_Duty_Amount.ReadOnly = true;
-            this.PO_dExcise_Duty_Amount.Size = new System.Drawing.Size(123, 26);
+            this.PO_dExcise_Duty_Amount.Size = new System.Drawing.Size(164, 31);
             this.PO_dExcise_Duty_Amount.TabIndex = 90;
             this.PO_dExcise_Duty_Amount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -594,9 +671,10 @@
             this.label23.AutoSize = true;
             this.label23.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label23.ForeColor = System.Drawing.Color.Black;
-            this.label23.Location = new System.Drawing.Point(846, 91);
+            this.label23.Location = new System.Drawing.Point(1093, 112);
+            this.label23.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(52, 19);
+            this.label23.Size = new System.Drawing.Size(63, 23);
             this.label23.TabIndex = 91;
             this.label23.Text = "SGST :";
             // 
@@ -610,9 +688,10 @@
             this.button10.ForeColor = System.Drawing.SystemColors.WindowText;
             this.button10.Image = ((System.Drawing.Image)(resources.GetObject("button10.Image")));
             this.button10.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button10.Location = new System.Drawing.Point(1018, 0);
+            this.button10.Location = new System.Drawing.Point(1357, 0);
+            this.button10.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button10.Name = "button10";
-            this.button10.Size = new System.Drawing.Size(81, 30);
+            this.button10.Size = new System.Drawing.Size(108, 37);
             this.button10.TabIndex = 0;
             this.button10.Text = "Close";
             this.button10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -623,10 +702,11 @@
             // 
             this.PO_vMode_Of_Despatch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_vMode_Of_Despatch.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_vMode_Of_Despatch.Location = new System.Drawing.Point(149, 31);
+            this.PO_vMode_Of_Despatch.Location = new System.Drawing.Point(199, 38);
+            this.PO_vMode_Of_Despatch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_vMode_Of_Despatch.Name = "PO_vMode_Of_Despatch";
             this.PO_vMode_Of_Despatch.ReadOnly = true;
-            this.PO_vMode_Of_Despatch.Size = new System.Drawing.Size(475, 26);
+            this.PO_vMode_Of_Despatch.Size = new System.Drawing.Size(633, 31);
             this.PO_vMode_Of_Despatch.TabIndex = 112;
             // 
             // label6
@@ -634,9 +714,10 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(2, 34);
+            this.label6.Location = new System.Drawing.Point(3, 42);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(143, 19);
+            this.label6.Size = new System.Drawing.Size(174, 23);
             this.label6.TabIndex = 113;
             this.label6.Text = "Mode Of Despatch :";
             // 
@@ -646,9 +727,10 @@
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label10.ForeColor = System.Drawing.Color.Black;
-            this.label10.Location = new System.Drawing.Point(798, 3);
+            this.label10.Location = new System.Drawing.Point(1029, 4);
+            this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(171, 19);
+            this.label10.Size = new System.Drawing.Size(211, 23);
             this.label10.TabIndex = 93;
             this.label10.Text = "Sub Total(Basic Value) :";
             // 
@@ -656,10 +738,11 @@
             // 
             this.PO_vFreight.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_vFreight.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_vFreight.Location = new System.Drawing.Point(149, 1);
+            this.PO_vFreight.Location = new System.Drawing.Point(199, 2);
+            this.PO_vFreight.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_vFreight.Name = "PO_vFreight";
             this.PO_vFreight.ReadOnly = true;
-            this.PO_vFreight.Size = new System.Drawing.Size(475, 26);
+            this.PO_vFreight.Size = new System.Drawing.Size(633, 31);
             this.PO_vFreight.TabIndex = 110;
             // 
             // label2
@@ -667,9 +750,10 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(78, 4);
+            this.label2.Location = new System.Drawing.Point(104, 5);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(67, 19);
+            this.label2.Size = new System.Drawing.Size(82, 23);
             this.label2.TabIndex = 111;
             this.label2.Text = "Freight :";
             // 
@@ -678,10 +762,11 @@
             this.PO_dFreight_Charge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PO_dFreight_Charge.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_dFreight_Charge.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_dFreight_Charge.Location = new System.Drawing.Point(975, 30);
+            this.PO_dFreight_Charge.Location = new System.Drawing.Point(1265, 37);
+            this.PO_dFreight_Charge.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dFreight_Charge.Name = "PO_dFreight_Charge";
             this.PO_dFreight_Charge.ReadOnly = true;
-            this.PO_dFreight_Charge.Size = new System.Drawing.Size(123, 26);
+            this.PO_dFreight_Charge.Size = new System.Drawing.Size(164, 31);
             this.PO_dFreight_Charge.TabIndex = 88;
             this.PO_dFreight_Charge.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -691,9 +776,10 @@
             this.label26.AutoSize = true;
             this.label26.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label26.ForeColor = System.Drawing.Color.Black;
-            this.label26.Location = new System.Drawing.Point(756, 60);
+            this.label26.Location = new System.Drawing.Point(973, 74);
+            this.label26.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(146, 19);
+            this.label26.Size = new System.Drawing.Size(177, 23);
             this.label26.TabIndex = 87;
             this.label26.Text = "Insurence Charges :";
             // 
@@ -718,9 +804,10 @@
             this.panel1.Controls.Add(this.label15);
             this.panel1.Controls.Add(this.txtTotalPrice);
             this.panel1.Controls.Add(this.label7);
-            this.panel1.Location = new System.Drawing.Point(2, 145);
+            this.panel1.Location = new System.Drawing.Point(3, 178);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1098, 73);
+            this.panel1.Size = new System.Drawing.Size(1463, 89);
             this.panel1.TabIndex = 12;
             this.panel1.Visible = false;
             // 
@@ -729,9 +816,10 @@
             this.label21.AutoSize = true;
             this.label21.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label21.ForeColor = System.Drawing.Color.Black;
-            this.label21.Location = new System.Drawing.Point(8, 13);
+            this.label21.Location = new System.Drawing.Point(11, 16);
+            this.label21.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(55, 16);
+            this.label21.Size = new System.Drawing.Size(73, 20);
             this.label21.TabIndex = 97;
             this.label21.Text = "Name :";
             this.label21.Visible = false;
@@ -746,9 +834,10 @@
             "Male",
             "Female",
             "Others"});
-            this.POD_vPart_No.Location = new System.Drawing.Point(70, 9);
+            this.POD_vPart_No.Location = new System.Drawing.Point(93, 11);
+            this.POD_vPart_No.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.POD_vPart_No.Name = "POD_vPart_No";
-            this.POD_vPart_No.Size = new System.Drawing.Size(199, 24);
+            this.POD_vPart_No.Size = new System.Drawing.Size(264, 26);
             this.POD_vPart_No.TabIndex = 96;
             this.POD_vPart_No.Visible = false;
             // 
@@ -756,9 +845,10 @@
             // 
             this.POD_vSpec.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.POD_vSpec.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.POD_vSpec.Location = new System.Drawing.Point(70, 40);
+            this.POD_vSpec.Location = new System.Drawing.Point(93, 50);
+            this.POD_vSpec.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.POD_vSpec.Name = "POD_vSpec";
-            this.POD_vSpec.Size = new System.Drawing.Size(199, 23);
+            this.POD_vSpec.Size = new System.Drawing.Size(265, 27);
             this.POD_vSpec.TabIndex = 94;
             this.POD_vSpec.Visible = false;
             // 
@@ -767,9 +857,10 @@
             this.label20.AutoSize = true;
             this.label20.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label20.ForeColor = System.Drawing.Color.Black;
-            this.label20.Location = new System.Drawing.Point(11, 43);
+            this.label20.Location = new System.Drawing.Point(14, 53);
+            this.label20.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(52, 16);
+            this.label20.Size = new System.Drawing.Size(65, 20);
             this.label20.TabIndex = 95;
             this.label20.Text = "Spec :";
             this.label20.Visible = false;
@@ -778,9 +869,10 @@
             // 
             this.POD_vSource.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.POD_vSource.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.POD_vSource.Location = new System.Drawing.Point(365, 10);
+            this.POD_vSource.Location = new System.Drawing.Point(487, 12);
+            this.POD_vSource.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.POD_vSource.Name = "POD_vSource";
-            this.POD_vSource.Size = new System.Drawing.Size(184, 23);
+            this.POD_vSource.Size = new System.Drawing.Size(245, 27);
             this.POD_vSource.TabIndex = 92;
             this.POD_vSource.Visible = false;
             // 
@@ -789,9 +881,10 @@
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label19.ForeColor = System.Drawing.Color.Black;
-            this.label19.Location = new System.Drawing.Point(290, 13);
+            this.label19.Location = new System.Drawing.Point(387, 16);
+            this.label19.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(65, 16);
+            this.label19.Size = new System.Drawing.Size(82, 20);
             this.label19.TabIndex = 93;
             this.label19.Text = "Source :";
             this.label19.Visible = false;
@@ -800,9 +893,10 @@
             // 
             this.txtGrade.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtGrade.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtGrade.Location = new System.Drawing.Point(365, 42);
+            this.txtGrade.Location = new System.Drawing.Point(487, 52);
+            this.txtGrade.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtGrade.Name = "txtGrade";
-            this.txtGrade.Size = new System.Drawing.Size(184, 23);
+            this.txtGrade.Size = new System.Drawing.Size(245, 27);
             this.txtGrade.TabIndex = 90;
             this.txtGrade.Visible = false;
             // 
@@ -811,9 +905,10 @@
             this.label18.AutoSize = true;
             this.label18.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label18.ForeColor = System.Drawing.Color.Black;
-            this.label18.Location = new System.Drawing.Point(298, 45);
+            this.label18.Location = new System.Drawing.Point(397, 55);
+            this.label18.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(57, 16);
+            this.label18.Size = new System.Drawing.Size(74, 20);
             this.label18.TabIndex = 91;
             this.label18.Text = "Garde :";
             this.label18.Visible = false;
@@ -822,9 +917,10 @@
             // 
             this.POD_iUOM.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.POD_iUOM.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.POD_iUOM.Location = new System.Drawing.Point(625, 9);
+            this.POD_iUOM.Location = new System.Drawing.Point(834, 11);
+            this.POD_iUOM.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.POD_iUOM.Name = "POD_iUOM";
-            this.POD_iUOM.Size = new System.Drawing.Size(108, 23);
+            this.POD_iUOM.Size = new System.Drawing.Size(143, 27);
             this.POD_iUOM.TabIndex = 88;
             this.POD_iUOM.Visible = false;
             // 
@@ -833,9 +929,10 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(567, 12);
+            this.label3.Location = new System.Drawing.Point(756, 14);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(49, 16);
+            this.label3.Size = new System.Drawing.Size(62, 20);
             this.label3.TabIndex = 89;
             this.label3.Text = "UOM :";
             this.label3.Visible = false;
@@ -844,9 +941,10 @@
             // 
             this.POD_dQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.POD_dQty.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.POD_dQty.Location = new System.Drawing.Point(625, 38);
+            this.POD_dQty.Location = new System.Drawing.Point(834, 46);
+            this.POD_dQty.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.POD_dQty.Name = "POD_dQty";
-            this.POD_dQty.Size = new System.Drawing.Size(108, 23);
+            this.POD_dQty.Size = new System.Drawing.Size(143, 27);
             this.POD_dQty.TabIndex = 86;
             this.POD_dQty.Visible = false;
             // 
@@ -855,9 +953,10 @@
             this.label16.AutoSize = true;
             this.label16.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label16.ForeColor = System.Drawing.Color.Black;
-            this.label16.Location = new System.Drawing.Point(573, 41);
+            this.label16.Location = new System.Drawing.Point(764, 50);
+            this.label16.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(43, 16);
+            this.label16.Size = new System.Drawing.Size(53, 20);
             this.label16.TabIndex = 87;
             this.label16.Text = "Qty :";
             this.label16.Visible = false;
@@ -866,9 +965,10 @@
             // 
             this.POD_dUnit_Price.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.POD_dUnit_Price.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.POD_dUnit_Price.Location = new System.Drawing.Point(884, 10);
+            this.POD_dUnit_Price.Location = new System.Drawing.Point(1179, 12);
+            this.POD_dUnit_Price.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.POD_dUnit_Price.Name = "POD_dUnit_Price";
-            this.POD_dUnit_Price.Size = new System.Drawing.Size(100, 23);
+            this.POD_dUnit_Price.Size = new System.Drawing.Size(133, 27);
             this.POD_dUnit_Price.TabIndex = 84;
             this.POD_dUnit_Price.Visible = false;
             // 
@@ -877,9 +977,10 @@
             this.label15.AutoSize = true;
             this.label15.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label15.ForeColor = System.Drawing.Color.Black;
-            this.label15.Location = new System.Drawing.Point(797, 13);
+            this.label15.Location = new System.Drawing.Point(1063, 16);
+            this.label15.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(82, 16);
+            this.label15.Size = new System.Drawing.Size(105, 20);
             this.label15.TabIndex = 85;
             this.label15.Text = "Unit Price :";
             this.label15.Visible = false;
@@ -888,9 +989,10 @@
             // 
             this.txtTotalPrice.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTotalPrice.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTotalPrice.Location = new System.Drawing.Point(884, 39);
+            this.txtTotalPrice.Location = new System.Drawing.Point(1179, 48);
+            this.txtTotalPrice.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtTotalPrice.Name = "txtTotalPrice";
-            this.txtTotalPrice.Size = new System.Drawing.Size(100, 23);
+            this.txtTotalPrice.Size = new System.Drawing.Size(133, 27);
             this.txtTotalPrice.TabIndex = 78;
             this.txtTotalPrice.Visible = false;
             // 
@@ -899,9 +1001,10 @@
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Verdana", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.Color.Black;
-            this.label7.Location = new System.Drawing.Point(750, 42);
+            this.label7.Location = new System.Drawing.Point(1000, 52);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(128, 16);
+            this.label7.Size = new System.Drawing.Size(161, 20);
             this.label7.TabIndex = 79;
             this.label7.Text = "Total Basic Price :";
             this.label7.Visible = false;
@@ -912,9 +1015,10 @@
             this.label25.AutoSize = true;
             this.label25.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label25.ForeColor = System.Drawing.Color.Black;
-            this.label25.Location = new System.Drawing.Point(775, 33);
+            this.label25.Location = new System.Drawing.Point(998, 41);
+            this.label25.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(127, 19);
+            this.label25.Size = new System.Drawing.Size(155, 23);
             this.label25.TabIndex = 89;
             this.label25.Text = "Freight Charges :";
             // 
@@ -923,10 +1027,11 @@
             this.PO_dInsurence_Charge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PO_dInsurence_Charge.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PO_dInsurence_Charge.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PO_dInsurence_Charge.Location = new System.Drawing.Point(975, 60);
+            this.PO_dInsurence_Charge.Location = new System.Drawing.Point(1265, 74);
+            this.PO_dInsurence_Charge.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PO_dInsurence_Charge.Name = "PO_dInsurence_Charge";
             this.PO_dInsurence_Charge.ReadOnly = true;
-            this.PO_dInsurence_Charge.Size = new System.Drawing.Size(123, 26);
+            this.PO_dInsurence_Charge.Size = new System.Drawing.Size(164, 31);
             this.PO_dInsurence_Charge.TabIndex = 86;
             this.PO_dInsurence_Charge.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -965,8 +1070,9 @@
             this.panel9.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel9.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.panel9.Location = new System.Drawing.Point(0, 0);
+            this.panel9.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(1104, 221);
+            this.panel9.Size = new System.Drawing.Size(1472, 299);
             this.panel9.TabIndex = 78;
             // 
             // button6
@@ -974,9 +1080,10 @@
             this.button6.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.button6.BackColor = System.Drawing.Color.NavajoWhite;
             this.button6.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button6.Location = new System.Drawing.Point(1014, 177);
+            this.button6.Location = new System.Drawing.Point(1317, 218);
+            this.button6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(85, 31);
+            this.button6.Size = new System.Drawing.Size(114, 38);
             this.button6.TabIndex = 125;
             this.button6.Text = "REJECT";
             this.button6.UseVisualStyleBackColor = false;
@@ -987,9 +1094,10 @@
             this.button5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.button5.BackColor = System.Drawing.Color.LightGreen;
             this.button5.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button5.Location = new System.Drawing.Point(922, 177);
+            this.button5.Location = new System.Drawing.Point(1195, 222);
+            this.button5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(85, 31);
+            this.button5.Size = new System.Drawing.Size(114, 38);
             this.button5.TabIndex = 124;
             this.button5.Text = "APPROVE";
             this.button5.UseVisualStyleBackColor = false;
@@ -999,6 +1107,7 @@
             // 
             this.splitContainer1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.splitContainer1.Location = new System.Drawing.Point(0, 0);
+            this.splitContainer1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.splitContainer1.Name = "splitContainer1";
             this.splitContainer1.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
@@ -1010,8 +1119,9 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.panel9);
-            this.splitContainer1.Size = new System.Drawing.Size(1104, 642);
-            this.splitContainer1.SplitterDistance = 417;
+            this.splitContainer1.Size = new System.Drawing.Size(1472, 790);
+            this.splitContainer1.SplitterDistance = 486;
+            this.splitContainer1.SplitterWidth = 5;
             this.splitContainer1.TabIndex = 55;
             // 
             // panel6
@@ -1029,8 +1139,9 @@
             this.panel6.Controls.Add(this.panel8);
             this.panel6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel6.Location = new System.Drawing.Point(0, 0);
+            this.panel6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(1104, 417);
+            this.panel6.Size = new System.Drawing.Size(1472, 486);
             this.panel6.TabIndex = 0;
             // 
             // button1
@@ -1042,9 +1153,10 @@
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
             this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button1.Location = new System.Drawing.Point(828, 2);
+            this.button1.Location = new System.Drawing.Point(1104, 2);
+            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(109, 27);
+            this.button1.Size = new System.Drawing.Size(146, 34);
             this.button1.TabIndex = 91;
             this.button1.Text = "PO Preview";
             this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -1054,9 +1166,10 @@
             // panel7
             // 
             this.panel7.BackColor = System.Drawing.Color.Firebrick;
-            this.panel7.Location = new System.Drawing.Point(9, 10);
+            this.panel7.Location = new System.Drawing.Point(12, 12);
+            this.panel7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(12, 13);
+            this.panel7.Size = new System.Drawing.Size(16, 16);
             this.panel7.TabIndex = 3;
             // 
             // label5
@@ -1064,9 +1177,10 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.Color.Black;
-            this.label5.Location = new System.Drawing.Point(23, 6);
+            this.label5.Location = new System.Drawing.Point(30, 7);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(195, 19);
+            this.label5.Size = new System.Drawing.Size(240, 23);
             this.label5.TabIndex = 2;
             this.label5.Text = "Purchase order Approval";
             // 
@@ -1075,52 +1189,20 @@
             this.panel8.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel8.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.panel8.Location = new System.Drawing.Point(5, 31);
+            this.panel8.Location = new System.Drawing.Point(7, 38);
+            this.panel8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(1095, 2);
+            this.panel8.Size = new System.Drawing.Size(1460, 2);
             this.panel8.TabIndex = 1;
-            // 
-            // label31
-            // 
-            this.label31.AutoSize = true;
-            this.label31.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label31.ForeColor = System.Drawing.Color.Black;
-            this.label31.Location = new System.Drawing.Point(836, 7);
-            this.label31.Name = "label31";
-            this.label31.Size = new System.Drawing.Size(13, 19);
-            this.label31.TabIndex = 96;
-            this.label31.Text = ":";
-            this.label31.Visible = false;
-            // 
-            // label32
-            // 
-            this.label32.AutoSize = true;
-            this.label32.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label32.ForeColor = System.Drawing.Color.Black;
-            this.label32.Location = new System.Drawing.Point(836, 38);
-            this.label32.Name = "label32";
-            this.label32.Size = new System.Drawing.Size(13, 19);
-            this.label32.TabIndex = 97;
-            this.label32.Text = ":";
-            // 
-            // label33
-            // 
-            this.label33.AutoSize = true;
-            this.label33.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label33.ForeColor = System.Drawing.Color.Black;
-            this.label33.Location = new System.Drawing.Point(836, 68);
-            this.label33.Name = "label33";
-            this.label33.Size = new System.Drawing.Size(13, 19);
-            this.label33.TabIndex = 98;
-            this.label33.Text = ":";
             // 
             // Purchase_Order_Approval
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1104, 642);
+            this.ClientSize = new System.Drawing.Size(1472, 790);
             this.Controls.Add(this.splitContainer1);
             this.ForeColor = System.Drawing.Color.Black;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Purchase_Order_Approval";
             this.Text = "Purchase Order Approval";
             this.Load += new System.EventHandler(this.Approval_Load);

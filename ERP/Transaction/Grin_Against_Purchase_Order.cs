@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -137,6 +137,15 @@ namespace CRM_App.Transaction
                         PO_vSupplier_Address.Text = dt.Rows[0]["PO_vSupplier_Address"].ToString();
                         GRN_dGST_Percentage1.Text = dt.Rows[0]["PO_dExcise_Duty_Percent"].ToString();
                         GRN_dGST_Percentage2.Text = dt.Rows[0]["PO_dVAT_CST_Percentage"].ToString();
+                        if (dt.Columns.Contains("PO_Potype") && dt.Rows[0]["PO_Potype"] != DBNull.Value && !string.IsNullOrEmpty(dt.Rows[0]["PO_Potype"].ToString()))
+                        {
+                            DataTable db = dbFunctions.getTable("select Ty_TypeName,Ty_ID from ItemType_Master where Ty_TypeName= '" + dt.Rows[0]["PO_Potype"].ToString() + "'");
+                            if (db.Rows.Count > 0)
+                            {
+                                GRN_iType.SelectedValue = db.Rows[0]["Ty_ID"].ToString();
+                            }
+                        }
+                        
                     }
                 }
                 Display();
@@ -398,8 +407,19 @@ namespace CRM_App.Transaction
                 com.Parameters["@ID"].Direction = ParameterDirection.Output;
                 com.ExecuteNonQuery(); 
                 com.Connection.Close();
-                GRND_iGRN_No = com.Parameters["@ID"].Value.ToString();
-                //MessageBox.Show("Details Saved Successfully ", "Sucess", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (com.Parameters["@ID"].Value != null && com.Parameters["@ID"].Value != DBNull.Value && !string.IsNullOrEmpty(com.Parameters["@ID"].Value.ToString()))
+                {
+                    GRND_iGRN_No = com.Parameters["@ID"].Value.ToString();
+                }
+                else
+                {
+                    DataTable dtLatest = dbFunctions.getTable("SELECT MAX(GRN_iID) FROM GRN WHERE GRN_vGRN_No = '" + GRN_vGRN_No.Text + "'");
+                    if (dtLatest.Rows.Count > 0 && dtLatest.Rows[0][0] != DBNull.Value)
+                    {
+                        GRND_iGRN_No = dtLatest.Rows[0][0].ToString();
+                    }
+                }
                 save();
 
                
@@ -415,48 +435,63 @@ namespace CRM_App.Transaction
 
         public void save()
         {
+            if (string.IsNullOrEmpty(GRND_iGRN_No))
+            {
+                MessageBox.Show("Unable to retrieve GRN ID for saving item details.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             var flags = true;
             for (int i = 0; i < dataGridView1.Rows.Count; i++)
             {
+                if (dataGridView1.Rows[i].IsNewRow) continue;
+
                 decimal qty = 0.0m;
                 try
                 {
                     qty = qty + decimal.Parse(dataGridView1.Rows[i].Cells["Total Qty"].Value.ToString());
-                }catch{
-
+                }
+                catch
+                {
                     qty = 0.0m;
                 }
 
                 if (qty > 0)
                 {
-
                     SqlConnection con = new SqlConnection(dbFunctions.connectionstring);
                     try
                     {
-
                         con.Open();
                         SqlCommand com = new SqlCommand();
                         com.Connection = con;
                         com.CommandType = CommandType.StoredProcedure;
                         com.CommandText = "pr_Insert_Grin_Against_Purchase_Orderd_Details";
 
+                        string itemId = dataGridView1.Rows[i].Cells["Item ID"].Value != null ? dataGridView1.Rows[i].Cells["Item ID"].Value.ToString() : "0";
+                        string partName = dataGridView1.Rows[i].Cells["Part Name"].Value != null ? dataGridView1.Rows[i].Cells["Part Name"].Value.ToString() : "";
+                        string partNo = dataGridView1.Rows[i].Cells["Part No"].Value != null ? dataGridView1.Rows[i].Cells["Part No"].Value.ToString() : "";
+                        string unitPrice = (dataGridView1.Rows[i].Cells["Unit Price"].Value != null && !string.IsNullOrEmpty(dataGridView1.Rows[i].Cells["Unit Price"].Value.ToString())) ? dataGridView1.Rows[i].Cells["Unit Price"].Value.ToString() : "0";
+                        string noOfBag = (dataGridView1.Rows[i].Cells["No of Bag"].Value != null && !string.IsNullOrEmpty(dataGridView1.Rows[i].Cells["No of Bag"].Value.ToString())) ? dataGridView1.Rows[i].Cells["No of Bag"].Value.ToString() : "0";
+                        string qtyBag = (dataGridView1.Rows[i].Cells["Qty Bag"].Value != null && !string.IsNullOrEmpty(dataGridView1.Rows[i].Cells["Qty Bag"].Value.ToString())) ? dataGridView1.Rows[i].Cells["Qty Bag"].Value.ToString() : "0";
+                        string totalQty = (dataGridView1.Rows[i].Cells["Total Qty"].Value != null && !string.IsNullOrEmpty(dataGridView1.Rows[i].Cells["Total Qty"].Value.ToString())) ? dataGridView1.Rows[i].Cells["Total Qty"].Value.ToString() : "0";
+                        string lotNo = dataGridView1.Rows[i].Cells["Lot No"].Value != null ? dataGridView1.Rows[i].Cells["Lot No"].Value.ToString() : "";
+                        string mfgDate = dataGridView1.Rows[i].Cells["MFG Date"].Value != null ? dataGridView1.Rows[i].Cells["MFG Date"].Value.ToString() : "";
+                        string heatNo = dataGridView1.Rows[i].Cells["Heat No"].Value != null ? dataGridView1.Rows[i].Cells["Heat No"].Value.ToString() : "";
+
                         com.Parameters.Add("@GRND_iGRN_No", SqlDbType.Int).Value = GRND_iGRN_No;
-                        com.Parameters.Add("@GRND_iItem", SqlDbType.Int).Value = dataGridView1.Rows[i].Cells["Item ID"].Value.ToString();
-                        //com.Parameters.Add("@GRND_vMaterial_Name", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Spec"].Value.ToString();
-                        //com.Parameters.Add("@GRND_vRM_Spec", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Spec"].Value.ToString();
-                        com.Parameters.Add("@GRND_vMaterial_Name", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Part Name"].Value.ToString();
-                        com.Parameters.Add("@GRND_vRM_Spec", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Part Name"].Value.ToString();
-                        //com.Parameters.Add("@GRND_vRM_Grade", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Grade"].Value.ToString();
-                        com.Parameters.Add("@GRND_vRM_Grade", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Part No"].Value.ToString();
-                        com.Parameters.Add("@GRND_dUnit_Rate", SqlDbType.Decimal).Value = dataGridView1.Rows[i].Cells["Unit Price"].Value.ToString();
-                        com.Parameters.Add("@GRND_dNo_Of_Bag", SqlDbType.Decimal).Value = dataGridView1.Rows[i].Cells["No of Bag"].Value.ToString();
-                        com.Parameters.Add("@GRND_dQty_Per_Bag", SqlDbType.Decimal).Value = dataGridView1.Rows[i].Cells["Qty Bag"].Value.ToString();
-                        com.Parameters.Add("@GRND_dTotal_Qty", SqlDbType.Decimal).Value = dataGridView1.Rows[i].Cells["Total Qty"].Value.ToString();
-                        com.Parameters.Add("@GRND_vLot_No", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Lot No"].Value.ToString();
-                        com.Parameters.Add("@GRND_vMFG_Date", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["MFG Date"].Value.ToString();
-                        com.Parameters.Add("@GRND_vCreatedBy", SqlDbType.VarChar).Value = dbFunctions.username;
-                        com.Parameters.Add("@GRND_HeatNo", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Heat No"].Value.ToString();
-                        com.Parameters.Add("@GRND_Type", SqlDbType.VarChar).Value = dataGridView1.Rows[i].Cells["Type"].Value.ToString();
+                        com.Parameters.Add("@GRND_iItem", SqlDbType.Int).Value = itemId;
+                        com.Parameters.Add("@GRND_vMaterial_Name", SqlDbType.VarChar).Value = partName;
+                        com.Parameters.Add("@GRND_vRM_Spec", SqlDbType.VarChar).Value = partName;
+                        com.Parameters.Add("@GRND_vRM_Grade", SqlDbType.VarChar).Value = partNo;
+                        com.Parameters.Add("@GRND_dUnit_Rate", SqlDbType.Decimal).Value = unitPrice;
+                        com.Parameters.Add("@GRND_dNo_Of_Bag", SqlDbType.Decimal).Value = noOfBag;
+                        com.Parameters.Add("@GRND_dQty_Per_Bag", SqlDbType.Decimal).Value = qtyBag;
+                        com.Parameters.Add("@GRND_dTotal_Qty", SqlDbType.Decimal).Value = totalQty;
+                        com.Parameters.Add("@GRND_vLot_No", SqlDbType.VarChar).Value = lotNo;
+                        com.Parameters.Add("@GRND_vMFG_Date", SqlDbType.VarChar).Value = mfgDate;
+                        com.Parameters.Add("@GRND_vCreatedBy", SqlDbType.VarChar).Value = dbFunctions.username ?? "";
+                        com.Parameters.Add("@GRND_HeatNo", SqlDbType.VarChar).Value = heatNo;
+                        com.Parameters.Add("@GRND_Type", SqlDbType.VarChar).Value = GRN_iType.Text ?? "";
                         com.ExecuteNonQuery();
                     }
                     catch (Exception ex)
@@ -465,7 +500,6 @@ namespace CRM_App.Transaction
                         flags = false;
                     }
                 }
-
             }
             if (flags == true)
             {
@@ -520,13 +554,15 @@ namespace CRM_App.Transaction
                     
                     dt.Rows.Add(newRow);
                 }
-
+                dataGridView1.Columns["No of Pack"].ReadOnly = true;
                 dataGridView1.Refresh();
             }
+
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
+
             calulate();
         }
 
@@ -589,7 +625,9 @@ namespace CRM_App.Transaction
                 double UnitPrice = double.Parse(dataGridView1.Rows[e.RowIndex].Cells["Unit Price"].Value.ToString());
 
                 dataGridView1.Rows[e.RowIndex].Cells["Total Amount"].Value = ((NoofBags * QtyBags) * UnitPrice).ToString();
-                
+                calulate();
+
+
             }
             catch
             {
@@ -650,7 +688,7 @@ namespace CRM_App.Transaction
             string fileName = openFileDialog1.SafeFileName;
 
             DataTable dt = dbFunctions.getTable("pr_get_GRN_Detail_ID  '" + GRND_iGRN_No + "'");
-            string dist = Location + GRN_vGRN_No.Text.Replace('/', '_') + "_" + dt.Rows[0][0].ToString() + "_" + fileName;
+            string dist = dbFunctions.Location + GRN_vGRN_No.Text.Replace('/', '_') + "_" + dt.Rows[0][0].ToString() + "_" + fileName;
 
             string Loc = GRN_vGRN_No.Text.Replace('/', '_') + "_" + dt.Rows[0][0].ToString() + "_" + fileName;
             
@@ -661,7 +699,7 @@ namespace CRM_App.Transaction
             catch(Exception ex) { }
 
 
-            DataTable dd = dbFunctions.getTable("pr_Upload_GRN_Document  " + dt.Rows[0][0].ToString() + ",'" + Podc_Description.Text + "','" + Loc + "'");
+            DataTable dd = dbFunctions.getTable("pr_Upload_GRN_Document1  " + dt.Rows[0][0].ToString() + ",'" + Podc_Description.Text + "','" + Loc + "'");
             MessageBox.Show("Documnet Uploaded Successfully", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Podc_Description.Text = "";
             Podc_FileName.Text = "--";
@@ -685,6 +723,11 @@ namespace CRM_App.Transaction
         private void splitContainer1_Panel1_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            button1_Click(sender, e);
         }
     }
 }

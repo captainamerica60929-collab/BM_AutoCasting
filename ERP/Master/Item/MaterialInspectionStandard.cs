@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -16,7 +16,7 @@ namespace LarchERP.Master
     public partial class MaterialInspectionStandard : Form
     {
         public string arrow = "Up";
-        public int Distance = 284;
+        public int Distance = 300;
         public string ID = "";
         string ErrorMessage = "";
         public bool isPartLoad = false;
@@ -54,6 +54,43 @@ namespace LarchERP.Master
 
         }
 
+        private string GetSelectedInspectionType()
+        {
+            return Tools.Visible ? Tools.Text : MS_vInspection_Type.Text;
+        }
+
+        public void QCload()
+        {
+            bool isQuality = false;
+            string currentUser = (dbFunctions.username ?? "").Trim();
+
+            if (!string.IsNullOrEmpty(currentUser))
+            {
+                DataTable dt = dbFunctions.getTable("SELECT um_vLoginId FROM User_Mst WHERE um_cStatus = 'A' AND um_vLoginId = '" + currentUser.Replace("'", "''") + "'");
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    string loginId = dt.Rows[0]["um_vLoginId"].ToString().Trim();
+                    if (loginId.Equals("Quality", StringComparison.OrdinalIgnoreCase))
+                    {
+                        isQuality = true;
+                    }
+                }
+            }
+
+            if (isQuality)
+            {
+                Tools.Location = MS_vInspection_Type.Location;
+                Tools.Visible = true;
+                Tools.Enabled = true;
+                MS_vInspection_Type.Visible = false;
+            }
+            else
+            {
+                Tools.Visible = false;
+                MS_vInspection_Type.Visible = true;
+                MS_vInspection_Type.Items.Remove("Tools");
+            }
+        }
         private void ItemMaster_Load(object sender, EventArgs e)
         {
             Radio_Active.Checked = true;
@@ -63,6 +100,7 @@ namespace LarchERP.Master
             LoadCheckMethod();
             LoadUOM();
             get_ins();
+            QCload();
 
         }
 
@@ -130,14 +168,23 @@ namespace LarchERP.Master
         public void get_Item()
         {
             string s="";
-            if (MS_vInspection_Type.Text == "B/O INSPECTION")
+            string inspectionType = GetSelectedInspectionType();
+            if (inspectionType == "Out Source INSPECTION")
             {
-                s = "B/O";
+                s = "Out Source";
             }
             else
-            if(MS_vInspection_Type.Text == "RM INSPECTION")
+            if(inspectionType == "RM INSPECTION")
             {
                 s = "RM";
+            }
+            else if(inspectionType == "Sub Part")
+            {
+                s = "SubPart";
+            }
+            else if (inspectionType == "Tools")
+            {
+                s = "Tools";
             }
             else
             {
@@ -227,7 +274,7 @@ namespace LarchERP.Master
                 com.Parameters.Add("@MS_Frequency", SqlDbType.VarChar).Value = MS_Frequency.Text.ToString();
                 com.Parameters.Add("@MS_iOrderNo", SqlDbType.Int).Value = MS_iOrderNo.Text.ToString();
                 com.Parameters.Add("@MS_vCreatedby", SqlDbType.VarChar).Value = dbFunctions.username;
-                com.Parameters.Add("@MS_vInspection_Type", SqlDbType.VarChar).Value = MS_vInspection_Type.Text.ToString();
+                com.Parameters.Add("@MS_vInspection_Type", SqlDbType.VarChar).Value = GetSelectedInspectionType();
                 com.Parameters.Add("@MS_vInstrument_Name", SqlDbType.VarChar).Value = MS_vInstrument_Name.Text.ToString();
 
               //  byte[] imageData2 = null;
@@ -289,7 +336,7 @@ namespace LarchERP.Master
                 com.Parameters.Add("@MS_Frequency", SqlDbType.VarChar).Value = MS_Frequency.Text.ToString();
                 com.Parameters.Add("@MS_iOrderNo", SqlDbType.VarChar).Value = MS_iOrderNo.Text.ToString();
                 com.Parameters.Add("@MS_vCreatedby", SqlDbType.VarChar).Value = dbFunctions.username;
-                com.Parameters.Add("@MS_vInspection_Type", SqlDbType.VarChar).Value = MS_vInspection_Type.Text.ToString();
+                com.Parameters.Add("@MS_vInspection_Type", SqlDbType.VarChar).Value = GetSelectedInspectionType();
                 com.Parameters.Add("@MS_vInstrument_Name", SqlDbType.VarChar).Value = MS_vInstrument_Name.Text.ToString();
                 com.ExecuteNonQuery();
                 com.Connection.Close();
@@ -332,7 +379,10 @@ namespace LarchERP.Master
                     MS_Frequency.Text = dt.Rows[0]["MS_Frequency"].ToString();
                     MS_iOrderNo.Text = dt.Rows[0]["MS_iOrderNo"].ToString();
                     MS_vInstrument_Name.Text = dt.Rows[0]["MS_vInstrument_Name"].ToString();
-                    MS_vInspection_Type.Text = dt.Rows[0]["MS_vInspection_Type"].ToString();
+                    if (Tools.Visible)
+                        Tools.Text = dt.Rows[0]["MS_vInspection_Type"].ToString();
+                    else
+                        MS_vInspection_Type.Text = dt.Rows[0]["MS_vInspection_Type"].ToString();
 
                     btnsave.Text = "&Update";
                 }
@@ -370,7 +420,7 @@ namespace LarchERP.Master
         {
             try
             {
-                DataTable dt = dbFunctions.getTable("Pr_Fetch_Material_Standard_Master_Details '" + MS_item_ID.SelectedValue.ToString() + "','" + MS_vInspection_Type.Text + "'");
+                DataTable dt = dbFunctions.getTable("Pr_Fetch_Material_Standard_Master_Details '" + MS_item_ID.SelectedValue.ToString() + "','" + GetSelectedInspectionType() + "'");
                 dataGridView1.DataSource = dt;
                 dataGridView1.Columns[0].Visible = false;
                 dataGridView1.Columns[1].Visible = false;
@@ -546,6 +596,12 @@ namespace LarchERP.Master
                 //Person.Image = Image.FromFile(IM_PartImage.Text.ToString());
 
             }
+        }
+
+        private void Tools_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            get_Item();
+            display();
         }
     }
 }
