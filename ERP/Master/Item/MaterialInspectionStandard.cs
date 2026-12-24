@@ -61,34 +61,48 @@ namespace LarchERP.Master
 
         public void QCload()
         {
+            bool isTools = false;
             bool isQuality = false;
             string currentUser = (dbFunctions.username ?? "").Trim();
 
             if (!string.IsNullOrEmpty(currentUser))
             {
-                DataTable dt = dbFunctions.getTable("SELECT um_vLoginId FROM User_Mst WHERE um_cStatus = 'A' AND um_vLoginId = '" + currentUser.Replace("'", "''") + "'");
+                DataTable dt = dbFunctions.getTable("select * from Rights_Master where rmm_iId='" + dbFunctions.rights + "'");
                 if (dt != null && dt.Rows.Count > 0)
                 {
-                    string loginId = dt.Rows[0]["um_vLoginId"].ToString().Trim();
-                    if (loginId.Equals("Quality", StringComparison.OrdinalIgnoreCase))
+                    string loginId = dt.Rows[0]["rmm_vRightsName"].ToString().Trim();
+                    if (loginId.Equals("tool maintanace", StringComparison.OrdinalIgnoreCase))
+                    {
+                        isTools = true;
+                    }
+                    else if (loginId.Equals("quality", StringComparison.OrdinalIgnoreCase))
                     {
                         isQuality = true;
                     }
+
                 }
             }
 
-            if (isQuality)
+            if (isTools)
             {
                 Tools.Location = MS_vInspection_Type.Location;
                 Tools.Visible = true;
                 Tools.Enabled = true;
                 MS_vInspection_Type.Visible = false;
             }
+            if (isQuality)
+            {
+                //Tools.Location = MS_vInspection_Type.Location;
+                Tools.Visible = false;
+                Tools.Enabled = false;
+                MS_vInspection_Type.Visible = true;
+                MS_vInspection_Type.Items.Remove("Tools");
+            }
             else
             {
                 Tools.Visible = false;
                 MS_vInspection_Type.Visible = true;
-                MS_vInspection_Type.Items.Remove("Tools");
+                
             }
         }
         private void ItemMaster_Load(object sender, EventArgs e)

@@ -60,8 +60,20 @@ namespace CRM_App.Transaction
              
         private void Grin_Against_After_Purchase_Order_Load(object sender, EventArgs e)
         {
-
-            Get_GRN_No();
+            DataTable db = dbFunctions.getTable("select * from Rights_Master where rmm_iId='" + dbFunctions.rights + "'");
+            if(db.Rows[0]["rmm_vRightsName"].ToString().ToLower()== "quality")
+            {
+                Get_GRN_No_Quality();
+            }
+            else if(db.Rows[0]["rmm_vRightsName"].ToString().ToLower() == "tool maintanace")
+            {
+                Get_GRN_No_Tool();
+            }
+            else
+            {
+                Get_GRN_No();
+            }
+           
             LoadType();
 
             dbFunctions.DGVStyle(dataGridView2);
@@ -103,6 +115,48 @@ namespace CRM_App.Transaction
             try
             {
                 DataTable dt = dbFunctions.getTable("pr_Get_GRN_No_Approval");
+
+                GRN_vGRN_No.DataSource = null;
+
+                GRN_vGRN_No.DisplayMember = "GRN_vGRN_No";
+                GRN_vGRN_No.ValueMember = "GRN_iID_1";
+                GRN_vGRN_No.DataSource = dt;
+
+                GRN_vGRN_No.SelectedIndex = -1;
+
+                isSupplierLoad = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+         public void Get_GRN_No_Tool()
+        {
+            try
+            {
+                DataTable dt = dbFunctions.getTable("pr_Get_GRN_No_Approval_Tool");
+
+                GRN_vGRN_No.DataSource = null;
+
+                GRN_vGRN_No.DisplayMember = "GRN_vGRN_No";
+                GRN_vGRN_No.ValueMember = "GRN_iID_1";
+                GRN_vGRN_No.DataSource = dt;
+
+                GRN_vGRN_No.SelectedIndex = -1;
+
+                isSupplierLoad = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+          public void Get_GRN_No_Quality()
+        {
+            try
+            {
+                DataTable dt = dbFunctions.getTable("pr_Get_GRN_No_Approval_Quality");
 
                 GRN_vGRN_No.DataSource = null;
 
